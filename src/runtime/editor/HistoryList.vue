@@ -155,21 +155,21 @@ onMounted( loadMore )
 
   <section class="alchemy-history" aria-label="History">
 
-    <ul class="versions">
+    <ul class="al-versions">
 
-      <li v-for="entry in entries" :key="entry.version" class="version">
+      <li v-for="entry in entries" :key="entry.version" class="al-version">
 
-        <button type="button" class="entry" :aria-expanded="opened === entry.version" @click="toggle( entry )">
+        <button type="button" class="al-entry" :aria-expanded="opened === entry.version" @click="toggle( entry )">
 
           <EditorFace :name="entry.name" :size="24" :picture="entry.picture" />
 
-          <span class="about">
+          <span class="al-about">
 
             <strong>{{ entry.isOwn ? 'You' : entry.name }}</strong>
 
             <small>{{ describeMoment( entry.publishedAt ) }}</small>
 
-            <span class="summary">{{ entry.summary }}</span>
+            <span class="al-summary">{{ entry.summary }}</span>
 
           </span>
 
@@ -177,19 +177,19 @@ onMounted( loadMore )
 
         <!-- What it changed -->
 
-        <div v-if="opened === entry.version" class="details">
+        <div v-if="opened === entry.version" class="al-details">
 
           <small v-if="!changes" role="status">Loading…</small>
 
           <small v-else-if="!changes.length">Nothing you can edit here</small>
 
-          <ul v-else class="changes">
+          <ul v-else class="al-changes">
 
             <li v-for="change in changes.slice( 0, limit )" :key="getDraftKey( change )">
 
-              <div class="change">
+              <div class="al-change">
 
-                <span class="words">
+                <span class="al-words">
 
                   <small v-if="getHeading( change )">{{ getHeading( change ) }}</small>
 
@@ -206,14 +206,14 @@ onMounted( loadMore )
 
                 <EditorButton
                   v-if="canRestore( change ) && confirming !== getDraftKey( change )"
-                  class="undo"
+                  class="al-undo"
                   icon="undo"
                   label="Undo this change"
                   :disabled="isBusy"
                   @click="() => restore( [ change ], getDraftKey( change ))"
                 />
 
-                <span v-else-if="change.state === 'undone'" class="undone" role="img" aria-label="Undone" title="Undone">
+                <span v-else-if="change.state === 'undone'" class="al-undone" role="img" aria-label="Undone" title="Undone">
 
                   <EditorIcon name="check" :size="16" />
 
@@ -287,11 +287,11 @@ li {
   line-height: 18px;
 }
 
-.version + .version {
+.al-version + .al-version {
   border-top: 1px solid var(--al-line);
 }
 
-.entry {
+.al-entry {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -311,12 +311,12 @@ li {
   cursor: pointer;
 }
 
-.entry:focus-visible {
+.al-entry:focus-visible {
   outline: 2px solid #6d5ae6;
   outline-offset: 2px;
 }
 
-.about {
+.al-about {
   display: grid;
   flex: 1;
   grid-template-columns: 1fr auto;
@@ -341,7 +341,7 @@ small {
   line-height: 16px;
 }
 
-.summary {
+.al-summary {
   display: -webkit-box;
   overflow: hidden;
   grid-column: 1 / -1;
@@ -351,52 +351,52 @@ small {
   -webkit-line-clamp: 2;
 }
 
-.entry[aria-expanded='true'] .summary {
+.al-entry[aria-expanded='true'] .al-summary {
   -webkit-line-clamp: none;
 }
 
 /* In line with the name */
 
-.details {
+.al-details {
   display: grid;
   justify-items: start;
   gap: 12px;
   padding: 0 0 16px 32px;
 }
 
-.changes {
+.al-changes {
   gap: 12px;
   width: 100%;
 }
 
-.changes li {
+.al-changes li {
   display: grid;
   gap: 6px;
 }
 
-.change {
+.al-change {
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
 
-.words {
+.al-words {
   display: grid;
   flex: 1;
   gap: 2px;
   min-width: 0;
 }
 
-.undo {
+.al-undo {
   height: 28px;
 }
 
-.undo.is-icon,
-.undone {
+.al-undo.al-is-icon,
+.al-undone {
   width: 28px;
 }
 
-.undone {
+.al-undone {
   display: grid;
   flex: none;
   place-items: center;
@@ -411,12 +411,12 @@ p {
 
 @media (max-width: 640px) {
 
-  .undo {
+  .al-undo {
     height: var(--al-tap);
   }
 
-  .undo.is-icon,
-  .undone {
+  .al-undo.al-is-icon,
+  .al-undone {
     width: var(--al-tap);
   }
 

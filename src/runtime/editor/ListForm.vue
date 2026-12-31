@@ -52,7 +52,7 @@ function toggleItem( index: number ) {
 
   <div class="alchemy-list-form" role="group" v-bind="nameSpot( reference, definition.field )" :aria-label="definition.label">
 
-    <span class="label">{{ definition.label }}</span>
+    <span class="al-label">{{ definition.label }}</span>
 
     <ChangeNote :field="definition.field" :reference="reference" />
 
@@ -66,7 +66,7 @@ function toggleItem( index: number ) {
 
       <li v-for="( _, index ) in items" :key="getKey( index )">
 
-        <button type="button" class="row" :aria-expanded="openItem === getKey( index )" @click="toggleItem( index )">
+        <button type="button" class="al-row" :aria-expanded="openItem === getKey( index )" @click="toggleItem( index )">
 
           <span>{{ getTitle( index ) }}</span>
 
@@ -74,7 +74,7 @@ function toggleItem( index: number ) {
 
         </button>
 
-        <div v-if="openItem === getKey( index )" class="open">
+        <div v-if="openItem === getKey( index )" class="al-open">
 
           <ItemFields
             :item="getKey( index )"
@@ -87,7 +87,7 @@ function toggleItem( index: number ) {
           <ItemTools
             v-if="!isFixed"
             is-vertical
-            class="tools"
+            class="al-tools"
             :count="items.length"
             :index="index"
             :title="getTitle( index )"
@@ -107,7 +107,7 @@ function toggleItem( index: number ) {
 
     <NewItemForm
       v-if="isAdding"
-      class="open"
+      class="al-open"
       :add="add"
       :definition="definition"
       @close="isAdding = false"
@@ -116,7 +116,7 @@ function toggleItem( index: number ) {
     <EditorButton
       v-else-if="definition.canAdd && !isFixed && !isFull"
       icon="plus"
-      class="add"
+      class="al-add"
       is-outlined
       @click="isAdding = true"
     >
@@ -136,7 +136,7 @@ function toggleItem( index: number ) {
   min-width: 0;
 }
 
-.label {
+.al-label {
   margin: 0;
   color: var(--al-ink);
   font: 500 12px/16px system-ui, sans-serif;
@@ -159,7 +159,7 @@ li {
   border-bottom: 1px solid var(--al-line);
 }
 
-.row {
+.al-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -179,36 +179,36 @@ li {
   cursor: pointer;
 }
 
-.row span {
+.al-row span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.row .alchemy-icon {
+.al-row .alchemy-icon {
   color: var(--al-help);
 }
 
-.row:focus-visible {
+.al-row:focus-visible {
   outline: 2px solid #6d5ae6;
   outline-offset: 1px;
 }
 
-.open {
+.al-open {
   padding: 6px 0 8px;
 }
 
-.tools {
+.al-tools {
   margin: 6px -8px 0;
 }
 
-.add {
+.al-add {
   justify-self: start;
 }
 
 @media (max-width: 640px) {
 
-  .row {
+  .al-row {
     min-height: var(--al-tap);
   }
 

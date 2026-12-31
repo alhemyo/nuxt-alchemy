@@ -246,7 +246,7 @@ onBeforeUnmount( markStored )
 
     <EditorButton
       v-if="canRemove"
-      class="remove"
+      class="al-remove"
       icon="bin"
       look="danger"
       :disabled="isSaving"
@@ -270,7 +270,7 @@ onBeforeUnmount( markStored )
   padding: 0;
 }
 
-.remove {
+.al-remove {
   justify-self: start;
 }
 

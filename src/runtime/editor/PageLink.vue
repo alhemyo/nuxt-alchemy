@@ -99,9 +99,9 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
 
       <label :for="id">Address</label>
 
-      <div class="row">
+      <div class="al-row">
 
-        <span class="alchemy-field field" :class="{ 'is-invalid': problem }">
+        <span class="alchemy-field al-field" :class="{ 'al-is-invalid': problem }">
 
           <span>{{ folder }}</span>
 
@@ -135,7 +135,7 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
 
       <p v-if="problem" role="alert">{{ problem }}</p>
 
-      <small v-else-if="page.newSlug" class="note">Changes when you publish</small>
+      <small v-else-if="page.newSlug" class="al-note">Changes when you publish</small>
 
     </template>
 
@@ -143,13 +143,13 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
 
       <small>Address</small>
 
-      <div class="address">
+      <div class="al-address">
 
         <span>{{ page.path }}</span>
 
-        <span v-if="isCopied" class="copied" role="status"><EditorIcon name="check" :size="16" /> Copied</span>
+        <span v-if="isCopied" class="al-copied" role="status"><EditorIcon name="check" :size="16" /> Copied</span>
 
-        <EditorButton v-else icon="copy" label="Copy link" class="copy" @click="copy" />
+        <EditorButton v-else icon="copy" label="Copy link" class="al-copy" @click="copy" />
 
       </div>
 
@@ -174,33 +174,33 @@ small {
   font: 500 12px/16px system-ui, sans-serif;
 }
 
-.note {
+.al-note {
   color: var(--al-help);
   font-weight: 400;
 }
 
-.row {
+.al-row {
   display: flex;
   gap: 6px;
 }
 
-.field {
+.al-field {
   display: flex;
   flex: 1;
   align-items: center;
   min-width: 0;
 }
 
-.field:focus-within {
+.al-field:focus-within {
   outline: 2px solid #6d5ae6;
   outline-offset: 1px;
 }
 
-.field.is-invalid {
+.al-field.al-is-invalid {
   border-color: var(--al-red);
 }
 
-.field span {
+.al-field span {
   flex: none;
   color: var(--al-help);
 }
@@ -228,7 +228,7 @@ p {
   font: 400 12px/16px system-ui, sans-serif;
 }
 
-.address {
+.al-address {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -236,17 +236,17 @@ p {
   min-height: 28px;
 }
 
-.address > span:first-child {
+.al-address > span:first-child {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.copy {
+.al-copy {
   height: 28px;
   margin-right: -5px;
 }
 
-.copied {
+.al-copied {
   display: flex;
   flex: none;
   align-items: center;
@@ -257,8 +257,8 @@ p {
 
 @media (max-width: 640px) {
 
-  .address,
-  .copy {
+  .al-address,
+  .al-copy {
     min-height: var(--al-tap);
   }
 

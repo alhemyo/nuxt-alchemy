@@ -26,23 +26,23 @@ withDefaults( defineProps<{
   <component
     :is="href ? 'a' : 'button'"
     class="alchemy-bar-button"
-    :class="{ 'is-quiet': isQuiet, 'is-active': isActive }"
+    :class="{ 'al-is-quiet': isQuiet, 'al-is-active': isActive }"
     :href="href"
     :type="href ? undefined : 'button'"
     :aria-label="count ? `${label}, ${count}` : hasDot ? `${label}, something is left` : label"
   >
 
-    <span class="icon">
+    <span class="al-icon">
 
       <EditorIcon :name="icon" :size="20" />
 
-      <span v-if="count" class="count">{{ count }}</span>
+      <span v-if="count" class="al-count">{{ count }}</span>
 
-      <span v-else-if="hasDot" class="dot" />
+      <span v-else-if="hasDot" class="al-dot" />
 
     </span>
 
-    <span class="label" :class="{ 'is-hidden': !hasTip }" aria-hidden="true">{{ label }}</span>
+    <span class="al-label" :class="{ 'al-is-hidden': !hasTip }" aria-hidden="true">{{ label }}</span>
 
   </component>
 
@@ -72,12 +72,12 @@ withDefaults( defineProps<{
   cursor: pointer;
 }
 
-.is-quiet {
+.al-is-quiet {
   color: var(--al-mute);
 }
 
 .alchemy-bar-button:hover,
-.is-active {
+.al-is-active {
   background: var(--al-raised);
 }
 
@@ -86,12 +86,12 @@ withDefaults( defineProps<{
   outline-offset: 2px;
 }
 
-.icon {
+.al-icon {
   position: relative;
   display: block;
 }
 
-.count {
+.al-count {
   position: absolute;
   top: -7px;
   left: 11px;
@@ -107,7 +107,7 @@ withDefaults( defineProps<{
   text-align: center;
 }
 
-.dot {
+.al-dot {
   position: absolute;
   top: -3px;
   right: -4px;
@@ -118,7 +118,7 @@ withDefaults( defineProps<{
   box-shadow: 0 0 0 2px var(--al-shade);
 }
 
-.label {
+.al-label {
   position: absolute;
   top: 50%;
   right: calc(100% + 8px);
@@ -132,12 +132,12 @@ withDefaults( defineProps<{
   transform: translateY(-50%);
 }
 
-.alchemy-bar-button:hover .label,
-.alchemy-bar-button:focus-visible .label {
+.alchemy-bar-button:hover .al-label,
+.alchemy-bar-button:focus-visible .al-label {
   opacity: 1;
 }
 
-.label.is-hidden {
+.al-label.al-is-hidden {
   display: none;
 }
 
@@ -154,7 +154,7 @@ withDefaults( defineProps<{
 
 @media (hover: none) {
 
-  .label {
+  .al-label {
     display: none;
   }
 

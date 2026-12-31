@@ -26,13 +26,13 @@ watch(() => props.image, () => isGone.value = false )
   <img
     v-if="image && !isGone"
     class="alchemy-draft-image"
-    :class="{ 'is-old': isOld }"
+    :class="{ 'al-is-old': isOld }"
     :src="getAddress( image )"
     :alt="text"
     @error="isGone = true"
   >
 
-  <component :is="isOld ? 's' : 'span'" v-else class="alchemy-draft-text" :class="{ 'is-old': isOld, 'is-whole': isWhole }">{{ text }}</component>
+  <component :is="isOld ? 's' : 'span'" v-else class="alchemy-draft-text" :class="{ 'al-is-old': isOld, 'al-is-whole': isWhole }">{{ text }}</component>
 
 </template>
 
@@ -47,7 +47,7 @@ watch(() => props.image, () => isGone.value = false )
   border-radius: 6px;
 }
 
-img.is-old {
+img.al-is-old {
   opacity: 0.45;
 }
 
@@ -59,12 +59,12 @@ img.is-old {
   -webkit-line-clamp: 3;
 }
 
-.alchemy-draft-text.is-whole {
+.alchemy-draft-text.al-is-whole {
   display: block;
   white-space: pre-line;
 }
 
-.alchemy-draft-text.is-old {
+.alchemy-draft-text.al-is-old {
   color: var(--al-help);
 }
 

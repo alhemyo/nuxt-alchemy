@@ -147,7 +147,7 @@ watch( words, () => { active.value = 0 }, { flush: 'sync' })
 
     <!-- The focus stays in the field, so choosing one doesn't leave it -->
 
-    <div v-if="isOpen" ref="choices" class="choices" @mousedown.prevent>
+    <div v-if="isOpen" ref="choices" class="al-choices" @mousedown.prevent>
 
       <ul :id="listId" ref="list" role="listbox" aria-label="Time zones">
 
@@ -190,7 +190,7 @@ watch( words, () => { active.value = 0 }, { flush: 'sync' })
   text-overflow: ellipsis;
 }
 
-.choices {
+.al-choices {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;

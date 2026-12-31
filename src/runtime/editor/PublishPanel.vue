@@ -223,13 +223,13 @@ onMounted(() => {
 
       <h2 v-if="!canPublish">Changes</h2>
 
-      <p v-if="!drafts.length" class="empty">Nothing to publish</p>
+      <p v-if="!drafts.length" class="al-empty">Nothing to publish</p>
 
-      <div v-for="section in sections" :key="getSectionKey( section )" class="section">
+      <div v-for="section in sections" :key="getSectionKey( section )" class="al-section">
 
-        <div v-if="hasHeadings" class="heading">
+        <div v-if="hasHeadings" class="al-heading">
 
-          <component :is="canPublish ? 'label' : 'div'" class="who">
+          <component :is="canPublish ? 'label' : 'div'" class="al-who">
 
             <TickBox
               v-if="canPublish"
@@ -251,7 +251,7 @@ onMounted(() => {
 
         <ConfirmRow
           v-if="clearing === getSectionKey( section )"
-          class="clear"
+          class="al-clear"
           action="Undo"
           :question="describeCount( section )"
           @cancel="clearing = ''"
@@ -264,7 +264,7 @@ onMounted(() => {
 
             <!-- Someone else changed the same -->
 
-            <div v-if="isConflict( issues[getDraftKey( draft )] )" class="change">
+            <div v-if="isConflict( issues[getDraftKey( draft )] )" class="al-change">
 
               <TickBox
                 label="Publish this change"
@@ -277,7 +277,7 @@ onMounted(() => {
 
                 <legend>Someone else changed this too. Which one stays?</legend>
 
-                <label v-for="choice in ( [ 'mine', 'theirs' ] as const )" :key="choice" class="version">
+                <label v-for="choice in ( [ 'mine', 'theirs' ] as const )" :key="choice" class="al-version">
 
                   <input
                     v-model="choices[getDraftKey( draft )]"
@@ -287,7 +287,7 @@ onMounted(() => {
                     :name="getDraftKey( draft )"
                   >
 
-                  <span class="whose">
+                  <span class="al-whose">
 
                     {{ choice === 'theirs' ? 'Theirs' : describeAuthor( draft ) }}
 
@@ -313,9 +313,9 @@ onMounted(() => {
 
             <template v-else>
 
-              <div class="change">
+              <div class="al-change">
 
-                <component :is="canPublish ? 'label' : 'div'" class="pick">
+                <component :is="canPublish ? 'label' : 'div'" class="al-pick">
 
                   <TickBox
                     v-if="canPublish"
@@ -324,7 +324,7 @@ onMounted(() => {
                     @update:model-value="isOn => setPicked( [ draft ], isOn )"
                   />
 
-                  <span class="words">
+                  <span class="al-words">
 
                     <small v-if="getHeading( draft )">{{ getHeading( draft ) }}</small>
 
@@ -347,7 +347,7 @@ onMounted(() => {
 
                 <EditorButton
                   v-if="confirming !== getDraftKey( draft )"
-                  class="undo"
+                  class="al-undo"
                   icon="undo"
                   label="Undo this change"
                   :disabled="isBusy || undoing === draft"
@@ -378,11 +378,11 @@ onMounted(() => {
 
     <footer v-if="editor && side === 'changes' && drafts.length">
 
-      <EditorButton is-outlined class="share" :title="previewLink ? 'Shared now' : 'Show the changes to someone who can\'t sign in'" @click="isSharing = true">
+      <EditorButton is-outlined class="al-share" :title="previewLink ? 'Shared now' : 'Show the changes to someone who can\'t sign in'" @click="isSharing = true">
 
         Preview link
 
-        <span v-if="previewLink" class="dot" />
+        <span v-if="previewLink" class="al-dot" />
 
       </EditorButton>
 
@@ -410,12 +410,12 @@ h2 {
 
 /* Who made the changes stands out, and a thin line is enough between two editors */
 
-.section + .section {
+.al-section + .al-section {
   padding-top: 16px;
   border-top: 1px solid var(--al-line);
 }
 
-.heading {
+.al-heading {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -423,11 +423,11 @@ h2 {
   margin: 0 0 8px;
 }
 
-.heading > .alchemy-button {
+.al-heading > .alchemy-button {
   padding: 0 7px;
 }
 
-.who {
+.al-who {
   display: flex;
   flex: 1;
   align-items: center;
@@ -436,7 +436,7 @@ h2 {
   margin: 0;
 }
 
-.clear {
+.al-clear {
   margin: 0 0 12px;
 }
 
@@ -451,8 +451,8 @@ h3 {
   letter-spacing: normal;
 }
 
-label.who,
-label.pick {
+label.al-who,
+label.al-pick {
   cursor: pointer;
 }
 
@@ -473,13 +473,13 @@ li {
   line-height: 18px;
 }
 
-.change {
+.al-change {
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
 
-.pick {
+.al-pick {
   display: flex;
   flex: 1;
   align-items: flex-start;
@@ -488,7 +488,7 @@ li {
   margin: 0;
 }
 
-.words {
+.al-words {
   display: grid;
   flex: 1;
   gap: 2px;
@@ -501,11 +501,11 @@ small {
   line-height: 16px;
 }
 
-.undo {
+.al-undo {
   height: 28px;
 }
 
-.undo.is-icon {
+.al-undo.al-is-icon {
   width: 28px;
 }
 
@@ -514,7 +514,7 @@ p {
   color: var(--al-red);
 }
 
-.empty {
+.al-empty {
   color: var(--al-help);
   font-size: 13px;
 }
@@ -542,7 +542,7 @@ fieldset:disabled {
   opacity: 0.5;
 }
 
-.version {
+.al-version {
   position: relative;
   display: grid;
   gap: 2px;
@@ -554,23 +554,23 @@ fieldset:disabled {
   cursor: pointer;
 }
 
-.version:has(input:checked) {
+.al-version:has(input:checked) {
   border-color: #6d5ae6;
 }
 
-.version:has(input:focus-visible) {
+.al-version:has(input:focus-visible) {
   outline: 2px solid #6d5ae6;
   outline-offset: 2px;
 }
 
-.whose {
+.al-whose {
   display: flex;
   justify-content: space-between;
   color: var(--al-help);
   font-size: 12px;
 }
 
-.whose .alchemy-icon {
+.al-whose .alchemy-icon {
   color: var(--al-accent);
 }
 
@@ -588,11 +588,11 @@ footer button {
   height: 34px;
 }
 
-footer .main {
+footer .al-main {
   flex: 1;
 }
 
-.dot {
+.al-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -601,12 +601,12 @@ footer .main {
 
 @media (max-width: 640px) {
 
-  .undo,
+  .al-undo,
   footer button {
     height: var(--al-tap);
   }
 
-  .undo.is-icon {
+  .al-undo.al-is-icon {
     width: var(--al-tap);
   }
 

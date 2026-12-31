@@ -70,7 +70,7 @@ onBeforeUnmount(() => document.removeEventListener( 'visibilitychange', handleRe
             @confirm="end( item.id )"
           />
 
-          <div v-else class="connection">
+          <div v-else class="al-connection">
 
             <div>
 
@@ -88,7 +88,7 @@ onBeforeUnmount(() => document.removeEventListener( 'visibilitychange', handleRe
 
       </div>
 
-      <EditorButton v-if="!showGuide" is-outlined class="add" icon="plus" @click="isAdding = true">Connect another</EditorButton>
+      <EditorButton v-if="!showGuide" is-outlined class="al-add" icon="plus" @click="isAdding = true">Connect another</EditorButton>
 
       <template v-else>
 
@@ -108,7 +108,7 @@ onBeforeUnmount(() => document.removeEventListener( 'visibilitychange', handleRe
 
     </template>
 
-    <p v-if="problem" class="problem" role="alert">{{ problem }}</p>
+    <p v-if="problem" class="al-problem" role="alert">{{ problem }}</p>
 
   </section>
 
@@ -122,13 +122,13 @@ p {
   line-height: 18px;
 }
 
-.connection {
+.al-connection {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.connection > div {
+.al-connection > div {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -141,7 +141,7 @@ small {
   line-height: 16px;
 }
 
-.add {
+.al-add {
   align-self: flex-start;
 }
 
@@ -155,7 +155,7 @@ ol {
   list-style: decimal;
 }
 
-.problem {
+.al-problem {
   color: var(--al-red);
 }
 

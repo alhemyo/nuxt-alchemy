@@ -61,7 +61,7 @@ async function run( work: () => Promise<void> ) {
 
       </template>
 
-      <p v-if="problem" class="problem" role="alert">{{ problem }}</p>
+      <p v-if="problem" class="al-problem" role="alert">{{ problem }}</p>
 
     </section>
 
@@ -103,7 +103,7 @@ small {
   line-height: 16px;
 }
 
-.problem {
+.al-problem {
   color: var(--al-red);
 }
 

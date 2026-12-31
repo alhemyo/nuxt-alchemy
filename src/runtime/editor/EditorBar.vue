@@ -305,7 +305,7 @@ onBeforeUnmount(() => {
 
 <template>
 
-  <StatusPill :class="{ 'is-beside-bar': isBarOpen && !openPanel, 'is-above-bar': isBarOpen && openPanel }" />
+  <StatusPill :class="{ 'al-is-beside-bar': isBarOpen && !openPanel, 'al-is-above-bar': isBarOpen && openPanel }" />
 
   <PageNote v-if="isEditMode" />
 
@@ -315,7 +315,7 @@ onBeforeUnmount(() => {
     v-if="isShown"
     ref="element"
     class="alchemy-ui alchemy-bar"
-    :class="{ 'is-open': isBarOpen, 'is-wide': openPanel, 'is-editing': isEditMode, 'is-raised': isIos && isPhone }"
+    :class="{ 'al-is-open': isBarOpen, 'al-is-wide': openPanel, 'al-is-editing': isEditMode, 'al-is-raised': isIos && isPhone }"
     aria-label="Editor"
     @focusout="handleFocusOut"
     @pointerenter="handleEnter"
@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
 
     <button
       type="button"
-      class="bump"
+      class="al-bump"
       aria-label="Editor"
       :title="editor?.email"
       :style="{ width: `${bump.width + 1}px`, height: `${bump.height}px` }"
@@ -337,17 +337,17 @@ onBeforeUnmount(() => {
 
       <svg aria-hidden="true" :width="bump.width + 2" :height="bump.height" :viewBox="`0 0 ${bump.width + 2} ${bump.height}`">
 
-        <path class="fill" :d="`${curve}H${bump.width + 2}V1Z`" />
+        <path class="al-fill" :d="`${curve}H${bump.width + 2}V1Z`" />
 
-        <path class="line" :d="curve" />
+        <path class="al-line" :d="curve" />
 
       </svg>
 
-      <span class="face">
+      <span class="al-face">
 
         <EditorFace :name="editor?.name ?? ''" :size="bump.face" :picture="editor?.picture" />
 
-        <span v-if="drafts.length" class="badge" />
+        <span v-if="drafts.length" class="al-badge" />
 
       </span>
 
@@ -355,35 +355,35 @@ onBeforeUnmount(() => {
 
     <!-- The bar behind it -->
 
-    <div class="body">
+    <div class="al-body">
 
-      <div class="content">
+      <div class="al-content">
 
-        <EditorLogo class="logo" :is-named="Boolean( openPanel )" />
+        <EditorLogo class="al-logo" :is-named="Boolean( openPanel )" />
 
         <!-- Form -->
 
-        <div class="drawer">
+        <div class="al-drawer">
 
-          <PublishPanel v-if="shownPanel === 'publish'" class="panel" @done="closeBar" />
+          <PublishPanel v-if="shownPanel === 'publish'" class="al-panel" @done="closeBar" />
 
-          <FindPanel v-else-if="shownPanel === 'find'" class="panel" />
+          <FindPanel v-else-if="shownPanel === 'find'" class="al-panel" />
 
-          <TodoPanel v-else-if="shownPanel === 'todo'" class="panel" />
+          <TodoPanel v-else-if="shownPanel === 'todo'" class="al-panel" />
 
-          <SettingsPanel v-else-if="shownPanel === 'settings'" class="panel" />
+          <SettingsPanel v-else-if="shownPanel === 'settings'" class="al-panel" />
 
-          <component :is="CheckPanel" v-else-if="CheckPanel && shownPanel === 'check'" class="panel" />
+          <component :is="CheckPanel" v-else-if="CheckPanel && shownPanel === 'check'" class="al-panel" />
 
         </div>
 
         <!-- Icons -->
 
-        <div class="column">
+        <div class="al-column">
 
           <BarButton
             :icon="isEditMode ? 'check' : 'pen'"
-            :class="{ done: isEditMode }"
+            :class="{ 'al-done': isEditMode }"
             :label="isEditMode ? 'Done' : 'Edit'"
             :has-tip="!openPanel"
             @click="toggleEditMode"
@@ -429,7 +429,7 @@ onBeforeUnmount(() => {
             @click="togglePanel( 'settings' )"
           />
 
-          <div class="foot">
+          <div class="al-foot">
 
             <!-- For the developer -->
 
@@ -661,27 +661,27 @@ onBeforeUnmount(() => {
   transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.is-open {
+.al-is-open {
   transform: none;
 }
 
 /* Safari paints over what is behind its buttons when a wide bar touches them */
 
-.is-raised {
+.al-is-raised {
   bottom: 4px;
 }
 
-.is-editing {
+.al-is-editing {
   --al-side: #6d5ae6;
 }
 
-.is-wide {
+.al-is-wide {
   --al-fill: var(--al-paper);
 }
 
 /* ---- [ BUMP ] */
 
-.bump {
+.al-bump {
   position: absolute;
   top: 50%;
   right: calc(100% - 1px);
@@ -697,12 +697,12 @@ onBeforeUnmount(() => {
   transform: translateY(-50%);
 }
 
-.bump:focus-visible {
+.al-bump:focus-visible {
   outline: 2px solid #6d5ae6;
   outline-offset: 2px;
 }
 
-.bump svg {
+.al-bump svg {
   position: absolute;
   top: 0;
   left: 0;
@@ -710,25 +710,25 @@ onBeforeUnmount(() => {
   max-width: none;
 }
 
-.fill {
+.al-fill {
   fill: var(--al-fill);
   transition: fill 0.2s;
 }
 
-.line {
+.al-line {
   fill: none;
   stroke: var(--al-side);
   stroke-width: 1.5;
 }
 
-.face {
+.al-face {
   position: absolute;
   top: 50%;
   right: 3px;
   transform: translateY(-50%);
 }
 
-.badge {
+.al-badge {
   position: absolute;
   top: -2px;
   right: -1px;
@@ -741,7 +741,7 @@ onBeforeUnmount(() => {
 
 /* ---- [ BAR ] */
 
-.body {
+.al-body {
   position: relative;
   display: flex;
   border-left: 1.5px solid var(--al-side);
@@ -749,17 +749,17 @@ onBeforeUnmount(() => {
   transition: background-color 0.2s;
 }
 
-.content {
+.al-content {
   display: flex;
   visibility: hidden;
   transition: visibility 0.32s;
 }
 
-.is-open .content {
+.al-is-open .al-content {
   visibility: visible;
 }
 
-.logo {
+.al-logo {
   position: absolute;
   top: 12px;
   left: 12px;
@@ -768,11 +768,11 @@ onBeforeUnmount(() => {
   transition: left 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.is-wide .logo {
+.al-is-wide .al-logo {
   left: 16px;
 }
 
-.drawer {
+.al-drawer {
   flex: none;
   width: 0;
   overflow: hidden;
@@ -780,12 +780,12 @@ onBeforeUnmount(() => {
   transition: width 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.32s;
 }
 
-.is-wide .drawer {
+.al-is-wide .al-drawer {
   width: var(--al-form);
   visibility: visible;
 }
 
-.panel {
+.al-panel {
   width: var(--al-form);
   height: 100%;
   padding-top: 48px;
@@ -802,7 +802,7 @@ onBeforeUnmount(() => {
 
 /* A width, as Safari doesn't count a flex basis when it sizes the bar */
 
-.column {
+.al-column {
   position: relative;
   z-index: 2;
   display: flex;
@@ -815,11 +815,11 @@ onBeforeUnmount(() => {
   background: var(--al-shade);
 }
 
-.done {
+.al-done {
   color: var(--al-accent);
 }
 
-.foot {
+.al-foot {
   position: absolute;
   bottom: 8px;
   display: grid;

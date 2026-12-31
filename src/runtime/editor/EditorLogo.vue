@@ -11,7 +11,7 @@ defineProps<{
 
 <template>
 
-  <div class="alchemy-logo" :class="{ 'is-named': isNamed }" role="img" aria-label="Alchemy">
+  <div class="alchemy-logo" :class="{ 'al-is-named': isNamed }" role="img" aria-label="Alchemy">
 
     <svg
       width="24"
@@ -24,7 +24,7 @@ defineProps<{
       stroke-linejoin="round"
     ><path :d="SIGN" /></svg>
 
-    <svg class="word" fill="currentColor" height="18" :viewBox="WORD_BOX"><path :d="WORD" /></svg>
+    <svg class="al-word" fill="currentColor" height="18" :viewBox="WORD_BOX"><path :d="WORD" /></svg>
 
   </div>
 
@@ -45,7 +45,7 @@ svg {
   max-width: none;
 }
 
-.word {
+.al-word {
   width: 70px;
   opacity: 0;
   clip-path: inset(0 100% 0 0);
@@ -53,7 +53,7 @@ svg {
   transition: clip-path 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.is-named .word {
+.al-is-named .al-word {
   opacity: 1;
   clip-path: inset(0);
   transform: none;
@@ -62,7 +62,7 @@ svg {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .word {
+  .al-word {
     transition: none;
   }
 

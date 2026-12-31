@@ -43,7 +43,7 @@ watch(() => props.picture, () => isBroken.value = false )
 
     <template v-else>{{ initials }}</template>
 
-    <span v-if="isAssistant" class="plug">
+    <span v-if="isAssistant" class="al-plug">
       <EditorIcon name="plug" :size="Math.round( size * 0.45 )" />
     </span>
 
@@ -65,7 +65,7 @@ watch(() => props.picture, () => isBroken.value = false )
   line-height: 1;
 }
 
-.plug {
+.al-plug {
   position: absolute;
   right: -4px;
   bottom: -4px;

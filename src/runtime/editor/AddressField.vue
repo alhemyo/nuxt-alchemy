@@ -45,7 +45,7 @@ async function copy( address: string ) {
 
     <label :for="id">{{ label }}</label>
 
-    <div class="row">
+    <div class="al-row">
 
       <input
         :id="id"
@@ -80,7 +80,7 @@ label {
   font: 500 12px/16px system-ui, sans-serif;
 }
 
-.row {
+.al-row {
   display: flex;
   gap: 6px;
 }

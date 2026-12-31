@@ -25,7 +25,7 @@ const slots = defineSlots<{
   <button
     type="button"
     class="alchemy-button"
-    :class="[ look, { 'is-icon': !slots.default, 'is-outlined': isOutlined }]"
+    :class="[ look && `al-${look}`, { 'al-is-icon': !slots.default, 'al-is-outlined': isOutlined }]"
     :title="label"
     :aria-label="label"
   >
@@ -64,16 +64,16 @@ const slots = defineSlots<{
   cursor: pointer;
 }
 
-.is-icon {
+.al-is-icon {
   width: 32px;
   padding: 0;
 }
 
-.is-outlined:not(.is-icon) {
+.al-is-outlined:not(.al-is-icon) {
   padding: 0 11px;
 }
 
-.is-outlined {
+.al-is-outlined {
   border: 1px solid var(--al-field);
   border-radius: 6px;
 }
@@ -92,31 +92,31 @@ const slots = defineSlots<{
   cursor: default;
 }
 
-.accent {
+.al-accent {
   color: var(--al-accent);
   font-weight: 600;
 }
 
-.danger {
+.al-danger {
   color: var(--al-red);
 }
 
-.main {
+.al-main {
   border-radius: 6px;
   background: #6d5ae6;
   color: #fff;
   font-weight: 500;
 }
 
-.main:hover:not(:disabled) {
+.al-main:hover:not(:disabled) {
   background: #5b48d6;
 }
 
-.main:focus-visible {
+.al-main:focus-visible {
   outline-offset: 2px;
 }
 
-.main:disabled {
+.al-main:disabled {
   opacity: 1;
   background: var(--al-off);
   color: var(--al-off-text);
@@ -128,7 +128,7 @@ const slots = defineSlots<{
     height: var(--al-tap);
   }
 
-  .is-icon {
+  .al-is-icon {
     width: var(--al-tap);
   }
 

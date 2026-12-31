@@ -196,7 +196,7 @@ watch( shown, content => {
     class="alchemy-text alchemy-spot"
     role="textbox"
     contenteditable="plaintext-only"
-    :class="{ 'is-long': isLong, 'alchemy-untranslated': original !== undefined }"
+    :class="{ 'al-is-long': isLong, 'alchemy-untranslated': original !== undefined }"
     :data-hint="original ?? getAddLabel( definition )"
     :aria-label="definition.label"
     :aria-description="original === undefined ? undefined : `Not translated yet. Original: ${original}`"
@@ -240,7 +240,7 @@ watch( shown, content => {
   cursor: text;
 }
 
-.is-long {
+.al-is-long {
   white-space: pre-wrap;
 }
 

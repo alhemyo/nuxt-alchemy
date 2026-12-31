@@ -30,7 +30,7 @@ const trigger = useTemplateRef<HTMLElement>( 'trigger' )
 
 /** Links and files have a popover of their own shape. Lists and calendars bring their own space too. */
 
-const look = computed(() => ({ file: 'is-link', link: 'is-link', date: 'is-roomy', select: 'is-list' })[props.definition.kind as string] ?? 'is-form' )
+const look = computed(() => ({ file: 'al-is-link', link: 'al-is-link', date: 'al-is-roomy', select: 'al-is-list' })[props.definition.kind as string] ?? 'al-is-form' )
 
 async function open() {
 
@@ -99,13 +99,13 @@ function show( value: FieldValue | null, rendered?: PageNode ) {
 
 <style scoped>
 
-.is-form {
+.al-is-form {
   width: 280px;
   max-width: 100%;
   padding: 9px;
 }
 
-.is-roomy {
+.al-is-roomy {
   padding: 7px;
 }
 

@@ -35,11 +35,11 @@ const shown  = computed(() => path.value || ( props.suggestion !== broken.value 
       v-if="shown"
       :src="getAddress( shown )"
       :alt="path ? describeImage( path ) : 'The picture that is used now'"
-      :class="{ 'is-suggested': !path, 'is-for-sharing': isForSharing }"
+      :class="{ 'al-is-suggested': !path, 'al-is-for-sharing': isForSharing }"
       @error="broken = shown"
     >
 
-    <div class="actions">
+    <div class="al-actions">
 
       <EditorButton icon="image" is-outlined aria-haspopup="dialog" @click="opened = 'grid'">{{ path ? 'Replace' : 'Choose' }}</EditorButton>
 
@@ -101,7 +101,7 @@ img {
 
 /* The shape in which others see it */
 
-.is-for-sharing {
+.al-is-for-sharing {
   width: 100%;
   max-height: none;
   aspect-ratio: 1200 / 630;
@@ -110,11 +110,11 @@ img {
 
 /* Like the grey words in an empty field */
 
-.is-suggested {
+.al-is-suggested {
   opacity: 0.55;
 }
 
-.actions {
+.al-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
