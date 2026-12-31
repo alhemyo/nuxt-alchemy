@@ -5,10 +5,12 @@ import { endSteps } from './steps'
 import { todo, loadTodo } from './todo'
 import { sendUnsent } from './unsent'
 import { hasPageSettings } from './details'
+import { useNuxtApp } from '#imports'
 import { needsLook, loadSiteCheck } from './site-check'
 import { isEditMode } from '../shared/mode'
 import { contentVersion } from './content'
 import { getSiteApp, loadPage } from './pages'
+import { hideMarks, lightUpMarks } from './marks'
 import { loadDetails, isEditablePage, shownDocuments } from './details'
 import { isIos, isDark, isPhone, startTheme, toggleTheme } from './theme'
 
@@ -49,6 +51,7 @@ import TodoPanel from './TodoPanel.vue'
 import EditorLogo from './EditorLogo.vue'
 import StatusPill from './StatusPill.vue'
 import BarBackdrop from './BarBackdrop.vue'
+import PencilLayer from './PencilLayer.vue'
 import PublishPanel from './PublishPanel.vue'
 import SettingsPanel from './SettingsPanel.vue'
 
@@ -256,6 +259,21 @@ watch( getPath, () => {
   closeBar()
 })
 
+// ---- [ MARKS ]
+
+// Whoever starts editing sees at once what can be changed, and again on every page they go to
+
+watch( isEditMode, isOn => isOn ? lightUpMarks() : hideMarks(), { flush: 'post' })
+
+const stopMarks = useNuxtApp().hook( 'page:finish', () => {
+
+  if ( isEditMode.value )
+    lightUpMarks()
+
+})
+
+onBeforeUnmount( stopMarks )
+
 // ---- [ PAGES WITHOUT EDITING ]
 
 /** Between two pages, there can be a moment without either. */
@@ -296,6 +314,8 @@ onBeforeUnmount(() => document.removeEventListener( 'pointerdown', handlePointer
 <template>
 
   <StatusPill :class="{ 'is-beside-bar': isBarOpen && !openPanel, 'is-above-bar': isBarOpen && openPanel }" />
+
+  <PencilLayer v-if="isEditMode" />
 
   <PageNote v-if="isEditMode" />
 
@@ -558,7 +578,13 @@ onBeforeUnmount(() => document.removeEventListener( 'pointerdown', handlePointer
   white-space: nowrap;
 }
 
-/* What can be changed on the page. At rest, it looks like the site. */
+/* What can be changed on the page. A faint line shows where, and `marks.ts` lights all of them up for a moment. */
+
+@property --al-light {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 40%;
+}
 
 /* A page can let clicks through to what is behind its words. While they are edited, the words get them. */
 
@@ -567,8 +593,15 @@ onBeforeUnmount(() => document.removeEventListener( 'pointerdown', handlePointer
   pointer-events: auto;
 }
 
+/* Mixed with the colour of the text, the line can also be seen on a dark part of the site. It is close, so two texts
+   above each other don't share a line. */
+
 .alchemy-spot {
+  --al-mark: color-mix(in srgb, #6d5ae6 60%, currentcolor);
+
   cursor: pointer;
+  outline: 1px solid color-mix(in srgb, var(--al-mark) var(--al-light, 40%), transparent);
+  outline-offset: 2px;
 }
 
 :where(.alchemy-spot) {
@@ -576,7 +609,7 @@ onBeforeUnmount(() => document.removeEventListener( 'pointerdown', handlePointer
 }
 
 .alchemy-spot:hover {
-  outline: 1.5px solid #b8adff;
+  outline: 1.5px solid var(--al-mark);
   outline-offset: 5px;
 }
 
@@ -600,6 +633,12 @@ onBeforeUnmount(() => document.removeEventListener( 'pointerdown', handlePointer
 
 :where(.alchemy-untranslated) {
   position: relative;
+}
+
+/* It says enough, so there is no pencil in the same corner */
+
+.alchemy-untranslated {
+  anchor-name: none !important;
 }
 
 .alchemy-untranslated::after {

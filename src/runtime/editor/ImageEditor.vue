@@ -1,6 +1,7 @@
 <script setup lang="ts">
 
 import { nameSpot } from './spots'
+import { usePencil } from './pencils'
 import { getAddLabel } from './values'
 import { getDefinition, canOpenControl } from './state'
 import { ref, watch, computed, shallowRef, useTemplateRef } from 'vue'
@@ -33,6 +34,8 @@ const emit = defineEmits<{
 const isOpen  = ref( false )
 const anchor  = shallowRef<HTMLElement>()
 const trigger = useTemplateRef<HTMLElement>( 'trigger' )
+
+usePencil( trigger )
 
 const image       = computed(() => complete( props.image ))
 const description = computed(() => props.description && complete( props.description ))

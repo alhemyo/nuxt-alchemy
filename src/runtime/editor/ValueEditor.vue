@@ -1,6 +1,7 @@
 <script setup lang="ts">
 
 import { nameSpot } from './spots'
+import { usePencil } from './pencils'
 import { isText } from '../shared/definitions'
 import { canOpenControl } from './state'
 import { ref, computed, useTemplateRef } from 'vue'
@@ -27,6 +28,8 @@ const emit = defineEmits<{
 
 const isOpen  = ref( false )
 const trigger = useTemplateRef<HTMLElement>( 'trigger' )
+
+usePencil( trigger )
 
 /** Links and files have a popover of their own shape. Lists and calendars bring their own space too. */
 
