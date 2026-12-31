@@ -47,9 +47,9 @@ onBeforeUnmount(() => {
       class="alchemy-pencil"
       aria-hidden="true"
       :class="{
-        'is-low':     field.closest( '.alchemy-item' ),
-        'is-inside':  field.tagName === 'IMG',
-        'is-pointed': field === pointed
+        'al-is-low':     field.closest( '.alchemy-item' ),
+        'al-is-inside':  field.tagName === 'IMG',
+        'al-is-pointed': field === pointed
       }"
       :style="{ positionAnchor: name }"
     />
@@ -83,16 +83,16 @@ onBeforeUnmount(() => {
 
 /* The corner above has the dots of the list */
 
-.is-low {
+.al-is-low {
   top: auto;
   bottom: calc(anchor(bottom, 0px) - var(--out));
 }
 
-.is-inside {
+.al-is-inside {
   --out: -8px;
 }
 
-.is-pointed {
+.al-is-pointed {
   opacity: 1;
 }
 

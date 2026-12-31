@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
 
     <!-- What to do -->
 
-    <div v-if="currentStep" :key="steps!.index" class="note is-step" role="status">
+    <div v-if="currentStep" :key="steps!.index" class="al-note al-is-step" role="status">
 
       {{ stepLabel }}
 
@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
 
     <!-- What was done -->
 
-    <div v-else-if="lastChange" class="note" role="status" @pointerenter="holdNote" @pointerleave="releaseNote">
+    <div v-else-if="lastChange" class="al-note" role="status" @pointerenter="holdNote" @pointerleave="releaseNote">
 
       {{ lastChange.isUndone ? 'Undone' : 'Saved' }}
 
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
   width: max-content;
 }
 
-.note {
+.al-note {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
 
 /* The colours of a missing translation, in the light and in the dark */
 
-.is-step {
+.al-is-step {
   padding: 0 0 0 10px;
   border: 0;
   border-radius: 8px;
@@ -314,13 +314,13 @@ button:focus-visible {
   outline: 2px solid #6d5ae6;
 }
 
-.is-step button {
+.al-is-step button {
   width: 28px;
   padding: 0;
   color: inherit;
 }
 
-.is-step button:hover {
+.al-is-step button:hover {
   background: rgb(122 71 5 / 12%);
 }
 
@@ -331,7 +331,7 @@ button:focus-visible {
     padding: 0 14px;
   }
 
-  .is-step button {
+  .al-is-step button {
     width: 44px;
   }
 
@@ -339,7 +339,7 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .note {
+  .al-note {
     animation: none;
   }
 

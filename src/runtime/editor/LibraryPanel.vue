@@ -91,13 +91,13 @@ watch( items, async () => {
 
     <EditorButton
       icon="send"
-      class="upload"
+      class="al-upload"
       is-outlined
       :disabled="Boolean( progress )"
       @click="files?.click()"
     >{{ progress === 'uploading' ? 'Uploading…' : 'Upload' }}</EditorButton>
 
-    <EditorButton icon="x" class="close" label="Close" @click="emit( 'close' )" />
+    <EditorButton icon="x" class="al-close" label="Close" @click="emit( 'close' )" />
 
     <input
       ref="files"
@@ -109,11 +109,11 @@ watch( items, async () => {
 
   </header>
 
-  <div ref="list" class="items">
+  <div ref="list" class="al-items">
 
     <slot v-if="shown.length" />
 
-    <p v-else-if="items" class="nothing" role="status">{{ search ? 'Nothing found' : `No ${word}s yet` }}</p>
+    <p v-else-if="items" class="al-nothing" role="status">{{ search ? 'Nothing found' : `No ${word}s yet` }}</p>
 
   </div>
 
@@ -125,35 +125,35 @@ watch( items, async () => {
 
   <footer v-else>
 
-    <p v-if="problem" class="problem" role="alert">{{ problem }}</p>
+    <p v-if="problem" class="al-problem" role="alert">{{ problem }}</p>
 
-    <div v-else class="about">
+    <div v-else class="al-about">
 
       <template v-if="current">
 
-        <span class="name">{{ name }}</span>
+        <span class="al-name">{{ name }}</span>
 
-        <span class="uses">{{ describeUses( current ) }}</span>
+        <span class="al-uses">{{ describeUses( current ) }}</span>
 
       </template>
 
       <template v-else-if="removed">
 
-        <span class="name" role="status">{{ word === 'file' ? 'File' : 'Picture' }} deleted</span>
+        <span class="al-name" role="status">{{ word === 'file' ? 'File' : 'Picture' }} deleted</span>
 
-        <span class="uses">Publish to update the site</span>
+        <span class="al-uses">Publish to update the site</span>
 
       </template>
 
     </div>
 
-    <div class="actions">
+    <div class="al-actions">
 
       <EditorButton
         v-if="canDelete"
         icon="bin"
         look="danger"
-        class="delete"
+        class="al-delete"
         label="Delete"
         :disabled="Boolean( progress )"
         @click="remove"
@@ -223,7 +223,7 @@ label .alchemy-icon {
 
 /* ---- [ WHAT THERE IS ] */
 
-.items {
+.al-items {
   flex: 1 1 0;
   min-height: 0;
   padding: 5px 24px 20px;
@@ -231,7 +231,7 @@ label .alchemy-icon {
   overscroll-behavior: contain;
 }
 
-.nothing {
+.al-nothing {
   margin: 0;
   padding: 48px 0;
   color: var(--al-mute);
@@ -249,7 +249,7 @@ footer {
   border-top: 1px solid var(--al-line);
 }
 
-.about {
+.al-about {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -258,30 +258,30 @@ footer {
   min-height: 37px;
 }
 
-.name,
-.uses {
+.al-name,
+.al-uses {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.name {
+.al-name {
   font-weight: 500;
 }
 
-.uses {
+.al-uses {
   color: var(--al-help);
   font-size: 12px;
   line-height: 16px;
 }
 
-.problem {
+.al-problem {
   flex: 1;
   margin: 0;
   color: var(--al-red);
 }
 
-.actions {
+.al-actions {
   display: flex;
   gap: 8px;
 }
@@ -306,13 +306,13 @@ footer {
     flex: 1 0 calc(100% - 52px);
   }
 
-  .close {
+  .al-close {
     order: 1;
     margin-right: -10px;
   }
 
   label,
-  .upload {
+  .al-upload {
     order: 2;
   }
 
@@ -320,7 +320,7 @@ footer {
     flex: 1 1 0;
   }
 
-  .items {
+  .al-items {
     padding: 5px 16px 16px;
   }
 
@@ -331,12 +331,12 @@ footer {
     padding: 12px 16px 16px;
   }
 
-  .about,
-  .problem {
+  .al-about,
+  .al-problem {
     flex: none;
   }
 
-  .actions .alchemy-button:not(.delete) {
+  .al-actions .alchemy-button:not(.al-delete) {
     flex: 1;
   }
 

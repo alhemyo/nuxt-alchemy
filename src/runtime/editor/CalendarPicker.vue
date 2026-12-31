@@ -121,14 +121,14 @@ async function chooseYear( year: number ) {
 
   <div class="alchemy-calendar" role="group" :aria-label="label">
 
-    <div class="head">
+    <div class="al-head">
 
       <EditorButton icon="left" :label="isYearsOpen ? 'Earlier years' : 'Month before'" @click="turn( -1 )" />
 
       <button
         ref="title"
         type="button"
-        class="title"
+        class="al-title"
         title="Choose a year"
         :aria-expanded="isYearsOpen"
         @click="toggleYears"
@@ -146,7 +146,7 @@ async function chooseYear( year: number ) {
 
     <!-- Years -->
 
-    <div v-if="isYearsOpen" class="years">
+    <div v-if="isYearsOpen" class="al-years">
 
       <button
         v-for="{ year, isOff } in years"
@@ -161,7 +161,7 @@ async function chooseYear( year: number ) {
 
     <!-- Days -->
 
-    <div v-else class="days">
+    <div v-else class="al-days">
 
       <span v-for="name in WEEK" :key="name" aria-hidden="true">{{ name }}</span>
 
@@ -189,14 +189,14 @@ async function chooseYear( year: number ) {
   width: calc(7 * var(--al-cell));
 }
 
-.head {
+.al-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 6px;
 }
 
-.title {
+.al-title {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -215,47 +215,47 @@ async function chooseYear( year: number ) {
   cursor: pointer;
 }
 
-.title:hover {
+.al-title:hover {
   background: var(--al-hover);
 }
 
-.title:focus-visible {
+.al-title:focus-visible {
   outline: 2px solid #6d5ae6;
   outline-offset: 1px;
 }
 
-.title .alchemy-icon {
+.al-title .alchemy-icon {
   transition: transform 0.2s;
 }
 
-.title[aria-expanded='true'] .alchemy-icon {
+.al-title[aria-expanded='true'] .alchemy-icon {
   transform: rotate(180deg);
 }
 
 /* As high as a month of five weeks, so the calendar hardly moves */
 
-.years {
+.al-years {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: calc((24px + 5 * var(--al-cell)) / 5);
 }
 
-.days {
+.al-days {
   display: grid;
   grid-template-columns: repeat(7, var(--al-cell));
   grid-template-rows: 24px;
   grid-auto-rows: var(--al-cell);
 }
 
-.days span {
+.al-days span {
   height: 24px;
   color: var(--al-mute);
   font-size: 12px;
   text-align: center;
 }
 
-.days button,
-.years button {
+.al-days button,
+.al-years button {
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -271,25 +271,25 @@ async function chooseYear( year: number ) {
   cursor: pointer;
 }
 
-.days button:hover:not(:disabled),
-.years button:hover:not(:disabled) {
+.al-days button:hover:not(:disabled),
+.al-years button:hover:not(:disabled) {
   background: var(--al-hover);
 }
 
-.days button[aria-pressed='true'],
-.years button[aria-pressed='true'] {
+.al-days button[aria-pressed='true'],
+.al-years button[aria-pressed='true'] {
   background: #6d5ae6;
   color: #fff;
 }
 
-.days button:focus-visible,
-.years button:focus-visible {
+.al-days button:focus-visible,
+.al-years button:focus-visible {
   outline: 2px solid #6d5ae6;
   outline-offset: 1px;
 }
 
-.days button:disabled,
-.years button:disabled {
+.al-days button:disabled,
+.al-years button:disabled {
   opacity: 0.35;
   cursor: default;
 }
@@ -304,7 +304,7 @@ async function chooseYear( year: number ) {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .title .alchemy-icon {
+  .al-title .alchemy-icon {
     transition: none;
   }
 

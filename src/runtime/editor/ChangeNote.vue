@@ -39,7 +39,7 @@ const change = computed(() => {
   <span
     v-if="change"
     class="alchemy-change-note"
-    :class="{ 'is-beside-switch': isBesideSwitch }"
+    :class="{ 'al-is-beside-switch': isBesideSwitch }"
     role="status"
     @pointerenter="holdNote"
     @pointerleave="releaseNote"
@@ -75,7 +75,7 @@ const change = computed(() => {
   animation: alchemy-note 0.18s ease-out;
 }
 
-.is-beside-switch {
+.al-is-beside-switch {
   top: -2px;
   right: 40px;
 }
@@ -123,7 +123,7 @@ button:focus-visible {
     top: -14px;
   }
 
-  .is-beside-switch {
+  .al-is-beside-switch {
     top: -12px;
   }
 

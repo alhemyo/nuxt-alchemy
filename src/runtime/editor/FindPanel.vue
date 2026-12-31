@@ -129,9 +129,9 @@ onMounted(() => {
 
     </label>
 
-    <div class="list">
+    <div class="al-list">
 
-      <p v-if="problem" role="alert" class="problem">{{ problem }}</p>
+      <p v-if="problem" role="alert" class="al-problem">{{ problem }}</p>
 
       <p v-else-if="found" role="status" :class="{ 'alchemy-hidden': total }">{{ total ? `${total} found` : 'Nothing found' }}</p>
 
@@ -144,7 +144,7 @@ onMounted(() => {
 
         <PageRow v-for="( place, index ) in page.places" :key="index" @click="openPlace( page, place )">
 
-          <span class="words">{{ place.before }}<mark>{{ place.words }}</mark>{{ place.after }}</span>
+          <span class="al-words">{{ place.before }}<mark>{{ place.words }}</mark>{{ place.after }}</span>
 
         </PageRow>
 
@@ -185,7 +185,7 @@ label .alchemy-icon {
   padding-left: 32px;
 }
 
-.list {
+.al-list {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
@@ -198,7 +198,7 @@ label .alchemy-icon {
 
 /* Two lines are enough to know the place */
 
-.words {
+.al-words {
   display: -webkit-box;
   flex: 1;
   min-width: 0;
@@ -221,7 +221,7 @@ p {
   color: var(--al-mute);
 }
 
-.problem {
+.al-problem {
   color: var(--al-red);
 }
 

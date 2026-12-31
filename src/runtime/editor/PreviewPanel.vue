@@ -75,11 +75,11 @@ async function copy() {
 
       <template v-else>
 
-        <div class="link">
+        <div class="al-link">
 
           <label :for="id">Link to this page</label>
 
-          <div class="row">
+          <div class="al-row">
 
             <input
               :id="id"
@@ -103,7 +103,7 @@ async function copy() {
 
       </template>
 
-      <p v-if="problem" class="problem" role="alert">{{ problem }}</p>
+      <p v-if="problem" class="al-problem" role="alert">{{ problem }}</p>
 
     </section>
 
@@ -139,7 +139,7 @@ p {
   line-height: 18px;
 }
 
-.link {
+.al-link {
   display: grid;
   gap: 4px;
 }
@@ -150,7 +150,7 @@ label {
   font: 500 12px/16px system-ui, sans-serif;
 }
 
-.row {
+.al-row {
   display: flex;
   gap: 6px;
 }
@@ -168,7 +168,7 @@ small {
   line-height: 16px;
 }
 
-.problem {
+.al-problem {
   color: var(--al-red);
 }
 

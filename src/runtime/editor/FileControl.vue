@@ -27,15 +27,15 @@ const shown  = computed(() => path.value || props.original )
 
 <template>
 
-  <div class="alchemy-file-control" role="group" :aria-label="label" :class="{ 'is-row': isOnPage }">
+  <div class="alchemy-file-control" role="group" :aria-label="label" :class="{ 'al-is-row': isOnPage }">
 
     <!-- Another tab, so nothing on this page is lost -->
 
     <a
       v-if="shown"
-      class="file"
+      class="al-file"
       target="_blank"
-      :class="{ 'is-suggested': !path }"
+      :class="{ 'al-is-suggested': !path }"
       :href="getAddress( shown )"
       :title="getFileName( shown )"
     >
@@ -46,7 +46,7 @@ const shown  = computed(() => path.value || props.original )
 
     </a>
 
-    <div class="actions">
+    <div class="al-actions">
 
       <EditorButton
         icon="file"
@@ -97,7 +97,7 @@ const shown  = computed(() => path.value || props.original )
   min-width: 0;
 }
 
-.file {
+.al-file {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -108,13 +108,13 @@ const shown  = computed(() => path.value || props.original )
   text-decoration: none;
 }
 
-.file:hover span {
+.al-file:hover span {
   text-decoration: underline;
 }
 
 /* The end of a long name says less than its start */
 
-.file span {
+.al-file span {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -123,11 +123,11 @@ const shown  = computed(() => path.value || props.original )
 
 /* Like the grey words in an empty field */
 
-.is-suggested {
+.al-is-suggested {
   opacity: 0.55;
 }
 
-.actions {
+.al-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -136,20 +136,20 @@ const shown  = computed(() => path.value || props.original )
 
 /* ---- [ IN A ROW ] */
 
-.is-row {
+.al-is-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   max-width: 420px;
 }
 
-.is-row .file {
+.al-is-row .al-file {
   flex: 0 1 auto;
   max-width: 240px;
   padding: 0 8px 0 10px;
 }
 
-.is-row .actions {
+.al-is-row .al-actions {
   flex: none;
   flex-wrap: nowrap;
   gap: 0;
@@ -158,7 +158,7 @@ const shown  = computed(() => path.value || props.original )
 
 @media (max-width: 640px) {
 
-  .file {
+  .al-file {
     min-height: var(--al-tap);
   }
 

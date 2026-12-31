@@ -60,11 +60,11 @@ load()
 
   <section class="alchemy-check alchemy-scroll" aria-label="Site check" :aria-busy="!isLoaded">
 
-    <p v-if="problem" class="problem" role="alert">{{ problem.replaceAll( '`', '' ) }}</p>
+    <p v-if="problem" class="al-problem" role="alert">{{ problem.replaceAll( '`', '' ) }}</p>
 
     <!-- What was known before stays, until the new answer is there -->
 
-    <div v-for="{ open, title } in groups" :key="title" class="group">
+    <div v-for="{ open, title } in groups" :key="title" class="al-group">
 
       <h2>
 
@@ -74,17 +74,17 @@ load()
 
       </h2>
 
-      <p v-for="{ mark, text, canWait } in open" :key="text" :class="{ wrong: mark === '✗' && !canWait }">
+      <p v-for="{ mark, text, canWait } in open" :key="text" :class="{ 'al-wrong': mark === '✗' && !canWait }">
         <component :is="isCode ? 'code' : 'span'" v-for="( { part, isCode }, index ) in split( text )" :key="index">{{ part }}</component>
       </p>
 
     </div>
 
-    <p v-if="!isLoaded" class="busy" role="status">Checking…</p>
+    <p v-if="!isLoaded" class="al-busy" role="status">Checking…</p>
 
     <!-- One command takes care of most of it -->
 
-    <div v-if="needsSetup" class="command">
+    <div v-if="needsSetup" class="al-command">
 
       <code>{{ COMMAND }}</code>
 
@@ -98,7 +98,7 @@ load()
 
 <style scoped>
 
-.group {
+.al-group {
   display: grid;
   gap: 4px;
   min-width: 0;
@@ -127,8 +127,8 @@ p {
   overflow-wrap: anywhere;
 }
 
-.wrong,
-.problem {
+.al-wrong,
+.al-problem {
   color: var(--al-red);
 }
 
@@ -141,13 +141,13 @@ code {
   font: 12px/18px ui-monospace, monospace;
 }
 
-.command {
+.al-command {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.command code {
+.al-command code {
   flex: 1;
   padding: 6px 10px;
   border: 1px solid var(--al-field);

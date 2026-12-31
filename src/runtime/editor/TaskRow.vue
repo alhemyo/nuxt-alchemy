@@ -26,11 +26,11 @@ defineProps<{
 
     <img v-if="row.task.image" :src="getAddress( row.task.image )" alt="">
 
-    <span class="words">
+    <span class="al-words">
 
-      <span class="title">{{ row.title }}</span>
+      <span class="al-title">{{ row.title }}</span>
 
-      <span v-if="place || row.quote" :class="[ 'quote', { 'is-whole': place } ]">{{ [ place, row.quote ].filter( Boolean ).join( ': ' ) }}</span>
+      <span v-if="place || row.quote" :class="[ 'al-quote', { 'al-is-whole': place } ]">{{ [ place, row.quote ].filter( Boolean ).join( ': ' ) }}</span>
 
     </span>
 
@@ -50,26 +50,26 @@ img {
   object-fit: cover;
 }
 
-.words {
+.al-words {
   display: grid;
   flex: 1;
   min-width: 0;
 }
 
-.title,
-.quote {
+.al-title,
+.al-quote {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.quote {
+.al-quote {
   color: var(--al-help);
   font-size: 12px;
   line-height: 16px;
 }
 
-.is-whole {
+.al-is-whole {
   white-space: normal;
   overflow-wrap: anywhere;
 }

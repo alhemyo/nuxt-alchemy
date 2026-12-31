@@ -94,11 +94,11 @@ function chooseTime( event: Event ) {
 
 <template>
 
-  <div class="alchemy-control" :class="{ 'is-row': definition.kind === 'switch' }">
+  <div class="alchemy-control" :class="{ 'al-is-row': definition.kind === 'switch' }">
 
     <component
       :is="hasButtons || isOnPage ? 'span' : 'label'"
-      class="label"
+      class="al-label"
       :class="{ 'alchemy-hidden': isBare }"
       :for="hasButtons || isOnPage ? undefined : id"
     >{{ definition.label }}<template v-if="isOptional">, if you like</template></component>
@@ -243,7 +243,7 @@ function chooseTime( event: Event ) {
 
     <!-- Explanation -->
 
-    <p v-if="problem" class="problem" role="alert">{{ problem }}</p>
+    <p v-if="problem" class="al-problem" role="alert">{{ problem }}</p>
 
     <p v-else-if="definition.help && !isBare">{{ definition.help }}</p>
 
@@ -263,16 +263,16 @@ function chooseTime( event: Event ) {
   min-width: 0;
 }
 
-.is-row {
+.al-is-row {
   grid-template-columns: 1fr auto;
   align-items: center;
 }
 
-.is-row p {
+.al-is-row p {
   grid-column: 1 / -1;
 }
 
-.label {
+.al-label {
   display: block;
   margin: 0;
   padding: 0;
@@ -280,7 +280,7 @@ function chooseTime( event: Event ) {
   font: 500 12px/16px system-ui, sans-serif;
 }
 
-.is-row .label {
+.al-is-row .al-label {
   font: 400 var(--al-text)/20px system-ui, sans-serif;
 }
 
@@ -292,13 +292,13 @@ p {
   font: 400 11px/15px system-ui, sans-serif;
 }
 
-p.problem {
+p.al-problem {
   color: var(--al-red);
 }
 
 /* Under something without a space of its own */
 
-.alchemy-link.is-chip ~ p {
+.alchemy-link.al-is-chip ~ p {
   max-width: 240px;
   padding: 0 12px 8px;
 }

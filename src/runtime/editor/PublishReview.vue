@@ -95,11 +95,11 @@ onMounted(() => {
 
       <PublishCheck />
 
-      <div v-for="place in places" :key="place.key" class="place">
+      <div v-for="place in places" :key="place.key" class="al-place">
 
         <h3>{{ place.name }}</h3>
 
-        <div v-for="section in place.sections" :key="getDraftKey( section.drafts[0]! )" class="section">
+        <div v-for="section in place.sections" :key="getDraftKey( section.drafts[0]! )" class="al-section">
 
           <ul>
 
@@ -125,11 +125,11 @@ onMounted(() => {
 
           <!-- Who made them, and when the last one was -->
 
-          <div v-if="!section.drafts.every( isDropped )" class="who">
+          <div v-if="!section.drafts.every( isDropped )" class="al-who">
 
             <EditorFace :name="section.name" :size="16" :picture="section.picture" />
 
-            <small class="name">{{ section.isOwn ? 'You' : section.name }}</small>
+            <small class="al-name">{{ section.isOwn ? 'You' : section.name }}</small>
 
             <small>{{ describeMoment( Math.max( ...section.drafts.map( draft => draft.updatedAt ))) }}</small>
 
@@ -187,12 +187,12 @@ h3 {
   letter-spacing: normal;
 }
 
-.place {
+.al-place {
   display: grid;
   gap: 8px;
 }
 
-.place + .place {
+.al-place + .al-place {
   padding-top: 16px;
   border-top: 1px solid var(--al-line);
 }
@@ -220,30 +220,30 @@ small {
   line-height: 16px;
 }
 
-.section {
+.al-section {
   display: grid;
   gap: 8px;
   min-width: 0;
 }
 
-.section + .section {
+.al-section + .al-section {
   margin-top: 8px;
 }
 
-.who {
+.al-who {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.name {
+.al-name {
   overflow: hidden;
   min-width: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.who small:last-child {
+.al-who small:last-child {
   flex: none;
   margin-left: auto;
 }
@@ -262,7 +262,7 @@ label {
   font: 500 12px/16px system-ui, sans-serif;
 }
 
-footer .main {
+footer .al-main {
   width: 100%;
   height: 34px;
   margin-top: 6px;
@@ -270,7 +270,7 @@ footer .main {
 
 @media (max-width: 640px) {
 
-  footer .main {
+  footer .al-main {
     height: var(--al-tap);
   }
 

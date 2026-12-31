@@ -46,7 +46,7 @@ defineSlots<{
     <EditorButton
       icon="bin"
       look="danger"
-      class="bin"
+      class="al-bin"
       :label="canRemove ? 'Remove' : 'This can’t be removed. The list would be too short.'"
       :disabled="isBusy || !canRemove"
       @click="emit( 'remove' )"
@@ -63,7 +63,7 @@ defineSlots<{
   align-items: center;
 }
 
-.bin {
+.al-bin {
   margin-left: auto;
 }
 
