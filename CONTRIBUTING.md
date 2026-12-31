@@ -20,7 +20,14 @@ For anything larger than a small fix, open an issue first, so you don't do work 
 5. Run `npm run typecheck` and `npm test`.
 6. Open a pull request that says what changes for the people who use Alchemy.
 
-[The design](notes/design.md) explains how it all works.
+## What is where
+
+- **`playground`** is for trying things out.
+- **`starter`** is what `nuxt-alchemy new` copies, so don't start it there. Its `gitignore` has no dot, because npm would leave the
+  file out. The copy gets the right name.
+- **`docs`** is the documentation site, made with Docus and edited with Alchemy itself. Run `npm --prefix docs install` once, then
+  `npm run docs`.
+- **`notes`** has [the design](notes/design.md), which explains how it all works, and [Editing rich text](notes/markdown.md).
 
 ## What fits
 

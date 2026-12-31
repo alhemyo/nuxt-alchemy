@@ -1,7 +1,10 @@
 # Alchemy
 
-A Nuxt module for editing Nuxt Content directly on the page. You build the site and decide what is editable. The owner
-signs in, clicks a text, a price or a photo, sees the change on the real page, and publishes it as a commit to GitHub.
+Git-based inline content editor for Nuxt apps.
+
+![A heading being edited on the page of a pottery studio](https://alchemy.alhemyos.com/video/editing.webp)
+
+You build the site with Nuxt Content and decide what is editable. The owner signs in, clicks a text, a price or a photo, sees the change on the real page, and publishes it as a commit to GitHub.
 
 - Drafts that only editors see, on the site's own pages
 - Text, rich text, images, files, dates, numbers, switches, dropdowns and lists, set by your content schema
@@ -63,36 +66,20 @@ In a new Nuxt site, put `<NuxtPage />` in `app/app.vue` first. Start the site, m
 
 ## Documentation
 
-- **Get started:** [Introduction](docs/content/docs/1.start/1.introduction.md), [How it works](docs/content/docs/1.start/2.how-it-works.md),
-  [Installation](docs/content/docs/1.start/3.installation.md), [Your first page](docs/content/docs/1.start/4.first-page.md)
-- **Make it editable:** [Fields](docs/content/docs/2.build/1.fields.md), [Lists](docs/content/docs/2.build/2.lists.md),
-  [Rich text](docs/content/docs/2.build/3.rich-text.md), [Images and files](docs/content/docs/2.build/4.images-and-files.md),
-  [Links](docs/content/docs/2.build/5.links.md), [Pages](docs/content/docs/2.build/6.pages.md),
-  [Settings](docs/content/docs/2.build/7.settings.md), [Languages](docs/content/docs/2.build/8.languages.md)
-- **Go online:** [Connect GitHub](docs/content/docs/3.publish/1.publishing.md), [Invite your editors](docs/content/docs/3.publish/2.signing-in.md),
-  [Deploy](docs/content/docs/3.publish/3.going-live.md), [Where drafts are kept](docs/content/docs/3.publish/4.drafts.md)
-- **[Guide for editors](docs/content/docs/4.editors/1.first-steps.md)**, without any code
-- **Reference:** [Configuration](docs/content/docs/5.reference/1.configuration.md), [Components](docs/content/docs/5.reference/2.components.md),
-  [Functions](docs/content/docs/5.reference/3.functions.md), [Environment variables](docs/content/docs/5.reference/4.environment.md),
-  [Commands](docs/content/docs/5.reference/5.commands.md), [When something is off](docs/content/docs/5.reference/6.when-something-is-off.md)
+- **Get started:** [Introduction](https://alchemy.alhemyos.com/docs/start/introduction), [How it works](https://alchemy.alhemyos.com/docs/start/how-it-works),
+  [Installation](https://alchemy.alhemyos.com/docs/start/installation), [Your first page](https://alchemy.alhemyos.com/docs/start/first-page)
+- **Make it editable:** [Fields](https://alchemy.alhemyos.com/docs/build/fields), [Lists](https://alchemy.alhemyos.com/docs/build/lists),
+  [Rich text](https://alchemy.alhemyos.com/docs/build/rich-text), [Images and files](https://alchemy.alhemyos.com/docs/build/images-and-files),
+  [Links](https://alchemy.alhemyos.com/docs/build/links), [Pages](https://alchemy.alhemyos.com/docs/build/pages),
+  [Settings](https://alchemy.alhemyos.com/docs/build/settings), [Languages](https://alchemy.alhemyos.com/docs/build/languages)
+- **Go online:** [Connect GitHub](https://alchemy.alhemyos.com/docs/publish/publishing), [Invite your editors](https://alchemy.alhemyos.com/docs/publish/signing-in),
+  [Deploy](https://alchemy.alhemyos.com/docs/publish/going-live), [Where drafts are kept](https://alchemy.alhemyos.com/docs/publish/drafts)
+- **[Guide for editors](https://alchemy.alhemyos.com/docs/editors/first-steps)**, without any code
+- **Reference:** [Configuration](https://alchemy.alhemyos.com/docs/reference/configuration), [Components](https://alchemy.alhemyos.com/docs/reference/components),
+  [Functions](https://alchemy.alhemyos.com/docs/reference/functions), [Environment variables](https://alchemy.alhemyos.com/docs/reference/environment),
+  [Commands](https://alchemy.alhemyos.com/docs/reference/commands), [When something is off](https://alchemy.alhemyos.com/docs/reference/when-something-is-off)
 
-## Work on Alchemy
-
-```bash
-npm install
-npm run dev:prepare
-npm run dev
-
-npm test
-npm run typecheck
-```
-
-- **`playground`** is for trying things out.
-- **`starter`** is what `nuxt-alchemy new` copies, so don't start it there. Its `gitignore` has no dot, because npm would leave the
-  file out. The copy gets the right name.
-- **`docs`** is the documentation site, made with Docus and edited with Alchemy itself. Run `npm --prefix docs install` once, then
-  `npm run docs`.
-- **`notes`** has [the design](notes/design.md), which explains how it all works, and [Editing rich text](notes/markdown.md).
+## Contribute
 
 Changes are welcome as pull requests. [How to contribute](CONTRIBUTING.md) has the details, and [Security](SECURITY.md) how to report
 a security problem in private.

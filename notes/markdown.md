@@ -1,7 +1,7 @@
 # Editing rich text
 
 Status: built, 27 December 2026. It covers step 4 of the [build order](design.md#build-order), images included,
-which come next. Publishing was tested against a stand-in for GitHub, not yet on a real repository.
+which come next. Publishing was tried on real repositories.
 
 A rich text is a text with formatting. It can be the text of a Markdown page, or one field of a YAML file. Either
 way, **what the developer defined as one field is one piece for the owner:** one editor, one draft, one Undo,

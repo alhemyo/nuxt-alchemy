@@ -1,8 +1,13 @@
 {
   "name": "nuxt-alchemy",
-  "version": "0.1.0-beta.11",
-  "description": "Edit Nuxt Content directly on the page, preview it as a draft and publish it to GitHub.",
+  "version": "0.3.0",
+  "description": "Git-based inline content editor for Nuxt apps",
   "homepage": "https://alchemy.alhemyos.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alhemyo/nuxt-alchemy.git"
+  },
+  "bugs": "https://github.com/alhemyo/nuxt-alchemy/issues",
   "keywords": [
     "nuxt",
     "nuxt-module",
