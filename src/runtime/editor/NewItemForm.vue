@@ -100,7 +100,7 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
 
     <p v-if="mainReason" role="alert">{{ mainReason }}</p>
 
-    <div class="actions">
+    <div class="al-actions">
 
       <EditorButton @click="emit( 'close' )">Cancel</EditorButton>
 
@@ -126,7 +126,7 @@ p {
   font-size: 12px;
 }
 
-.actions {
+.al-actions {
   display: flex;
   justify-content: flex-end;
   gap: 6px;

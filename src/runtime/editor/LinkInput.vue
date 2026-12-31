@@ -112,7 +112,7 @@ defineExpose({ focus: () => input.value?.focus() })
 
 <template>
 
-  <div class="alchemy-link" :class="{ 'is-chip': isChip }">
+  <div class="alchemy-link" :class="{ 'al-is-chip': isChip }">
 
     <EditorIcon v-if="isChip" name="link" :size="16" />
 
@@ -143,7 +143,7 @@ defineExpose({ focus: () => input.value?.focus() })
 
     <EditorButton
       icon="file"
-      class="files"
+      class="al-files"
       label="Link to a file"
       aria-haspopup="dialog"
       @mousedown.prevent
@@ -198,7 +198,7 @@ defineExpose({ focus: () => input.value?.focus() })
 
 /* Inside the field, at its end */
 
-.files {
+.al-files {
   position: absolute;
   top: 0;
   right: 0;
@@ -256,7 +256,7 @@ small {
 
 /* ---- [ IN A ROW ] */
 
-.is-chip {
+.al-is-chip {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -265,12 +265,12 @@ small {
   color: var(--al-mute);
 }
 
-.is-chip .files {
+.al-is-chip .al-files {
   position: static;
   margin-right: -8px;
 }
 
-.is-chip .alchemy-field {
+.al-is-chip .alchemy-field {
   width: 170px;
   padding: 4px 0;
   border: 0;
@@ -279,21 +279,21 @@ small {
   text-overflow: ellipsis;
 }
 
-.is-chip .alchemy-field:focus-visible {
+.al-is-chip .alchemy-field:focus-visible {
   outline: none;
 }
 
-.is-chip .alchemy-field[aria-invalid='true'] {
+.al-is-chip .alchemy-field[aria-invalid='true'] {
   color: var(--al-red);
 }
 
 @media (max-width: 640px) {
 
-  .is-chip {
+  .al-is-chip {
     height: 44px;
   }
 
-  .is-chip .alchemy-field {
+  .al-is-chip .alchemy-field {
     width: 130px;
   }
 

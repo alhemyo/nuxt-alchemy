@@ -28,6 +28,8 @@ export interface AlchemySettings {
   /** Development only: the secret that marks requests from this computer. */
   computer?: string
   loginPath: string
+  /** Whether editors may connect their assistants. */
+  assistants?: boolean
 }
 
 export function getSettings( event?: H3Event ) {

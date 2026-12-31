@@ -2,6 +2,7 @@ import { baseUrl } from './images'
 import { watch, createApp } from 'vue'
 import { useNuxtApp } from '#imports'
 import { loadTimeZone } from './time-zone'
+import { hasAssistants } from './assistants'
 import { hasUnsent, startUnsent } from './unsent'
 import { pageCollections } from './pages'
 import { refreshContent, contentVersion } from './content'
@@ -36,7 +37,7 @@ export async function startEditor( siteBase: string ) {
   if ( session.editor && session.canWait )
     startUnsent( session.editor.email )
 
-  const schema = await $fetch<{ fields: Record<string, FieldDefinition[]>, settings: string[], canPublish: boolean, languages: Record<string, string>, pages: PageCollection[] }>( '/api/_alchemy/fields' )
+  const schema = await $fetch<{ fields: Record<string, FieldDefinition[]>, settings: string[], canPublish: boolean, hasAssistants: boolean, languages: Record<string, string>, pages: PageCollection[] }>( '/api/_alchemy/fields' )
 
   editor.value      = session.editor
   settings.value    = schema.settings
@@ -45,6 +46,7 @@ export async function startEditor( siteBase: string ) {
   canPublish.value  = schema.canPublish
   definitions.value = schema.fields
 
+  hasAssistants.value   = schema.hasAssistants
   pageCollections.value = schema.pages
 
   // A cached or prerendered page was made for visitors, so its content is loaded again with the drafts. And no

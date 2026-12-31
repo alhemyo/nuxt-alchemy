@@ -386,7 +386,7 @@ function handleFocusOut( event: FocusEvent ) {
     <div
       ref="element"
       class="alchemy-ui alchemy-text-toolbar"
-      :class="{ 'is-inline': isInline }"
+      :class="{ 'al-is-inline': isInline }"
       role="toolbar"
       aria-label="Formatting"
       :style="style"
@@ -428,7 +428,7 @@ function handleFocusOut( event: FocusEvent ) {
 
         <CodeTools v-if="isCode" :run="run" :apply="apply" :state="state" />
 
-        <span v-else class="note">Only a developer can change this</span>
+        <span v-else class="al-note">Only a developer can change this</span>
 
         <EditorButton icon="up" label="Write above it" @mousedown.prevent @click="run( addParagraph( true ))" />
 
@@ -440,7 +440,7 @@ function handleFocusOut( event: FocusEvent ) {
 
       <div
         v-else-if="isLinkOpen"
-        class="link"
+        class="al-link"
         role="group"
         aria-label="Link"
         @keydown.esc.prevent.stop="closeLink"
@@ -476,7 +476,7 @@ function handleFocusOut( event: FocusEvent ) {
       <template v-else>
 
         <EditorButton
-          class="letter"
+          class="al-letter"
           label="Bold"
           :aria-pressed="isActive( 'strong' )"
           @mousedown.prevent
@@ -484,7 +484,7 @@ function handleFocusOut( event: FocusEvent ) {
         ><b>B</b></EditorButton>
 
         <EditorButton
-          class="letter"
+          class="al-letter"
           label="Italic"
           :aria-pressed="isActive( 'em' )"
           @mousedown.prevent
@@ -519,7 +519,7 @@ function handleFocusOut( event: FocusEvent ) {
         <template v-if="!isSimple">
 
           <EditorButton
-            class="letter"
+            class="al-letter"
             label="Heading"
             :aria-pressed="kind === 'heading-2'"
             @mousedown.prevent
@@ -527,7 +527,7 @@ function handleFocusOut( event: FocusEvent ) {
           ><b>H</b></EditorButton>
 
           <EditorButton
-            class="letter is-small"
+            class="al-letter al-is-small"
             label="Smaller heading"
             :aria-pressed="kind === 'heading-3'"
             @mousedown.prevent
@@ -565,7 +565,7 @@ function handleFocusOut( event: FocusEvent ) {
 <style scoped>
 
 .alchemy-text-toolbar,
-.link {
+.al-link {
   display: flex;
   align-items: center;
 }
@@ -586,7 +586,7 @@ function handleFocusOut( event: FocusEvent ) {
   box-shadow: 0 6px 20px rgb(28 26 39 / 12%);
 }
 
-.alchemy-text-toolbar.is-inline {
+.alchemy-text-toolbar.al-is-inline {
   position: static;
   width: auto;
   max-width: 100%;
@@ -597,21 +597,21 @@ function handleFocusOut( event: FocusEvent ) {
   box-shadow: none;
 }
 
-.link {
+.al-link {
   flex-wrap: wrap;
 }
 
-.letter {
+.al-letter {
   width: 32px;
   padding: 0;
   font-size: 15px;
 }
 
-.letter i {
+.al-letter i {
   font-family: Georgia, serif;
 }
 
-.letter.is-small {
+.al-letter.al-is-small {
   font-size: 12px;
 }
 
@@ -620,7 +620,7 @@ function handleFocusOut( event: FocusEvent ) {
   color: var(--al-accent);
 }
 
-.note {
+.al-note {
   padding: 0 10px;
   color: var(--al-mute);
 }
@@ -637,7 +637,7 @@ function handleFocusOut( event: FocusEvent ) {
   background: none;
 }
 
-.alchemy-text-toolbar > :deep(.is-language) {
+.alchemy-text-toolbar > :deep(.al-is-language) {
   flex-basis: 96px;
   width: 96px;
   border-left-width: 0;
@@ -661,16 +661,16 @@ p {
 
 @media (max-width: 640px) {
 
-  .alchemy-text-toolbar:not(.is-inline) {
+  .alchemy-text-toolbar:not(.al-is-inline) {
     max-width: calc(100vw - 32px);
     overflow-x: auto;
   }
 
-  .alchemy-text-toolbar:has(.link) {
+  .alchemy-text-toolbar:has(.al-link) {
     overflow: visible;
   }
 
-  .letter {
+  .al-letter {
     width: 44px;
   }
 

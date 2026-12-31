@@ -65,11 +65,11 @@ load()
       @choose="value => chosen = value"
     />
 
-    <div class="list">
+    <div class="al-list">
 
-      <p v-if="problem" class="problem" role="alert">{{ problem }}</p>
+      <p v-if="problem" class="al-problem" role="alert">{{ problem }}</p>
 
-      <p v-else-if="isLoaded && !pages.length" class="empty">
+      <p v-else-if="isLoaded && !pages.length" class="al-empty">
 
         <EditorIcon name="check" />
 
@@ -92,7 +92,7 @@ load()
   flex-direction: column;
 }
 
-.list {
+.al-list {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
@@ -108,18 +108,18 @@ p {
   padding: 0 8px;
 }
 
-.problem {
+.al-problem {
   color: var(--al-red);
 }
 
-.empty {
+.al-empty {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--al-mute);
 }
 
-.empty .alchemy-icon {
+.al-empty .alchemy-icon {
   color: var(--al-accent);
 }
 

@@ -1,6 +1,6 @@
 import { getLoginApp } from '../utils/login'
 import { getQuery, defineEventHandler } from 'h3'
-import { getSafePath, getSiteOrigin } from '../utils/settings'
+import { getSafePath, getSettings, getSiteOrigin } from '../utils/settings'
 import { escapeText, getSiteName, renderPlainPage } from '../utils/plain-page'
 
 const PROBLEMS: Record<string, string> = {
@@ -23,6 +23,7 @@ export default defineEventHandler( event => {
   const path            = getSafePath( to, origin )
   const name            = getSiteName( event )
   const providers       = PROVIDERS.filter( provider => getLoginApp( event, provider.id ))
+  const isForAssistant  = path.startsWith( `${getSettings( event ).loginPath}/allow?` )
   const canSignIn       = providers.length > 0 || import.meta.dev
   const message         = canSignIn ? PROBLEMS[String( problem )] : PROBLEMS.setup
 
@@ -38,6 +39,6 @@ export default defineEventHandler( event => {
       ${message ? `<p role="alert">${message}</p>` : ''}
       ${links}
       ${local}
-      <a class="back" href="${escapeText( path )}">Back to the site</a>` )
+      ${isForAssistant ? '<p class="small">Sign in to connect your assistant.</p>' : `<a class="back" href="${escapeText( path )}">Back to the site</a>`}` )
 
 })

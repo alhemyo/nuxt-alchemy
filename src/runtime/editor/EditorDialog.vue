@@ -59,7 +59,7 @@ defineExpose({
   <dialog
     ref="element"
     class="alchemy-dialog"
-    :class="{ 'is-over': isOver }"
+    :class="{ 'al-is-over': isOver }"
     tabindex="-1"
     :aria-label="label"
     @cancel.prevent="emit( 'back' )"
@@ -75,7 +75,7 @@ defineExpose({
 
     <!-- The rest of the window, so a click beside it can be told apart -->
 
-    <div class="content">
+    <div class="al-content">
       <slot />
     </div>
 
@@ -115,11 +115,11 @@ defineExpose({
   outline: none;
 }
 
-.is-over {
+.al-is-over {
   box-shadow: 0 0 0 3px #6d5ae6, 0 24px 70px rgb(20 18 28 / 35%);
 }
 
-.content {
+.al-content {
   display: flex;
   flex-direction: column;
   height: 100%;

@@ -47,8 +47,8 @@ onBeforeUnmount(() => observer?.disconnect())
 
   <div
     ref="element"
-    class="alchemy-ui backdrop"
-    :class="{ 'is-open': isBarOpen, 'is-wide': isBarOpen && openPanel, 'is-editing': isEditMode }"
+    class="alchemy-ui al-backdrop"
+    :class="{ 'al-is-open': isBarOpen, 'al-is-wide': isBarOpen && openPanel, 'al-is-editing': isEditMode }"
     aria-hidden="true"
   />
 
@@ -58,7 +58,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 /* Moves together with the bar, see EditorBar */
 
-.backdrop {
+.al-backdrop {
   position: absolute;
   top: 0;
   right: 0;
@@ -73,18 +73,18 @@ onBeforeUnmount(() => observer?.disconnect())
 
 /* The end of the page stops above the buttons, so this goes on for as long as they are high */
 
-.is-open {
+.al-is-open {
   width: 49.5px;
   height: calc(var(--al-page) + 120px);
   border-left: 1.5px solid var(--al-edge);
   transition-delay: 0s;
 }
 
-.is-wide {
+.al-is-wide {
   width: calc(min(380px, 100vw - 88px) + 49.5px);
 }
 
-.is-editing {
+.al-is-editing {
   border-color: #6d5ae6;
 }
 

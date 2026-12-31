@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
       ref="element"
       class="alchemy-ui alchemy-popover"
       role="dialog"
-      :class="{ 'is-docked': isAtBottom }"
+      :class="{ 'al-is-docked': isAtBottom }"
       :style="style"
       :aria-label="label"
       @keydown.esc="emit( 'close' )"
@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
   scroll-margin: 12px;
 }
 
-.is-docked {
+.al-is-docked {
   position: fixed;
   left: 16px;
   max-width: calc(100vw - 32px);

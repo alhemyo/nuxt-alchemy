@@ -15,6 +15,7 @@ import { createLinkWriter, writeFileLinks, writeTextLinks, writeValueLinks } fro
 
 import type { Plan } from './publishing'
 import type { Change } from './issues'
+import type { KeptDraft } from './store'
 import type { LinkWriter } from './page-links'
 import type { Head, GitHubApp } from './github'
 import type { Draft, DocumentRef } from '../../types'
@@ -222,12 +223,20 @@ export function writeDraftLinks( changes: Change[] ) {
 
   for ( const draft of changes.length ? getDrafts() : [] ) {
 
-    const value = writeDraft( draft, write )
+    const next = { ...draft, value: writeDraft( draft, write ), kept: writeKept( draft, draft.kept, write ) }
 
-    if ( JSON.stringify( value ) !== JSON.stringify( draft.value ))
-      getStore().drafts.save({ ...draft, value })
+    if ( JSON.stringify([ next.value, next.kept ]) !== JSON.stringify([ draft.value, draft.kept ]))
+      getStore().drafts.save( next )
 
   }
+
+}
+
+/** What a person wrote can come back, so its links change too. */
+
+function writeKept( draft: Draft, kept: KeptDraft | undefined, write: LinkWriter ): KeptDraft | undefined {
+
+  return kept && { ...kept, value: writeDraft({ ...draft, value: kept.value }, write ), kept: writeKept( draft, kept.kept, write ) }
 
 }
 

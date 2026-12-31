@@ -30,7 +30,7 @@ const shown = computed(() => showAll.value || rows.value.length <= MOST_ROWS ? r
 
     <p>Worth a look before you publish</p>
 
-    <div class="rows">
+    <div class="al-rows">
 
       <TaskRow v-for="( { row, place }, index ) in shown" :key="index" :row="row" :place="place" panel="publish" />
 
@@ -63,7 +63,7 @@ p {
 
 /* The rows have room around them for when they are pointed at. Their words line up with the rest. */
 
-.rows {
+.al-rows {
   display: grid;
   min-width: 0;
   margin: 0 -8px;

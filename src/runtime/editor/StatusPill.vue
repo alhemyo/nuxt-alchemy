@@ -48,7 +48,7 @@ onBeforeUnmount(() => clearTimeout( timer ))
 
 <template>
 
-  <div class="alchemy-ui alchemy-status" :class="{ 'is-shown': message, 'is-error': saveState.status === 'error' }">
+  <div class="alchemy-ui alchemy-status" :class="{ 'al-is-shown': message, 'al-is-error': saveState.status === 'error' }">
 
     <p :role="saveState.status === 'error' ? 'alert' : 'status'">
 
@@ -86,7 +86,7 @@ onBeforeUnmount(() => clearTimeout( timer ))
   transform: translateX(-50%);
 }
 
-.is-shown {
+.al-is-shown {
   min-height: 44px;
   padding: 5px 6px 5px 16px;
   border: 1px solid var(--al-pop);
@@ -95,7 +95,7 @@ onBeforeUnmount(() => clearTimeout( timer ))
   box-shadow: 0 6px 20px rgb(28 26 39 / 12%);
 }
 
-.is-shown p:last-child {
+.al-is-shown p:last-child {
   padding-right: 10px;
 }
 
@@ -105,7 +105,7 @@ p {
   font: inherit;
 }
 
-.is-error p {
+.al-is-error p {
   color: var(--al-red);
 }
 
@@ -113,7 +113,7 @@ p {
 
 @media (min-width: 641px) {
 
-  .is-above-bar {
+  .al-is-above-bar {
     left: calc(50% - 214px);
     max-width: calc(100vw - 460px);
   }
@@ -128,14 +128,14 @@ p {
     bottom: 76px;
   }
 
-  .is-beside-bar {
+  .al-is-beside-bar {
     left: calc(50% - 24px);
     max-width: calc(100vw - 112px);
   }
 
   /* A form leaves no space beside it */
 
-  .is-above-bar {
+  .al-is-above-bar {
     z-index: 2147483001;
   }
 

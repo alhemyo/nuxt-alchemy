@@ -25,7 +25,7 @@ export default defineEventHandler( async event => {
 
   return drafts
     .filter( draft => draft.field === PAGE_FIELD || draft.collection === IMAGES || !getPageState( draft, true ).isDeleted )
-    .map(({ editorEmail, ...draft }) => {
+    .map(({ kept, assistant, editorEmail, ...draft }) => {
 
       const isPage    = draft.field === PAGE_FIELD
       const isImage   = draft.collection === IMAGES
@@ -35,6 +35,8 @@ export default defineEventHandler( async event => {
       return {
         ...described,
         isOwn:         editorEmail === email,
+        replaced:      kept && { name: kept.editorName, isOwn: kept.editorEmail === email },
+        assistantName: assistant,
         newPage:       isNew ? getPageLanguages( draft )[0] : undefined,
         editorPicture: pictures.get( editorEmail )
       }

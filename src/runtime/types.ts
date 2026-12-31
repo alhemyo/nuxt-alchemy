@@ -535,6 +535,10 @@ export interface Draft extends ContentChange {
 
   isOwn?:         boolean
   newPage?:       DocumentRef
+  /** What the assistant calls itself, when it made this for the editor. */
+  assistantName?: string
+  /** Who wrote something here before the assistant did, which comes back when this is undone. */
+  replaced?:      { name: string, isOwn: boolean }
   editorPicture?: string
 }
 

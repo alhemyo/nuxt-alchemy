@@ -34,7 +34,12 @@ function answerGitHub( url, { body, method, headers }) {
   return Response.json( pathname === '/user/emails' ? person.emails : person.user )
 }
 
+/** An assistant, and one that lies about its address. */
+const ASSISTANT = { client_id: 'https://assistant.example/client.json', client_name: 'Helper <b>', redirect_uris: [ 'https://assistant.example/callback', 'http://localhost/callback' ] }
+
 globalThis.fetch = async ( url, options ) => {
+  if ( String( url ) === ASSISTANT.client_id || String( url ) === 'https://liar.example/client.json' )
+    return Response.json( ASSISTANT )
   if ( /^https:\/\/(api\.)?github\.com\/(login|user|applications)/.test( String( url )))
     return answerGitHub( url, options )
   if ( String( url ) !== 'https://oauth2.googleapis.com/token' )
