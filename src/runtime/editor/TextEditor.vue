@@ -2,6 +2,7 @@
 
 import { followTitle } from './pages'
 import { nameSpot } from './spots'
+import { usePencil } from './pencils'
 import { getAddLabel } from './values'
 import { saveField, offerRetry } from './content'
 import { reportSave, unsavedFields } from './state'
@@ -46,6 +47,8 @@ const text      = computed(() => String( props.value ?? '' ))
 const isLong    = computed(() => props.definition.kind === 'textarea' )
 const isInvalid = ref( false )
 const isLinking = ref( false )
+
+usePencil( element )
 
 /** What the page shows while nobody types: a missing translation is the original. */
 

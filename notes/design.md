@@ -259,7 +259,9 @@ server endpoint that reshapes a document must keep that reference.
 
 1. The owner signs in and returns to the site. A thin line along the right edge has a bump with their picture. A slim bar
    slides out of it, with **Edit**, **Find**, **Publish**, **To do** and **Settings**.
-2. While editing, whatever can be changed gets a thin outline on hover and on keyboard focus.
+2. While editing, whatever can be changed has a faint outline. All of them light up for a moment when editing starts, and on every
+   page after that. The outline is stronger on hover and on keyboard focus.
+   A small pale pencil in the corner says what the outline means. It is only a sign, not a button.
 3. Text is edited in place. Anything else, such as an image, a date or a choice, opens a small popover beside it. There is no
    Save button.
 4. Changes save as drafts, and the owner sees them on every page they visit. Right after a change, **Undo** shows beside it

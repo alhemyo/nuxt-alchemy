@@ -3,6 +3,7 @@
 import { SAMPLE, hasLooks, readLooks } from './looks'
 import { keymap } from 'prosemirror-keymap'
 import { EditorView } from 'prosemirror-view'
+import { usePencil } from './pencils'
 import { OPEN_EVENT } from './steps'
 import { reportSave } from './state'
 import { findImages, uploadImage } from './images'
@@ -77,6 +78,8 @@ const state     = shallowRef<EditorState>()
 const sample    = useTemplateRef<HTMLElement>( 'sample' )
 const element   = useTemplateRef<HTMLElement>( 'element' )
 const toolbar   = useTemplateRef( 'toolbar' )
+
+usePencil( element )
 const places    = shallowReactive( new Map<string, HTMLElement>())
 const isReady   = ref( hasLooks())
 const isFocused = ref( false )
