@@ -3,21 +3,25 @@
 import { settle, settings, hasUnsaved } from './state'
 import { computed } from 'vue'
 import { settingsScope } from './panels'
+import { hasAssistants } from './assistants'
 import { hasPageSettings } from './details'
 
 import PanelSwitch from './PanelSwitch.vue'
 import PageSettings from './PageSettings.vue'
 import SiteSettings from './SiteSettings.vue'
+import AssistantSettings from './AssistantSettings.vue'
 
 import type { SettingsScope } from './panels'
 
-const hasBoth = computed(() => hasPageSettings.value && settings.value.length > 0 )
-const scope   = computed(() => hasBoth.value ? settingsScope.value : hasPageSettings.value ? 'page' : 'site' )
+/** Only those that have something to show. */
 
-const SCOPES: { value: SettingsScope, name: string }[] = [
-  { value: 'page', name: 'This page' },
-  { value: 'site', name: 'Whole site' }
-]
+const scopes = computed(() => [
+  { value: 'page' as const, name: 'This page', isShown: hasPageSettings.value },
+  { value: 'site' as const, name: 'Whole site', isShown: settings.value.length > 0 },
+  { value: 'assistants' as const, name: 'Assistants', isShown: hasAssistants.value }
+].filter( item => item.isShown ))
+
+const scope = computed(() => ( scopes.value.find( item => item.value === settingsScope.value ) ?? scopes.value[0] )?.value )
 
 async function choose( scope: SettingsScope ) {
 
@@ -34,9 +38,11 @@ async function choose( scope: SettingsScope ) {
 
   <div class="alchemy-settings">
 
-    <PanelSwitch v-if="hasBoth" label="Settings for" :items="SCOPES" :value="scope" @choose="choose" />
+    <PanelSwitch v-if="scope && scopes.length > 1" label="Settings for" :items="scopes" :value="scope" @choose="choose" />
 
     <PageSettings v-if="scope === 'page'" class="alchemy-scroll" />
+
+    <AssistantSettings v-else-if="scope === 'assistants'" class="alchemy-scroll" />
 
     <SiteSettings v-else class="alchemy-scroll" />
 

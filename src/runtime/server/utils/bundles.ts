@@ -109,6 +109,16 @@ export function addChanges( own: Bundle, others: Bundle[], changes: Map<string, 
 
     }
 
+    // Ended meanwhile. An assistant that is just getting new tokens must not bring its connection back.
+
+    if ( !current && seen && readRecordKey( key )[0] === 'connections' ) {
+
+      done.push( change.id )
+
+      continue
+
+    }
+
     if ( isDraft && current && current.at !== seen ) {
 
       const mine    = JSON.parse( value ) as StoredDraft

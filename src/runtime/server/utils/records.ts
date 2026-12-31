@@ -1,8 +1,8 @@
 import { randomBytes } from 'node:crypto'
 
-import type { Filter, Store, StoredAccount, StoredDraft, StoredPreview, StoredPublication, StoredUpload, StoredValue } from './store'
+import type { Filter, Store, StoredAccount, StoredConnection, StoredDraft, StoredPreview, StoredPublication, StoredUpload, StoredValue } from './store'
 
-type Table = 'drafts' | 'uploads' | 'accounts' | 'previews' | 'published' | 'publications'
+type Table = 'drafts' | 'uploads' | 'accounts' | 'previews' | 'published' | 'connections' | 'publications'
 
 /** One thing in the store, as it is kept. */
 
@@ -130,6 +130,8 @@ export function createRecordStore( records: Records, readFile: ( upload: FiledUp
     records.files.delete( name )
     write( getRecordKey( 'uploads', name ))
   }
+
+  const removeConnection = ({ id, editorEmail }: Pick<StoredConnection, 'id' | 'editorEmail'> ) => write( getRecordKey( 'connections', editorEmail, id ))
 
   return {
 
@@ -309,6 +311,24 @@ export function createRecordStore( records: Records, readFile: ( upload: FiledUp
       removeExpired() {
 
         list<StoredPreview>( 'previews' ).filter( preview => preview.expiresAt < Date.now()).forEach( preview => write( getRecordKey( 'previews', preview.editorEmail )))
+
+      }
+
+    },
+
+    connections: {
+
+      find: id => list<StoredConnection>( 'connections' ).find( connection => connection.id === id ),
+
+      list: email => list<StoredConnection>( 'connections' ).filter( connection => connection.editorEmail === email ),
+
+      save: connection => write( getRecordKey( 'connections', connection.editorEmail, connection.id ), connection ),
+
+      remove: removeConnection,
+
+      removeExpired() {
+
+        list<StoredConnection>( 'connections' ).filter( connection => connection.expiresAt < Date.now()).forEach( removeConnection )
 
       }
 

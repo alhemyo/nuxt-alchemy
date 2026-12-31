@@ -24,7 +24,7 @@ import { getRecordKey, readRecordKey, createRecordStore } from './records'
 import type { Bundle, Settle } from './bundles'
 import type { GitHubApp } from './github'
 import type { FiledUpload, Records, RecordChange, StoredRecord } from './records'
-import type { Store, SaveOptions, StoredPreview, StoredPublication, StoredSession, StoredValue } from './store'
+import type { Store, SaveOptions, StoredPreview, StoredConnection, StoredPublication, StoredSession, StoredValue } from './store'
 
 /** Hidden refs start with this. Each editor has one, under a name that says nothing about them. */
 
@@ -648,8 +648,8 @@ function isUseless( key: string, value: string ) {
 
   const [ table ] = readRecordKey( key )
 
-  if ( table === 'previews' )
-    return ( JSON.parse( value ) as StoredPreview ).expiresAt < Date.now()
+  if ( table === 'previews' || table === 'connections' )
+    return ( JSON.parse( value ) as StoredPreview | StoredConnection ).expiresAt < Date.now()
 
   if ( table === 'publications' )
     return ( JSON.parse( value ) as StoredPublication ).publishedAt < Date.now() - PUBLICATION_LIFETIME

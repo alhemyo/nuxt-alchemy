@@ -4,6 +4,7 @@ import { drafts, loadDrafts } from './drafts'
 import { endSteps } from './steps'
 import { todo, loadTodo } from './todo'
 import { sendUnsent } from './unsent'
+import { hasAssistants } from './assistants'
 import { hasPageSettings } from './details'
 import { needsLook, loadSiteCheck } from './site-check'
 import { isEditMode } from '../shared/mode'
@@ -69,7 +70,7 @@ const element = useTemplateRef<HTMLElement>( 'element' )
 
 const shownPanel = ref<Panel>()
 
-const hasSettings  = computed(() => settings.value.length > 0 || hasPageSettings.value )
+const hasSettings  = computed(() => settings.value.length > 0 || hasPageSettings.value || hasAssistants.value )
 const publishLabel = computed(() => !drafts.value.length ? 'History' : canPublish.value ? 'Publish' : 'Changes' )
 
 // ---- [ THE BUMP ]

@@ -4,7 +4,7 @@ import { ref } from 'vue'
 
 export type Panel = 'find' | 'todo' | 'check' | 'publish' | 'settings'
 
-export type SettingsScope = 'page' | 'site'
+export type SettingsScope = 'page' | 'site' | 'assistants'
 
 /** One of the parts that `PanelSwitch` chooses between. */
 

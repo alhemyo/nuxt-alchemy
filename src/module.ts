@@ -68,6 +68,11 @@ export interface ModuleOptions {
   pages:         string[]
   /** Collections of shared values, such as opening dates, shown under "Whole site" in the settings. */
   settings:      string[]
+  /**
+   * Lets editors connect an assistant they already use, such as Claude, to read the content. The company behind it
+   * receives what it reads, drafts included.
+   */
+  assistants:    boolean
   /** Address of the sign-in page for editors. */
   loginPath:     string
   /**
@@ -95,6 +100,7 @@ export default defineNuxtModule<ModuleOptions>({
     images:      'images',
     settings:    [],
     loginPath:   '/alchemy',
+    assistants:  false,
     collections: []
   },
   async setup( options, nuxt ) {
@@ -381,6 +387,11 @@ export default defineNuxtModule<ModuleOptions>({
       database:  nuxt.options.dev ? resolvePath( nuxt.options.rootDir, '.data/alchemy.sqlite' ) : '.data/alchemy.sqlite',
       settings:  editable.filter( item => settings.includes( item.group ?? item.name )).map( item => item.name ),
       loginPath: options.loginPath,
+
+      // A deployment can turn it off, but not on, as the rest is only there with the option
+
+      ...( options.assistants ? { assistants: true } : {}) as { assistants: boolean },
+
       ...nuxt.options.runtimeConfig.alchemy as object | undefined
     }
 
@@ -433,6 +444,24 @@ export default defineNuxtModule<ModuleOptions>({
     for ( const { route, method, file } of endpoints )
       addServerHandler({ route, method, handler: resolver.resolve( './runtime/server', file ) })
 
+    // An assistant finds the first two by the address of the site, in the way its standard says
+
+    const assistantEndpoints = [
+      { route: `/.well-known/oauth-protected-resource${options.loginPath}/assistant`, method: 'get', file: 'routes/oauth-resource.get' },
+      { route: `/.well-known/oauth-authorization-server${options.loginPath}`, method: 'get', file: 'routes/oauth-server.get' },
+      { route: `${options.loginPath}/allow`, method: 'get', file: 'routes/allow.get' },
+      { route: `${options.loginPath}/allow`, method: 'post', file: 'routes/allow.post' },
+      { route: `${options.loginPath}/assistant`, method: undefined, file: 'routes/assistant' },
+      { route: '/api/_alchemy/connections', method: 'get', file: 'api/connections.get' },
+      { route: '/api/_alchemy/connections', method: 'delete', file: 'api/connections.delete' },
+      { route: '/api/_alchemy/assistant-token', method: 'post', file: 'api/assistant-token.post' }
+    ] as const
+
+    // Without the option, none of it is part of the site
+
+    for ( const { route, method, file } of options.assistants ? assistantEndpoints : [] )
+      addServerHandler({ route, method, handler: resolver.resolve( './runtime/server', file ) })
+
     addServerHandler({ middleware: true, handler: resolver.resolve( './runtime/server/middleware/images' ) })
 
     // Only pages that editors can add and delete have an address they can change
@@ -456,7 +485,7 @@ export default defineNuxtModule<ModuleOptions>({
 
     const { routeRules } = nuxt.options
 
-    for ( const path of [ '/api/_alchemy/**', options.loginPath, `${options.loginPath}/preview` ])
+    for ( const path of [ '/api/_alchemy/**', options.loginPath, `${options.loginPath}/preview`, ...options.assistants ? assistantEndpoints.map( item => item.route ) : [] ])
       routeRules[path] = { ...routeRules[path], cache: false }
 
     // Nuxt would otherwise ask every visitor's browser to download the editor in advance

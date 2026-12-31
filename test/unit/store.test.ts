@@ -97,4 +97,17 @@ describe.each([ [ 'the database', getStore() ], [ 'GitHub', getGitHubStore() ] ]
     publications.add({ ...editor, changes: [ title ], version: 'one', publishedAt: 1 })
     expect( publications.find( 'one' )).toEqual({ ...editor, changes: [ title ], version: 'one', publishedAt: 1 })
   })
+  it( 'keeps the connections of each editor until they end', () => {
+    const { connections } = store
+    const connection = { id: 'one', name: 'Helper', usedAt: 1, clientId: 'https://assistant.example/client.json', resource: 'https://acme.example/alchemy/assistant', expiresAt: Date.now() + 1000, tokens: [], ...editor }
+    connections.save( connection )
+    connections.save({ ...connection, id: 'two', editorEmail: 'boris@example.com', expiresAt: 1 })
+    connections.save({ ...connection, usedAt: 2 })
+    expect( connections.list( 'ana@example.com' )).toEqual([{ ...connection, usedAt: 2 }])
+    expect( connections.find( 'two' )).toMatchObject({ editorEmail: 'boris@example.com' })
+    connections.removeExpired()
+    expect( connections.find( 'two' )).toBeUndefined()
+    connections.remove( connection )
+    expect( connections.find( 'one' )).toBeUndefined()
+  })
 })

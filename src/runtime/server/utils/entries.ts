@@ -28,7 +28,7 @@ export function findOwnEntries( document: EditableDocument<Record<string, unknow
 
 /** Reads every value of a document that an editor can change, the ones in lists too. */
 
-function findEntries( document: object, definitions: FieldDefinition[] ): Entry[] {
+export function findEntries( document: object, definitions: FieldDefinition[] ): Entry[] {
 
   return definitions.flatMap( definition => {
 

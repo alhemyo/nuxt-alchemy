@@ -57,6 +57,31 @@ export interface StoredPreview {
   editorEmail: string
 }
 
+/** An assistant that an editor connected. Of codes and tokens, there are only fingerprints. */
+
+export interface StoredConnection {
+  id:          string
+  /** What the assistant calls itself. */
+  name:        string
+  /** When it got its last tokens. That is once an hour while it is used. */
+  usedAt:      number
+  clientId:    string
+  /** The address that its tokens are for. */
+  resource:    string
+  expiresAt:   number
+  editorName:  string
+  /** Must not leave the server. */
+  editorEmail: string
+  /** While the assistant didn't get its first tokens yet. */
+  code?:       { hash: string, challenge: string, redirectUri: string }
+  /** The newest first. */
+  tokens:      { hash: string, until: number }[]
+  /** What it gets the next tokens with. */
+  renewal?:    string
+  /** What it got the last ones with. */
+  earlier?:    { hash: string, until: number }
+}
+
 export interface StoredPublication {
   changes:     DraftRef[]
   version:     string
@@ -186,6 +211,17 @@ export interface Store {
     findOf:        ( email: string ) => StoredPreview | undefined
     add:           ( preview: StoredPreview ) => void
     removeOf:      ( email: string ) => void
+    removeExpired: () => void
+  }
+
+  /** The assistants that editors connected. */
+
+  connections: {
+    find:          ( id: string ) => StoredConnection | undefined
+    list:          ( email: string ) => StoredConnection[]
+    /** Adds a connection, or replaces the one that is there. */
+    save:          ( connection: StoredConnection ) => void
+    remove:        ( connection: Pick<StoredConnection, 'id' | 'editorEmail'> ) => void
     removeExpired: () => void
   }
 

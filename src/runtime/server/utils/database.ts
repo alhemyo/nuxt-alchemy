@@ -18,6 +18,13 @@ const TABLES = `
     expires_at   INTEGER NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS connections (
+    id           TEXT PRIMARY KEY,
+    editor_email TEXT NOT NULL,
+    expires_at   INTEGER NOT NULL,
+    value        TEXT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS accounts (
     email     TEXT PRIMARY KEY,
     google_id TEXT NOT NULL,

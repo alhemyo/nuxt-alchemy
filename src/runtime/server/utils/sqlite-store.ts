@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { getDatabase, runTransaction } from './database'
 
-import type { Filter, Store, StoredDraft, StoredValue, StoredUpload, StoredAccount, StoredPreview, StoredSession, StoredPublication } from './store'
+import type { Filter, Store, StoredDraft, StoredValue, StoredUpload, StoredAccount, StoredPreview, StoredSession, StoredConnection, StoredPublication } from './store'
 
 /** A row with its values as they are stored: as JSON, so numbers and switches keep their type. */
 
@@ -157,6 +157,21 @@ export const sqliteStore: Store = {
 
     removeExpired: () => void run( 'DELETE FROM previews WHERE expires_at < ?', Date.now())
 
+  },
+
+  connections: {
+
+    find: id => all<{ value: string }>( 'SELECT value FROM connections WHERE id = ?', id ).map( readConnection )[0],
+
+    list: email => all<{ value: string }>( 'SELECT value FROM connections WHERE editor_email = ?', email ).map( readConnection ),
+
+    save: connection =>
+      void run( 'INSERT INTO connections ( id, editor_email, expires_at, value ) VALUES ( ?, ?, ?, ? ) ON CONFLICT DO UPDATE SET expires_at = excluded.expires_at, value = excluded.value', connection.id, connection.editorEmail, connection.expiresAt, JSON.stringify( connection )),
+
+    remove: ({ id }) => void run( 'DELETE FROM connections WHERE id = ?', id ),
+
+    removeExpired: () => void run( 'DELETE FROM connections WHERE expires_at < ?', Date.now())
+
   }
 
 }
@@ -186,6 +201,12 @@ function writeDraft( draft: StoredDraft ) {
 function readValue( row: Row<StoredValue, 'value' | 'superseded'> ): StoredValue {
 
   return { ...row, value: JSON.parse( row.value ), superseded: JSON.parse( row.superseded ) as unknown[] }
+
+}
+
+function readConnection({ value }: { value: string }) {
+
+  return JSON.parse( value ) as StoredConnection
 
 }
 
