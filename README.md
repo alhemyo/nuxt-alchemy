@@ -10,6 +10,7 @@ You build the site with Nuxt Content and decide what is editable. The owner sign
 - Text, rich text, images, files, dates, numbers, switches, dropdowns and lists, set by your content schema
 - New pages, copies and deletions, in the collections where you allow it
 - Translations, with a mark on everything that isn't translated yet
+- Assistants such as Claude, which editors can connect to prepare and translate texts, if you allow it. They can't publish
 - No editor code for visitors, and no Git for editors
 
 This is an early version. It was tried with real sign-ins and a real GitHub repository, but not yet on a production site.
@@ -73,7 +74,8 @@ In a new Nuxt site, put `<NuxtPage />` in `app/app.vue` first. Start the site, m
   [Links](https://alchemy.alhemyos.com/docs/build/links), [Pages](https://alchemy.alhemyos.com/docs/build/pages),
   [Settings](https://alchemy.alhemyos.com/docs/build/settings), [Languages](https://alchemy.alhemyos.com/docs/build/languages)
 - **Go online:** [Connect GitHub](https://alchemy.alhemyos.com/docs/publish/publishing), [Invite your editors](https://alchemy.alhemyos.com/docs/publish/signing-in),
-  [Deploy](https://alchemy.alhemyos.com/docs/publish/going-live), [Where drafts are kept](https://alchemy.alhemyos.com/docs/publish/drafts)
+  [Deploy](https://alchemy.alhemyos.com/docs/publish/going-live), [Where drafts are kept](https://alchemy.alhemyos.com/docs/publish/drafts),
+  [Let assistants help](https://alchemy.alhemyos.com/docs/publish/assistants)
 - **[Guide for editors](https://alchemy.alhemyos.com/docs/editors/first-steps)**, without any code
 - **Reference:** [Configuration](https://alchemy.alhemyos.com/docs/reference/configuration), [Components](https://alchemy.alhemyos.com/docs/reference/components),
   [Functions](https://alchemy.alhemyos.com/docs/reference/functions), [Environment variables](https://alchemy.alhemyos.com/docs/reference/environment),
