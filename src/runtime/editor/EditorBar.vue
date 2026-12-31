@@ -355,7 +355,7 @@ onBeforeUnmount(() => {
       @click="open"
     >
 
-      <svg aria-hidden="true" :width="bump.width + 2" :height="bump.height" :viewBox="`0 0 ${bump.width + 2} ${bump.height}`">
+      <svg aria-hidden="true" :style="{ width: `${bump.width + 2}px`, height: `${bump.height}px` }" :viewBox="`0 0 ${bump.width + 2} ${bump.height}`">
 
         <path class="al-fill" :d="`${curve}H${bump.width + 2}V1Z`" />
 
@@ -507,6 +507,48 @@ onBeforeUnmount(() => {
 
 /* Not scoped: every part of the editor uses these, also the ones on the page itself */
 
+/* The panel is in the site's own page, so a site's rules for `h2`, `button` or `*` would reach it too. This takes
+   everything back to what the browser does by itself. The `:not()` is always true. It counts as eight elements, which is
+   more than such rules have and less than one class, so whatever the editor sets for itself still wins. Browsers treat
+   some attributes as styles, which this would also take away, so what needs those is left out. So is the hidden sample
+   that `looks.ts` reads the look of the site from. */
+
+:where(.alchemy-ui, .alchemy-ui :not(svg, svg *, [hidden] *, [draggable], [contenteditable])):not(i i i i i i i i),
+:where(.alchemy-ui, .alchemy-ui :not([hidden] *)):not(i i i i i i i i)::before,
+:where(.alchemy-ui, .alchemy-ui :not([hidden] *)):not(i i i i i i i i)::after {
+  all: revert;
+}
+
+.alchemy-ui [hidden] {
+  display: none;
+}
+
+/* From those, only what sites often set is taken back. The rest of a drawing is in its attributes. */
+
+:where(.alchemy-ui :is(svg, svg *, [draggable], [contenteditable])):not(i i i i i i i i) {
+  float: none;
+  min-width: auto;
+  max-width: none;
+  min-height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-indent: inherit;
+  text-shadow: inherit;
+  text-transform: inherit;
+  word-spacing: inherit;
+  opacity: 1;
+}
+
+:where(.alchemy-ui svg *):not(i i i i i i i i) {
+  fill: inherit;
+  stroke: inherit;
+}
+
 .alchemy-ui {
   --al-ink: #1c1a27;
   --al-mute: #5d5875;
@@ -541,8 +583,12 @@ onBeforeUnmount(() => {
   font: 400 var(--al-text)/20px system-ui, sans-serif;
   letter-spacing: normal;
   text-align: left;
+  text-indent: 0;
+  text-shadow: none;
   text-transform: none;
   white-space: normal;
+  word-spacing: normal;
+  cursor: auto;
 }
 
 [data-alchemy-dark] .alchemy-ui {
@@ -747,6 +793,7 @@ onBeforeUnmount(() => {
   left: 0;
   display: block;
   max-width: none;
+  stroke: none;
 }
 
 .al-fill {
