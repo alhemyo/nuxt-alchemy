@@ -2,7 +2,7 @@
 
 Status: draft, 28 December 2026. Steps 1 to 3 of the [build order](#build-order) are built: editing
 text, dates, numbers, switches, choices and lists on the page, translations, signing in with Google or GitHub, shared drafts, private
-previews and publishing to GitHub. So are [editing rich text](markdown.md), [images](#images), and [adding and deleting pages](#pages). Not tried for real yet: a site on a real host.
+previews and publishing to GitHub. So are [editing rich text](markdown.md), [images](#images), and [adding and deleting pages](#pages).
 
 Alchemy is an open source Nuxt module that lets a site owner edit content directly on the site.
 Developers build the site in code and choose what is editable. The owner signs in, gets an editing
@@ -567,7 +567,7 @@ Settings are under **Whole site**, and entries of an overview are edited on thei
 - **Limits:** 60 calls that change something in an hour, for each editor and server, and 500 of its drafts waiting. Then a person has to
   look at them first.
 - **An editor can allow reading only,** when the assistant asks for no more (`content:read`, without `content:draft`).
-- **ChatGPT** connects in the same way. It describes itself at `https://chatgpt.com/oauth/client.json`. Not tried with ChatGPT itself yet.
+- **ChatGPT** connects in the same way. It describes itself at `https://chatgpt.com/oauth/client.json`. Both were tried on a public site.
 - **Both the current standard and the one before are answered,** from 2025-06-18 on. Neither needs the server to remember a session.
 
 ### Find
