@@ -1,0 +1,36 @@
+/* The colours of the editor itself, and the letters of its logo */
+
+:root {
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --ui-primary:          #5b48d6;
+  --ui-info:             #5b48d6;
+  --ui-text-highlighted: #1c1a27;
+  --ui-text-toned:       #37334a;
+  --ui-text:             #423e57;
+  --ui-text-muted:       #5d5875;
+  --ui-text-dimmed:      #77718f;
+  --ui-bg-muted:         #f9f8fc;
+  --ui-bg-elevated:      #f1eff8;
+  --ui-bg-accented:      #e4e2ec;
+  --ui-border:           #e4e2ec;
+  --ui-border-muted:     #e4e2ec;
+  --ui-border-accented:  #cbc7d8;
+}
+
+.dark {
+  --ui-primary:          #b3a7ff;
+  --ui-info:             #b3a7ff;
+  --ui-text-highlighted: #f1eff8;
+  --ui-text-toned:       #dcd9e6;
+  --ui-text:             #cbc7d8;
+  --ui-text-muted:       #a7a1bc;
+  --ui-text-dimmed:      #8f89a6;
+  --ui-bg:               #14121c;
+  --ui-bg-muted:         #1a1824;
+  --ui-bg-elevated:      #25222f;
+  --ui-bg-accented:      #35314a;
+  --ui-border:           #2b2838;
+  --ui-border-muted:     #2b2838;
+  --ui-border-accented:  #4d4863;
+}

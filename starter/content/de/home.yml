@@ -1,0 +1,20 @@
+hero:
+  title: Mach etwas mit deinen Händen
+  lead: Ein kleines Töpferstudio mit sechs Scheiben, einem Ofen und viel Tee. Vorkenntnisse braucht es nicht.
+  button: Was gibt es Neues?
+  buttonLink: /news
+  photo: /pottery.svg
+  photoAlt: Eine Vase, eine Schale und eine Tasse auf einem Regal
+
+workshops:
+  title: Workshops
+  items:
+    - id: wheel
+      name: Zum ersten Mal an der Scheibe
+      text: Drei Stunden, zwei Schalen. Wir **brennen und glasieren** sie für dich.
+    - id: hand
+      name: Aufbauen von Hand
+      text: Tassen, Teller und Vasen, ganz *ohne* Scheibe.
+    - id: glaze
+      name: Glasurabend
+      text: Bring deine gebrannten Stücke mit und wähle aus zwölf Farben.

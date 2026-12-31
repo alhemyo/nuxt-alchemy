@@ -1,0 +1,10 @@
+{
+  "menu": "Menu",
+  "home": "To the home page",
+  "news": "News",
+  "latest": "Latest news",
+  "price": "Each workshop costs {price}, clay and firing included.",
+  "closed": "All workshops are full at the moment.",
+  "notFound": "This page doesn't exist",
+  "problem": "Something went wrong"
+}

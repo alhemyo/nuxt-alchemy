@@ -1,0 +1,20 @@
+hero:
+  title: Make something with your hands
+  lead: A small pottery studio with six wheels, one kiln and a lot of tea. No experience needed.
+  button: See what is new
+  buttonLink: /news
+  photo: /pottery.svg
+  photoAlt: A vase, a bowl and a cup on a shelf
+
+workshops:
+  title: Workshops
+  items:
+    - id: wheel
+      name: First time on the wheel
+      text: Three hours, two bowls. We **fire and glaze** them for you.
+    - id: hand
+      name: Building by hand
+      text: Cups, plates and vases, *without* a wheel.
+    - id: glaze
+      name: Glazing evening
+      text: Bring your fired pieces and choose from twelve colours.

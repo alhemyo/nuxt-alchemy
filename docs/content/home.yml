@@ -1,0 +1,25 @@
+title: Edit your Nuxt site on the page itself
+lead: You build it in code. The owner clicks a text, changes it, and publishes. Every change is a commit in your repository.
+start: Get started
+build:
+  title: You decide what can be changed
+  text: Describe a field in your content schema and put it on a page. Its type decides how it is edited. Everything else stays yours.
+git:
+  title: Your repository stays the source
+  text: No second place for content, and no database to set up. An editor writes a few words about the change, and you get a commit you can read, review and undo.
+points:
+  - title: Drafts on the real page
+    text: Editors see their changes in the site's own design. Visitors see them after publishing.
+  - title: Nothing extra for visitors
+    text: The editor only loads for people who sign in.
+  - title: Hard to break
+    text: A text that is too long for your design isn't saved, and everything published can be undone.
+  - title: A list of what is missing
+    text: Empty fields, links to pages that are gone, and pictures without a description.
+  - title: Whole pages too
+    text: Editors add news, copy a page or hide it, in the places where you allow it.
+  - title: Every language
+    text: What isn't translated yet shows the main language, and is marked for editors.
+end:
+  title: Try it on a small site
+  text: One command makes a site with a home page, news and settings, ready to click on.

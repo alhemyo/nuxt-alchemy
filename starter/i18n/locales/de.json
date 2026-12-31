@@ -1,0 +1,10 @@
+{
+  "menu": "Menü",
+  "home": "Zur Startseite",
+  "news": "Neues",
+  "latest": "Neues aus dem Studio",
+  "price": "Jeder Workshop kostet {price}, Ton und Brennen inklusive.",
+  "closed": "Im Moment sind alle Workshops ausgebucht.",
+  "notFound": "Diese Seite gibt es nicht",
+  "problem": "Etwas ist schiefgelaufen"
+}

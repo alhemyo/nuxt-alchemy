@@ -1,0 +1,31 @@
+# Text for the homepage
+hero:
+  eyebrow: Neighbourhood bakery
+  title: Bread worth getting up for
+  lead: Three ingredients, one slow night of rising, and an oven that is hot by five.
+  photo: /loaf.svg
+
+visit:
+  title: Come by
+  hours: Tuesday to Sunday, from 7 until we sell out # usually around noon
+
+faq:
+  # Asked every single day
+  - question: Do you bake gluten-free bread?
+    answer: Not yet. Our kitchen is full of **flour**.
+
+  - question: Can I order ahead?
+    answer: "**Yes**, by phone until six in the evening."
+    updated: 2026-12-01
+
+notice: Closed on Mondays
+
+topics:
+  - id: sourdough
+    name: Sourdough
+  - id: shaping
+    name: Shaping
+  - id: baking
+    name: Baking
+  - id: eating
+    name: Eating

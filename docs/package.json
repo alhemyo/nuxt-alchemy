@@ -1,0 +1,17 @@
+{
+  "name": "alchemy-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.0",
+    "docus": "^5.15.1",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  }
+}

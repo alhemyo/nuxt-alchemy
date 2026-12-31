@@ -1,0 +1,40 @@
+/** Shapes of the editor's icons, on 24 by 24, drawn with a stroke. */
+
+export const ICONS = {
+  x:       '<path d="M6 6l12 12M18 6L6 18"/>',
+  up:      '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  bin:     '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  cog:     '<circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.2"/><path d="M18.4 12H21M16.5 16.5l1.9 1.9M12 18.4V21M7.5 16.5l-1.9 1.9M5.6 12H3M7.5 7.5L5.6 5.6M12 5.6V3M16.5 7.5l1.9-1.9" stroke-width="3"/>',
+  eye:     '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>',
+  out:     '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+  pen:     '<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
+  sun:     '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  file:    '<path d="M6 3h8l5 5v13H6zM14 3v5h5"/>',
+  find:    '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>',
+  copy:    '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  crop:    '<path d="M7 2.5V17h14.5M2.5 7H17v14.5"/>',
+  dots:    '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
+  down:    '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  left:    '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  link:    '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  list:    '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  moon:    '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+  plus:    '<path d="M12 5v14M5 12h14"/>',
+  redo:    '<path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/>',
+  send:    '<path d="M12 16V4M7 9l5-5 5 5M5 16v4h14v-4"/>',
+  todo:    '<path d="M3.5 6.5L5 8l3-3.5M3.5 16.5L5 18l3-3.5M12 6.5h8.5M12 16.5h8.5"/>',
+  turn:    '<path d="M20 11a8 8 0 1 0-2.4 6M20 5v6h-6"/>',
+  undo:    '<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/>',
+  check:   '<path d="M5 13l4 4L19 7"/>',
+  clock:   '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  image:   '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/>',
+  quote:   '<path d="M5 5v14M10 8h10M10 12h10M10 16h6"/>',
+  right:   '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  mirror:  '<path d="M12 3v18M8.5 7L3 17h5.5zM15.5 7L21 17h-5.5z"/>',
+  wrench:  '<path d="M14.5 6.5a4.5 4.5 0 0 1 5.6-1.1L17 8.5l.5 2 2 .5 3.1-3.1a4.5 4.5 0 0 1-6 5.4L8.7 21.2a2 2 0 0 1-2.9-2.9l7.9-7.9a4.5 4.5 0 0 1 .8-3.9z"/>',
+  signIn:  '<path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4"/>',
+  chevron: '<path d="M7 10l5 5 5-5"/>',
+  numbers: '<path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M3.8 15.2c.4-1.5 2.8-1.3 2.7.2-.1 1-1.5 1.9-2.7 3.1h2.9" stroke-width="1.6"/>'
+}
+
+export type IconName = keyof typeof ICONS

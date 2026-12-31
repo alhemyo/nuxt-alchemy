@@ -1,0 +1,9 @@
+# Shared values, used on several pages
+courseStart: 2027-03-01
+coursePrice: 45
+seats: 12
+isBooking: true
+season: spring
+openEvening: 2027-02-18T17:30:00Z
+discount: 10
+timeZone: Europe/Paris

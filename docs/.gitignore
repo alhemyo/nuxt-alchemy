@@ -1,0 +1,6 @@
+.data
+.env
+.netlify
+.nuxt
+.output
+node_modules

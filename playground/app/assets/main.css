@@ -1,0 +1,153 @@
+body {
+  margin: 0;
+  background: #f4efe4;
+  color: #2b211a;
+  font: 18px/1.6 Georgia, serif;
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 96px 24px 140px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(40px, 8vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  color: #a4481f;
+}
+
+.lead {
+  max-width: 34em;
+  font-size: 21px;
+}
+
+.visit {
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid #cdbfa8;
+}
+
+.course {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-top: 72px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq {
+  margin-top: 72px;
+}
+
+.questions {
+  display: grid;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.questions h3 {
+  margin: 0 0 8px;
+}
+
+.questions p {
+  margin: 0 0 8px;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  box-sizing: border-box;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+
+.languages a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.languages a:not([aria-current]) {
+  text-decoration: none;
+}
+
+.text {
+  display: grid;
+  gap: 24px;
+  max-width: 34em;
+}
+
+.text > h2 {
+  margin-top: 24px;
+}
+
+.text > ul,
+.text > ol,
+.text > blockquote {
+  margin: 0;
+}
+
+.callout {
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: #e8dcc4;
+}
+
+.text pre {
+  overflow-x: auto;
+  margin: 0;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 32px;
+  border-radius: 12px;
+}
+
+.text img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.page .lead {
+  margin-bottom: 32px;
+}
+
+.news {
+  margin-top: 40px;
+}
+
+.news a {
+  color: inherit;
+}

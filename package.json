@@ -1,0 +1,88 @@
+{
+  "name": "nuxt-alchemy",
+  "version": "0.1.0-beta.11",
+  "description": "Edit Nuxt Content directly on the page, preview it as a draft and publish it to GitHub.",
+  "homepage": "https://alchemy.alhemyos.com",
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "nuxt-content",
+    "cms",
+    "inline-editing",
+    "git",
+    "markdown"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    },
+    "./content": {
+      "types": "./dist/runtime/config/define.d.ts",
+      "import": "./dist/runtime/config/define.js"
+    }
+  },
+  "bin": {
+    "nuxt-alchemy": "bin/nuxt-alchemy.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "starter"
+  ],
+  "scripts": {
+    "dev": "nuxt dev playground",
+    "docs": "npm --prefix docs run dev",
+    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxt prepare playground",
+    "build": "nuxt-module-build build",
+    "typecheck": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit -p .nuxt/tsconfig.app.json",
+    "test": "vitest run",
+    "prepack": "nuxt-module-build build"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.1",
+    "@nuxtjs/mdc": "^0.23.7",
+    "ajv": "^8.21.0",
+    "c12": "^3.0.0",
+    "h3": "^1.15.11",
+    "mdast-util-to-string": "^4.0.0",
+    "minimatch": "^11.0.28",
+    "prosemirror-commands": "^1.7.3",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.26.0",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.46.0",
+    "remark-emoji": "^5.0.2",
+    "remark-gfm": "^4.0.1",
+    "remark-mdc": "^3.11.1",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
+    "sharp": "^0.35.6",
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@nuxt/content": "^3.17.0"
+  },
+  "devDependencies": {
+    "@nuxt/content": "^3.17.1",
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/schema": "^4.7.1",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.0",
+    "nuxt": "^4.7.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "3.4.2",
+    "zod": "^4.0.0"
+  }
+}

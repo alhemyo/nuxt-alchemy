@@ -1,0 +1,26 @@
+# Not everything is translated, to show what happens then
+hero:
+  eyebrow: Пекарница во маалото
+  title: Леб за кој вреди да се стане
+  lead: Три состојки, една цела вечер растење, и печка која е топла пред 5.
+faq:
+  - id: item-1
+    question: Имате ли леб без глутен?
+    answer: Уште не. Кујната ни е полна со брашно.
+  - id: item-2
+    question: Можам ли да нарачам однапред?
+    answer: Да, по телефон најкасно до 6 попладне.
+visit:
+  title: Ве очекуваме
+  hours: Вторник до Недела, од 7 додека не се распродаде.
+
+topics:
+  - id: sourdough
+    name: Кисело Тесто
+  - id: shaping
+    name: Формирање
+  - id: baking
+    name: Печење
+  - id: eating
+    name: Јадење
+notice: Затворено во понеделник

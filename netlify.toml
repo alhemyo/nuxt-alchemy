@@ -1,0 +1,12 @@
+# The documentation site, https://alchemy.alhemyos.com
+
+[build]
+  base    = "docs"
+  publish = "dist"
+
+  # The site uses Alchemy straight from its source, which has packages of its own in the folder above
+
+  command = "npm --prefix .. ci && npm run build"
+
+[build.environment]
+  NODE_VERSION = "24"

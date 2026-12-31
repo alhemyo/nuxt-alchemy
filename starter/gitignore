@@ -1,0 +1,14 @@
+node_modules
+.nuxt
+.output
+.data
+.netlify
+.vercel
+dist
+.DS_Store
+
+# Keys never belong in the repository
+
+.env
+.env.*
+*.pem
