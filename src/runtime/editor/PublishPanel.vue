@@ -2,7 +2,7 @@
 
 import { checkPicked } from './check'
 import { ref, watch, computed, onMounted } from 'vue'
-import { getDraftKey, groupByEditor } from './picks'
+import { getDraftKey, groupByEditor, describeOwner } from './picks'
 import { leavePage, isCurrentPage } from './pages'
 import { previewLink, loadPreviewLink } from './previews'
 import { editor, settle, saveState, canPublish, hasUnsaved } from './state'
@@ -22,6 +22,7 @@ import {
   issues,
   picked,
   choices,
+  undoAll,
   setPicked,
   sendDrafts,
   undoDraft,
@@ -58,6 +59,10 @@ const side       = ref<Side>( drafts.value.length || !canPublish.value ? 'change
 const undoing    = ref<Draft>()
 const confirming = ref( '' )
 
+/** The section that is about to be taken back. */
+
+const clearing   = ref( '' )
+
 /** Whether the editor is done choosing, and looks at everything once more. */
 
 const isReviewing = ref( false )
@@ -76,7 +81,7 @@ const sections = computed(() => groupByEditor( drafts.value ))
 
 /** A single change says enough on its own, as long as it is the editor's. */
 
-const hasHeadings = computed(() => drafts.value.length > 1 || sections.value.some( section => !section.isOwn ))
+const hasHeadings = computed(() => drafts.value.length > 1 || sections.value.some( section => !section.isOwn || section.isAssistant ))
 
 const publishLabel = computed(() => {
 
@@ -93,6 +98,30 @@ const isBlocked = computed(() => !picked.value.length || picked.value.some( draf
   const key = getDraftKey( draft )
   return issues.value[key] && !choices.value[key]
 }))
+
+const getSectionKey = ({ name, isOwn, picture, isAssistant }: DraftSection ) => `${isAssistant} ${isOwn ? '' : `${name} ${picture}`}`
+
+function describeCount({ drafts: { length } }: DraftSection ) {
+
+  return length === 1 ? 'Undo this change?' : `Undo all ${length} changes?`
+
+}
+
+async function clear( section: DraftSection ) {
+
+  clearing.value = ''
+
+  await undoAll( section.drafts )
+
+}
+
+/** Says who made a draft, for a question about it. */
+
+function describeAuthor({ isOwn, editorName, assistantName }: Draft ) {
+
+  return describeOwner({ name: editorName, isOwn: Boolean( isOwn ), isAssistant: Boolean( assistantName ) })
+
+}
 
 function countPicked( section: DraftSection ) {
 
@@ -196,23 +225,38 @@ onMounted(() => {
 
       <p v-if="!drafts.length" class="empty">Nothing to publish</p>
 
-      <div v-for="section in sections" :key="section.isOwn ? '' : `${section.name} ${section.picture}`" class="section">
+      <div v-for="section in sections" :key="getSectionKey( section )" class="section">
 
-        <component :is="canPublish ? 'label' : 'div'" v-if="hasHeadings" class="who">
+        <div v-if="hasHeadings" class="heading">
 
-          <TickBox
-            v-if="canPublish"
-            :disabled="isBusy"
-            :is-mixed="countPicked( section ) > 0 && countPicked( section ) < section.drafts.length"
-            :model-value="countPicked( section ) === section.drafts.length"
-            @update:model-value="isOn => setPicked( section.drafts, isOn )"
-          />
+          <component :is="canPublish ? 'label' : 'div'" class="who">
 
-          <EditorFace :name="section.name" :size="24" :picture="section.picture" />
+            <TickBox
+              v-if="canPublish"
+              :disabled="isBusy"
+              :is-mixed="countPicked( section ) > 0 && countPicked( section ) < section.drafts.length"
+              :model-value="countPicked( section ) === section.drafts.length"
+              @update:model-value="isOn => setPicked( section.drafts, isOn )"
+            />
 
-          <h3>{{ section.isOwn ? 'Yours' : section.name }}</h3>
+            <EditorFace :name="section.name" :size="24" :picture="section.picture" :is-assistant="section.isAssistant" />
 
-        </component>
+            <h3>{{ describeOwner( section ) }}</h3>
+
+          </component>
+
+          <EditorButton v-if="section.isAssistant && clearing !== getSectionKey( section )" :disabled="isBusy" @click="clearing = getSectionKey( section )">Undo all</EditorButton>
+
+        </div>
+
+        <ConfirmRow
+          v-if="clearing === getSectionKey( section )"
+          class="clear"
+          action="Undo"
+          :question="describeCount( section )"
+          @cancel="clearing = ''"
+          @confirm="() => clear( section )"
+        />
 
         <ul>
 
@@ -245,7 +289,7 @@ onMounted(() => {
 
                   <span class="whose">
 
-                    {{ choice === 'theirs' ? 'Theirs' : draft.isOwn ? 'Yours' : draft.editorName }}
+                    {{ choice === 'theirs' ? 'Theirs' : describeAuthor( draft ) }}
 
                     <EditorIcon v-if="choices[getDraftKey( draft )] === choice" name="check" :size="16" />
 
@@ -295,6 +339,8 @@ onMounted(() => {
 
                     <small v-if="describeLinks( draft )">{{ describeLinks( draft ) }}</small>
 
+                    <small v-if="draft.replaced">Replaces what {{ draft.replaced.isOwn ? 'you' : draft.replaced.name }} wrote</small>
+
                   </span>
 
                 </component>
@@ -313,7 +359,7 @@ onMounted(() => {
               <ConfirmRow
                 v-if="confirming === getDraftKey( draft )"
                 :action="getPageChange( draft )?.action === 'create' ? 'Delete' : 'Undo'"
-                :question="getPageChange( draft )?.action === 'create' ? 'Delete for good?' : `Undo what ${draft.editorName} did?`"
+                :question="getPageChange( draft )?.action === 'create' ? 'Delete for good?' : `Undo what ${describeAuthor( draft )} did?`"
                 @cancel="confirming = ''"
                 @confirm="() => undo( draft )"
               />
@@ -369,10 +415,28 @@ h2 {
   border-top: 1px solid var(--al-line);
 }
 
-.who {
+.heading {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 28px;
+  margin: 0 0 8px;
+}
+
+.heading > .alchemy-button {
+  padding: 0 7px;
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.clear {
   margin: 0 0 12px;
 }
 

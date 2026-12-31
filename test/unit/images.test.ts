@@ -60,7 +60,7 @@ describe( 'an uploaded image', () => {
       storeImage( image, editor )
     getDatabase().exec( 'UPDATE images SET created_at = 1' )
     getDatabase().prepare( 'UPDATE images SET version = ? WHERE name = ?' ).run( 'commit', published!.name )
-    getDatabase().prepare( 'INSERT INTO drafts VALUES ( \'home\', \'home.yml\', \'body\', ?, \'""\', \'Ana\', \'ana@example.com\', 1 )' ).run( JSON.stringify( `![](/images/${used!.name})` ))
+    getDatabase().prepare( 'INSERT INTO drafts VALUES ( \'home\', \'home.yml\', \'body\', ?, \'""\', \'Ana\', \'ana@example.com\', 1, \'\' )' ).run( JSON.stringify( `![](/images/${used!.name})` ))
     storeImage( fresh!, editor )
     expect([ used, unused, published, fresh ].map( image => Boolean( findStoredImage( image!.name )))).toEqual([ true, false, true, true ])
     getDatabase().close()

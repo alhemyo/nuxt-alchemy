@@ -1,4 +1,4 @@
-import { getAssistantAddresses } from './assistants'
+import { DRAFTING, getAssistantAddresses } from './assistants'
 import { loadClient, hasRedirectUri } from './assistant-client'
 
 import type { H3Event } from 'h3'
@@ -9,6 +9,8 @@ import type { AssistantClient } from './assistant-client'
 export interface AllowRequest {
   state?:      string
   client:      AssistantClient
+  /** Whether it wants to make drafts, and not only read. */
+  canChange:   boolean
   challenge:   string
   redirectUri: string
 }
@@ -51,7 +53,11 @@ export async function readAllowRequest( event: H3Event, values: Record<string, u
   if ( values.resource !== undefined && values.resource !== getAssistantAddresses( event ).address )
     return refuse( 'invalid_target' )
 
-  return { state, client, redirectUri, challenge: values.code_challenge }
+  // One that doesn't say what it needs gets everything there is. The page says what that is.
+
+  const canChange = typeof values.scope !== 'string' || !values.scope.trim() || values.scope.split( ' ' ).includes( DRAFTING )
+
+  return { state, client, canChange, redirectUri, challenge: values.code_challenge }
 
 }
 

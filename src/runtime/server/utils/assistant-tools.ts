@@ -1,10 +1,11 @@
 import { hasWords } from '../../shared/definitions'
 import { findTodo } from './todo'
 import { findOnSite } from './find'
-import { findEntries } from './entries'
-import { createError } from 'h3'
-import { getFieldDefinitions } from './definitions'
-import { getOriginal, isUntranslated } from '../../shared/translation'
+import { isError, createError } from 'h3'
+import { MAX_CHANGES } from './assistant-limits'
+import { describeEntries } from './assistant-fields'
+import { READING, DRAFTING } from './assistants'
+import { createLoader, findContent, changeContent, getValueVersion } from './assistant-changes'
 import { MIN_WORDS, MAX_WORDS } from '../../shared/words'
 import { loadSite, describePage, findPageText } from './site-content'
 
@@ -20,7 +21,9 @@ interface Tool {
   run:         ( event: H3Event, values: Values ) => Promise<object>
   name:        string
   title:       string
-  annotations: { readOnlyHint: true, openWorldHint: false }
+  /** What the editor has to allow for it. */
+  scope:       string
+  annotations: { readOnlyHint: boolean, openWorldHint: false, destructiveHint: false }
   description: string
   inputSchema: object
 }
@@ -29,9 +32,9 @@ interface Tool {
 
 const PAGE_SIZE = 100
 
-/** Nothing here changes anything, so an assistant may do it without asking first. */
+/** For everything that changes nothing, so an assistant may do it without asking first. */
 
-const annotations = { readOnlyHint: true, openWorldHint: false } as const
+const reading = { scope: READING, annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false } } as const
 
 const START = { type: 'integer', minimum: 0, description: 'Where to go on, from `next` of the answer before.' }
 
@@ -39,7 +42,7 @@ const START = { type: 'integer', minimum: 0, description: 'Where to go on, from 
 
 export const TOOLS: Tool[] = [
   {
-    annotations,
+    ...reading,
     name:        'list_content',
     title:       'List content',
     description: 'Lists all content of the website: its pages, and settings that are the same on every page. Each language of a page is listed on its own.',
@@ -47,10 +50,10 @@ export const TOOLS: Tool[] = [
     run:         listContent
   },
   {
-    annotations,
+    ...reading,
     name:        'read_content',
     title:       'Read content',
-    description: 'Reads one page or one group of settings, in one language: its fields, and its Markdown text if it has one. A field with `isTranslated: false` has no text in this language yet, and shows the main one.',
+    description: 'Reads one page or one group of settings, in one language: its fields, and its Markdown text if it has one. A field with `isTranslated: false` has no text in this language yet, and shows the main one. One with `isFromText` was taken from the text, as nobody wrote it. To change something, send its `version` along.',
     inputSchema: describeInput({
       id:         { type: 'string', description: 'The `id` from a list.' },
       collection: { type: 'string', description: 'The `collection` from the same entry.' }
@@ -58,7 +61,7 @@ export const TOOLS: Tool[] = [
     run:         readContent
   },
   {
-    annotations,
+    ...reading,
     name:        'find_words',
     title:       'Find words',
     description: 'Finds words everywhere on the website, in all languages. Capitals don\'t matter.',
@@ -69,12 +72,34 @@ export const TOOLS: Tool[] = [
     run:         findWords
   },
   {
-    annotations,
+    ...reading,
     name:        'list_tasks',
     title:       'List what is left to do',
     description: 'Lists what is still missing on the website: texts to fill in or to translate, pictures without a description, and links to pages that visitors can\'t open.',
     inputSchema: describeInput({ start: START }),
     run:         listTasks
+  },
+  {
+    scope:       DRAFTING,
+    annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
+    name:        'change_content',
+    title:       'Change content, as drafts',
+    description: `Changes fields and Markdown texts, up to ${MAX_CHANGES} at once, also to translate them. Everything becomes a draft: visitors see nothing of it until an editor publishes it, and it can be undone there. Read the content first. The answer lists what was saved, and why anything wasn't. Pictures, files, addresses, and adding or deleting pages and items of lists are up to the editors.`,
+    inputSchema: describeInput({
+      changes: {
+        type:     'array',
+        minItems: 1,
+        maxItems: MAX_CHANGES,
+        items:    describeInput({
+          id:         { type: 'string', description: 'The `id` of the page or settings, in the language to change.' },
+          collection: { type: 'string', description: 'The `collection` from the same entry.' },
+          field:      { type: 'string', description: 'The `field` as `read_content` shows it, or `body` for the Markdown text of a page.' },
+          value:      { type: [ 'string', 'number', 'boolean', 'null' ], description: 'The whole new value. null empties the field. A Markdown text is replaced as a whole, so repeat the parts that stay.' },
+          version:    { type: 'string', description: 'The `version` of the field, or `textVersion` for the Markdown text, as you read it.' }
+        }, [ 'id', 'collection', 'field', 'value', 'version' ])
+      }
+    }, [ 'changes' ]),
+    run:         ( event, { changes }) => changeContent( event, changes )
   }
 ]
 
@@ -97,14 +122,14 @@ export async function runTool( event: H3Event, tool: Tool, values: unknown ) {
   }
   catch ( error ) {
 
-    const { message, statusCode } = error as { message: string, statusCode?: number }
+    const { message } = error as Error
 
-    // Anything unexpected may say something about the server
+    // Anything that wasn't written for people may say something about the server
 
-    if ( !statusCode )
+    if ( !isError( error ))
       console.error( `[alchemy] An assistant couldn't use "${tool.name}": ${message}` )
 
-    return { content: [{ type: 'text', text: statusCode ? message : 'That didn\'t work. Try again in a moment.' }], isError: true }
+    return { content: [{ type: 'text', text: isError( error ) ? message : 'That didn\'t work. Try again in a moment.' }], isError: true }
 
   }
 
@@ -122,19 +147,14 @@ async function listContent( event: H3Event, { start }: Values ) {
 
 async function readContent( event: H3Event, { id, collection }: Values ) {
 
-  const loaded   = await loadSite( event, String( collection ))
-  const found    = loaded.flatMap( source => source.documents.map( document => ({ source, document })))
-  const { source, document } = found.find( item => item.document.$alchemy!.id === id ) ?? {}
-
-  if ( !source || !document )
-    throw createError({ statusCode: 404, message: 'There is no such content. Use `list_content` to see what there is.' })
+  const { source, document } = await findContent({ id, collection }, createLoader( event ))
 
   const text = await findPageText( event, source, document )
 
   return {
     ...describe( describePage( event, source, document )),
     fields: describeFields( source, document ),
-    ...text && { text: text.text, ...!text.isOwn && { isTextTranslated: false } }
+    ...text && { text: text.text, textVersion: getValueVersion( text.text ), ...!text.isOwn && { isTextTranslated: false } }
   }
 
 }
@@ -194,27 +214,17 @@ function describe({ id, name, path, title, locale, isHidden, isShared, collectio
 
 }
 
-function describeFields({ collection }: LoadedCollection, document: Document ) {
+function describeFields( source: LoadedCollection, document: Document ) {
 
-  const { generated = [] } = document.$alchemy!
-
-  const definitions = getFieldDefinitions( collection.schema )
-
-  // The items of a list follow with their own fields, so only an empty one has to be mentioned
-
-  const empty = definitions
-    .filter( item => item.kind === 'list' && !findEntries( document, [ item ]).length )
-    .map( definition => ({ definition, value: [] as unknown, field: definition.field }))
-
-  return [ ...findEntries( document, definitions ), ...empty ]
-    .filter(({ field }) => !generated.includes( field ))
-    .map(({ field, value, definition }) => ({
-      field,
-      label:   definition.label,
-      kind:    definition.kind,
-      value:   value ?? null,
-      options: definition.options,
-      ...hasWords( definition ) && isUntranslated( document, field ) && getOriginal( document, field ) !== undefined && { isTranslated: false }
-    }))
+  return describeEntries( source, document ).map(({ field, value, isOwn, definition, isGenerated }) => ({
+    field,
+    label:   definition.label,
+    kind:    definition.kind,
+    value:   value ?? null,
+    version: getValueVersion( value ),
+    options: definition.options,
+    ...isGenerated && { isFromText: true },
+    ...!isOwn && !isGenerated && hasWords( definition ) && { isTranslated: false }
+  }))
 
 }

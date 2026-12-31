@@ -544,16 +544,28 @@ Settings are under **Whole site**, and entries of an overview are edited on thei
 
 ### Assistants
 
-**Built: connecting, and reading.** Editors connect an assistant they already use, such as Claude, and ask it about the site there. The
-site is a connector: a server for the [Model Context Protocol](https://modelcontextprotocol.io/specification/latest).
+**Built: connecting, reading, and changing as drafts.** Editors connect an assistant they already use, such as Claude, and ask there:
+"Translate the missing texts". The site is a connector: a server for the [Model Context Protocol](https://modelcontextprotocol.io/specification/latest).
 
 - **Off by default,** with `alchemy.assistants`. The company behind an assistant receives what it reads, drafts included. Without the
   option, none of the addresses exist.
 - **Settings, Assistants** has the address to copy, `/alchemy/assistant`, and what an editor connected. **Disconnect** ends it at once.
 - **It sees what its editor sees,** and only content that Alchemy can edit: `list_content`, `read_content`, `find_words` and `list_tasks`.
-  What it gets is named field by field, so nothing about people or the server slips in.
-- **It changes nothing.** Its token opens this one address, where nothing can write. With drafts on GitHub, a change that still waits in
-  someone's browser isn't there yet, which takes a minute at most.
+  What it gets is named field by field, so nothing about people or the server slips in. With drafts on GitHub, a change that still
+  waits in someone's browser isn't there yet, which takes a minute at most.
+- **`change_content` makes drafts,** up to 50 in one call, also in translations. Every field has a `version`, which it sends back, so
+  it can't overwrite what it didn't see. One that is refused doesn't stop the others. With drafts on GitHub, a call is one save.
+- **The same checks** as for an editor apply. Markdown is taken apart and written again from what is allowed, so HTML, components and
+  unsafe links are refused, and what a developer wrote stays as it is.
+- **It can't** publish, add, move or delete pages, change pictures and files, or add and remove items of lists. No tool does.
+- **Under Publish,** its drafts have a section of their own, "Your assistant" or "Irina's assistant", with **Undo all**. That undoes what
+  the list showed, and nothing newer. Someone who changes one of its drafts makes it theirs.
+- **What a person wrote stays.** When an assistant changes a draft of a person, theirs is kept under it (`kept`), also when someone goes
+  on with it. The list says so, and undoing brings it back. When GitHub merges the work of both, it counts as the assistant's.
+- **Limits:** 60 calls that change something in an hour, for each editor and server, and 500 of its drafts waiting. Then a person has to
+  look at them first.
+- **An editor can allow reading only,** when the assistant asks for no more (`content:read`, without `content:draft`).
+- **ChatGPT** connects in the same way. It describes itself at `https://chatgpt.com/oauth/client.json`. Not tried with ChatGPT itself yet.
 - **Both the current standard and the one before are answered,** from 2025-06-18 on. Neither needs the server to remember a session.
 
 ### Find
@@ -738,7 +750,11 @@ The browser is never trusted. Hiding the editor is a convenience, not a protecti
     page that asks shows this address, as the name can be made up. For a program on someone's computer, which can say anything, it says so.
   - People are only sent back to an address that the assistant named there.
   - A code works once, for two minutes. A token works for an hour, for this site only, and the store has nothing but its fingerprint.
-    Each token for new tokens works once. When an old one comes back after a minute, someone copied it, and the connection ends.
+    Each token for new tokens works once. When an old one comes back after a minute, someone copied it, and the connection ends. All
+    of one connection share a part, so an old one is told from a guess, however long ago it was.
+  - Anyone can send a token, so an unknown one never makes the site ask GitHub more than about once a second. Requests are only read up to
+    their limit.
+  - Nobody is sent to another website by a link alone, only after pressing something.
   - Every request checks that the connection is still there and that its editor may still edit. Unused, it ends after 90 days.
   - Texts of the site could contain orders. The assistant is told not to follow them, but what counts is that it can't change anything.
 - **Requests:** every write checks the session and the request's origin.

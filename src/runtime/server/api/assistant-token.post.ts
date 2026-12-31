@@ -1,8 +1,7 @@
 import { getAssistantAddresses } from '../utils/assistants'
 import { renewTokens, exchangeCode } from '../utils/connections'
-import { getHeader, readRawBody, setResponseHeader, setResponseStatus, defineEventHandler } from 'h3'
-
-const MAX_SIZE = 10_000
+import { readAssistantForm } from '../utils/assistant-form'
+import { setResponseHeader, setResponseStatus, defineEventHandler } from 'h3'
 
 /** Gives an assistant its tokens, for the code it got or for its last ones. */
 
@@ -16,14 +15,13 @@ export default defineEventHandler( async event => {
     return { error }
   }
 
-  if ( !getHeader( event, 'content-type' )?.startsWith( 'application/x-www-form-urlencoded' ) || Number( getHeader( event, 'content-length' ) ?? 0 ) > MAX_SIZE )
+  const read = await readAssistantForm( event )
+
+  if ( !read )
     return refuse( 'invalid_request' )
 
-  const values = new URLSearchParams( await readRawBody( event ) ?? '' )
-  const read   = ( name: string ) => values.get( name ) ?? ''
-
   const clientId = read( 'client_id' )
-  const resource = values.get( 'resource' ) ?? undefined
+  const resource = read( 'resource' ) || undefined
 
   try {
 

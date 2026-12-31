@@ -1,5 +1,5 @@
 import { it, expect, describe } from 'vitest'
-import { findPicked, pickDrafts, forgetPicks, groupByEditor } from '../../src/runtime/editor/picks'
+import { findPicked, pickDrafts, forgetPicks, groupByEditor, describeOwner } from '../../src/runtime/editor/picks'
 
 import type { Draft } from '../../src/runtime/types'
 
@@ -18,6 +18,9 @@ describe( 'sections', () => {
     expect( groupByEditor( drafts ).map( item => [ item.isOwn, item.name, names( item.drafts ) ])).toEqual([
       [ true, 'Ana', [ 'home.c' ]], [ false, 'Boris', [ 'home.a', 'home.d' ]], [ false, 'Ana', [ 'home.b' ]]
     ])
+    // An assistant has its own place, right after its editor
+    const helped = groupByEditor([ draft( 'a', { ...boris, assistantName: 'Claude' }), draft( 'b', { assistantName: 'Claude' }), draft( 'c' ), draft( 'd', { assistantName: 'ChatGPT' }) ])
+    expect( helped.map( item => [ describeOwner( item ), names( item.drafts ) ])).toEqual([ [ 'Yours', [ 'home.c' ]], [ 'Your assistant', [ 'home.b', 'home.d' ]], [ 'Boris\'s assistant', [ 'home.a' ]] ])
     // Two others with one name can still be told apart by their pictures
     expect( groupByEditor([ draft( 'a', boris ), draft( 'b', { ...boris, editorPicture: 'b.png' }) ])).toHaveLength( 2 )
   })

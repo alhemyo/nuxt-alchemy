@@ -2,7 +2,7 @@
 
 import { saveState } from './state'
 import { describeMoment } from './history'
-import { getDraftKey, groupByEditor } from './picks'
+import { getDraftKey, groupByEditor, describeOwner } from './picks'
 import { MAX_MESSAGE_LENGTH } from '../shared/messages'
 import { useId, computed, onMounted, useTemplateRef } from 'vue'
 import { issues, picked, choices, publishDrafts, publishMessage } from './drafts'
@@ -129,7 +129,7 @@ onMounted(() => {
 
             <EditorFace :name="section.name" :size="16" :picture="section.picture" />
 
-            <small class="name">{{ section.isOwn ? 'You' : section.name }}</small>
+            <small class="name">{{ section.isOwn && !section.isAssistant ? 'You' : describeOwner( section ) }}</small>
 
             <small>{{ describeMoment( Math.max( ...section.drafts.map( draft => draft.updatedAt ))) }}</small>
 

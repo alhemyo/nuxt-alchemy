@@ -24,6 +24,12 @@ describe( 'what an assistant says about itself', () => {
     expect( read({ client_name: 'a'.repeat( 500 ) })?.name ).toHaveLength( 60 )
     expect( read({ client_name: 12 })?.name ).toBe( 'assistant.example' )
   })
+  it( 'is enough for ChatGPT, as it described itself in December 2026', () => {
+    const id = 'https://chatgpt.com/oauth/client.json'
+    const redirectUris = [ 'https://chatgpt.com/connector_platform_oauth_redirect' ]
+    expect( isClientId( id )).toBe( true )
+    expect( readClient( id, { client_id: id, client_uri: 'https://chatgpt.com/', client_name: 'ChatGPT', redirect_uris: redirectUris, grant_types: [ 'authorization_code', 'refresh_token' ], token_endpoint_auth_method: 'private_key_jwt', token_endpoint_auth_methods_supported: [ 'none', 'private_key_jwt' ] })).toEqual({ id, redirectUris, name: 'ChatGPT' })
+  })
   it( 'leads back to safe addresses only', () => {
     expect( read({ redirect_uris: [ 'http://assistant.example/callback', 'javascript:alert(1)', 'data:text/html,x', 'https://assistant.example/a#b', 4 ] })).toBeUndefined()
   })

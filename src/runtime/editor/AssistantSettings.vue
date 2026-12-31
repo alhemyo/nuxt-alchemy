@@ -76,7 +76,7 @@ onBeforeUnmount(() => document.removeEventListener( 'visibilitychange', handleRe
 
               <span>{{ item.name }}</span>
 
-              <small>{{ item.host }}. {{ describeUse( item.usedAt ) }}.</small>
+              <small>{{ item.host }}. {{ describeUse( item.usedAt ) }}.{{ item.canChange ? '' : ' Only reads.' }}</small>
 
             </div>
 
@@ -94,7 +94,7 @@ onBeforeUnmount(() => document.removeEventListener( 'visibilitychange', handleRe
 
         <hr v-if="connections.length" class="alchemy-line">
 
-        <p>Let the assistant you already use, such as Claude, read this site. It sees everyone's drafts, and can't change anything.</p>
+        <p>Let the assistant you already use, such as Claude or ChatGPT, read this site and change its texts. Its changes are drafts, and wait under Publish for you.</p>
 
         <AddressField label="Address for assistants" :address="assistants.address" />
 

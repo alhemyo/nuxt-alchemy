@@ -7,14 +7,14 @@ import type { Filter, Store, StoredDraft, StoredValue, StoredUpload, StoredAccou
 
 type Row<T, K extends keyof T> = Omit<T, K> & Record<K, string>
 
-const DRAFT       = 'SELECT collection, document AS id, field, value, base, editor_name AS editorName, editor_email AS editorEmail, updated_at AS updatedAt FROM drafts'
+const DRAFT       = 'SELECT collection, document AS id, field, value, base, editor_name AS editorName, editor_email AS editorEmail, updated_at AS updatedAt, assistant FROM drafts'
 const VALUE       = 'SELECT collection, document AS id, field, value, version, superseded FROM published'
 const UPLOAD      = 'SELECT name, version, created_at AS createdAt FROM images'
 const ACCOUNT     = 'SELECT email, picture, google_id AS googleId, github_id AS githubId FROM accounts'
 const PREVIEW     = 'SELECT key, expires_at AS expiresAt, editor_email AS editorEmail FROM previews'
 const PUBLICATION = 'SELECT version, changes, editor_name AS editorName, editor_email AS editorEmail, published_at AS publishedAt FROM publications'
 
-const ADD_DRAFT = 'INSERT INTO drafts ( collection, document, field, value, base, editor_name, editor_email, updated_at ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )'
+const ADD_DRAFT = 'INSERT INTO drafts ( collection, document, field, value, base, editor_name, editor_email, updated_at, assistant ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )'
 
 /** Keeps everything in a file on the server. Nobody has to install or start anything for it. */
 
@@ -31,9 +31,9 @@ export const sqliteStore: Store = {
 
   drafts: {
 
-    list: filter => select<Row<StoredDraft, 'base' | 'value'>>( DRAFT, filter, 'ORDER BY updated_at DESC' ).map( readDraft ),
+    list: filter => select<DraftRow>( DRAFT, filter, 'ORDER BY updated_at DESC' ).map( readDraft ),
 
-    find: ({ id, field, collection }) => select<Row<StoredDraft, 'base' | 'value'>>( DRAFT, { id, field, collection }).map( readDraft )[0],
+    find: ({ id, field, collection }) => select<DraftRow>( DRAFT, { id, field, collection }).map( readDraft )[0],
 
     add: draft => run( `${ADD_DRAFT} ON CONFLICT DO NOTHING`, ...writeDraft( draft )) > 0,
 
@@ -43,6 +43,7 @@ export const sqliteStore: Store = {
         ${ADD_DRAFT} ON CONFLICT DO UPDATE SET
           base         = excluded.base,
           value        = excluded.value,
+          assistant    = excluded.assistant,
           updated_at   = excluded.updated_at,
           editor_name  = excluded.editor_name,
           editor_email = excluded.editor_email
@@ -186,15 +187,19 @@ function hashToken( token: string ) {
 
 // ---- [ ROWS ]
 
-function readDraft( row: Row<StoredDraft, 'base' | 'value'> ): StoredDraft {
+/** One column has the assistant and what is kept. It is empty when there is neither. */
 
-  return { ...row, base: JSON.parse( row.base ), value: JSON.parse( row.value ) }
+type DraftRow = Row<StoredDraft, 'base' | 'value' | 'assistant'>
+
+function readDraft({ assistant, ...row }: DraftRow ): StoredDraft {
+
+  return { ...row, base: JSON.parse( row.base ), value: JSON.parse( row.value ), ...assistant && JSON.parse( assistant ) as Pick<StoredDraft, 'kept' | 'assistant'> }
 
 }
 
-function writeDraft( draft: StoredDraft ) {
+function writeDraft({ kept, assistant, ...draft }: StoredDraft ) {
 
-  return [ draft.collection, draft.id, draft.field, JSON.stringify( draft.value ), JSON.stringify( draft.base ), draft.editorName, draft.editorEmail, draft.updatedAt ]
+  return [ draft.collection, draft.id, draft.field, JSON.stringify( draft.value ), JSON.stringify( draft.base ), draft.editorName, draft.editorEmail, draft.updatedAt, kept || assistant ? JSON.stringify({ kept, assistant }) : '' ]
 
 }
 
@@ -230,7 +235,7 @@ function run( statement: string, ...values: Value[] ) {
 
 function select<T>( statement: string, filter: Filter = {}, order = '' ) {
 
-  const { sql, values } = createCondition( filter )
+  const { sql, values } = createCondition( filter, statement === DRAFT )
 
   return all<T>( `${statement} ${sql} ${order}`, ...values )
 
@@ -244,7 +249,7 @@ function remove( table: 'drafts' | 'published', filter: Filter & { value?: unkno
 
 }
 
-function createCondition({ id, field, value, updatedAt, collection, containing }: Filter & { value?: unknown, updatedAt?: number }) {
+function createCondition({ id, field, value, updatedAt, collection, containing }: Filter & { value?: unknown, updatedAt?: number }, isDraft = false ) {
 
   const conditions: [ string, Value | undefined ][] = [
     [ 'collection = ?', collection ],
@@ -252,7 +257,7 @@ function createCondition({ id, field, value, updatedAt, collection, containing }
     [ 'field = ?', field ],
     [ 'value = ?', value === undefined ? undefined : JSON.stringify( value ) ],
     [ 'updated_at = ?', updatedAt ],
-    [ 'instr( value, ? ) > 0', containing ]
+    [ isDraft ? 'instr( value || assistant, ? ) > 0' : 'instr( value, ? ) > 0', containing ]
   ]
 
   const used = conditions.filter(( item ): item is [ string, Value ] => item[1] !== undefined )

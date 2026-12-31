@@ -69,8 +69,8 @@ export interface ModuleOptions {
   /** Collections of shared values, such as opening dates, shown under "Whole site" in the settings. */
   settings:      string[]
   /**
-   * Lets editors connect an assistant they already use, such as Claude, to read the content. The company behind it
-   * receives what it reads, drafts included.
+   * Lets editors connect an assistant they already use, such as Claude, to read the content and change it as drafts.
+   * It can't publish. The company behind it receives what it reads, drafts included.
    */
   assistants:    boolean
   /** Address of the sign-in page for editors. */
@@ -414,6 +414,7 @@ export default defineNuxtModule<ModuleOptions>({
       { route: '/api/_alchemy/check', method: 'post', file: 'api/check.post' },
       { route: '/api/_alchemy/find', method: 'get', file: 'api/find.get' },
       { route: '/api/_alchemy/draft', method: 'delete', file: 'api/draft.delete' },
+      { route: '/api/_alchemy/drafts', method: 'delete', file: 'api/drafts.delete' },
       { route: '/api/_alchemy/publish', method: 'post', file: 'api/publish.post' },
       { route: '/api/_alchemy/preview', method: 'get', file: 'api/preview.get' },
       { route: '/api/_alchemy/preview', method: 'delete', file: 'api/preview.delete' },
@@ -454,6 +455,7 @@ export default defineNuxtModule<ModuleOptions>({
       { route: `${options.loginPath}/assistant`, method: undefined, file: 'routes/assistant' },
       { route: '/api/_alchemy/connections', method: 'get', file: 'api/connections.get' },
       { route: '/api/_alchemy/connections', method: 'delete', file: 'api/connections.delete' },
+      { route: '/api/_alchemy/assistant-end', method: 'post', file: 'api/assistant-end.post' },
       { route: '/api/_alchemy/assistant-token', method: 'post', file: 'api/assistant-token.post' }
     ] as const
 

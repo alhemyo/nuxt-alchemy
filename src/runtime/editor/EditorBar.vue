@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { drafts, loadDrafts } from './drafts'
+import { drafts, loadDrafts, followAssistants } from './drafts'
 import { endSteps } from './steps'
 import { todo, loadTodo } from './todo'
 import { sendUnsent } from './unsent'
@@ -289,8 +289,17 @@ watch( isEditablePage, ( isEditable, _, onCleanup ) => {
 startTheme()
 loadDrafts().catch(() => undefined )
 
-onMounted(() => document.addEventListener( 'pointerdown', handlePointerDown ))
-onBeforeUnmount(() => document.removeEventListener( 'pointerdown', handlePointerDown ))
+const handleReturn = () => void followAssistants().catch(() => undefined )
+
+onMounted(() => {
+  document.addEventListener( 'pointerdown', handlePointerDown )
+  document.addEventListener( 'visibilitychange', handleReturn )
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener( 'pointerdown', handlePointerDown )
+  document.removeEventListener( 'visibilitychange', handleReturn )
+})
 
 </script>
 

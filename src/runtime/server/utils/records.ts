@@ -87,7 +87,14 @@ export function createRecordStore( records: Records, readFile: ( upload: FiledUp
 
     return [ ...keys ].filter( key => key.startsWith( `${start},` )).flatMap( key => {
       const item = find<T>( key )
-      return item && ( !containing || JSON.stringify(( item as { value?: unknown }).value ).includes( containing )) ? [ item ] : []
+
+      if ( !item || !containing )
+        return item ? [ item ] : []
+
+      const { kept, value } = item as Partial<StoredDraft>
+
+      return JSON.stringify([ value, kept ]).includes( containing ) ? [ item ] : []
+
     })
 
   }

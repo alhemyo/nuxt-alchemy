@@ -14,7 +14,17 @@ export interface StoredDraft extends DraftRef {
   editorName:  string
   /** Must not leave the server. */
   editorEmail: string
+  /** The name of the assistant, when one of this editor made it. */
+  assistant?:  string
+  /** What someone wrote before an assistant changed it. It comes back when this is undone. */
+  kept?:       KeptDraft
 }
+
+export type KeptDraft = Pick<StoredDraft, 'kept' | 'value' | 'updatedAt' | 'editorName' | 'editorEmail'>
+
+/** Says whose draft it is, and what is under it. */
+
+export type DraftMark = Pick<StoredDraft, 'kept' | 'assistant' | 'editorName' | 'editorEmail'>
 
 /** A value that is published, but not yet part of the running build. */
 
@@ -78,8 +88,12 @@ export interface StoredConnection {
   tokens:      { hash: string, until: number }[]
   /** What it gets the next tokens with. */
   renewal?:    string
+  /** Whether it may make drafts, and not only read. */
+  canChange?:  boolean
   /** What it got the last ones with. */
   earlier?:    { hash: string, until: number }
+  /** The part that all its renewals have in common, which tells an old one from a guess. */
+  family?:     string
 }
 
 export interface StoredPublication {
@@ -102,7 +116,7 @@ export interface SaveOptions {
 /** Narrows a list. What is left out doesn't matter. */
 
 export type Filter = Partial<DraftRef> & {
-  /** A text that is somewhere in the value. */
+  /** A text that is somewhere in the value, or in what is kept under it. */
   containing?: string
 }
 

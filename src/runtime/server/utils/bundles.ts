@@ -1,6 +1,8 @@
+import { findKept } from './drafts'
 import { readRecordKey } from './records'
+import { isDeepStrictEqual } from 'node:util'
 
-import type { StoredDraft, StoredValue } from './store'
+import type { DraftMark, StoredDraft, StoredValue } from './store'
 import type { RecordChange, StoredRecord } from './records'
 
 /** One thing an editor changed. Nobody else writes it, so a removal says what it is about. */
@@ -134,7 +136,7 @@ export function addChanges( own: Bundle, others: Bundle[], changes: Map<string, 
 
       }
 
-      value = JSON.stringify({ ...mine, base: theirs.base, value: settled, updatedAt: Date.now() })
+      value = JSON.stringify({ ...mine, ...markMerged( mine, theirs, settled ), base: theirs.base, value: settled, updatedAt: Date.now() })
 
     }
 
@@ -153,6 +155,28 @@ export function addChanges( own: Bundle, others: Bundle[], changes: Map<string, 
   const bundle: Bundle = { done: done.slice( -MAX_DONE ), entries: [ ...entries.values() ] }
 
   return { bundle, waiting, conflicts }
+
+}
+
+/** Decides whose draft it is when two versions became one. Nothing of an assistant may look like the work of a person. */
+
+function markMerged( mine: StoredDraft, theirs: StoredDraft, value: unknown ): DraftMark {
+
+  const { assistant, editorName, editorEmail } = mine
+
+  // An assistant keeps what someone wrote in the meantime
+
+  if ( assistant )
+    return { assistant, editorName, editorEmail, kept: findKept( theirs ) ?? mine.kept }
+
+  const kept = mine.kept ?? theirs.kept
+
+  // This editor didn't see yet what the assistant wrote, and gets their own version back when they undo it
+
+  if ( theirs.assistant && !isDeepStrictEqual( value, mine.value ))
+    return { assistant: theirs.assistant, editorName: theirs.editorName, editorEmail: theirs.editorEmail, kept: findKept({ ...mine, kept }) }
+
+  return { kept, assistant, editorName, editorEmail }
 
 }
 

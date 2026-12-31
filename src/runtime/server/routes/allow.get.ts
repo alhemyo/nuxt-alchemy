@@ -24,26 +24,31 @@ export default defineEventHandler( async event => {
 
   if ( 'problem' in request ) {
 
-    if ( request.redirect )
-      return sendRedirect( event, request.redirect )
-
     setResponseStatus( event, 400 )
+
+    // Nobody is sent away without pressing something, or a link to this site could lead anywhere
+
+    if ( request.redirect )
+      return renderPlainPage( event, getSiteName( event ), `<h1>This assistant can't connect</h1>
+      <p>It asked for something that this site doesn't know.</p>
+      <a class="button" href="${escapeText( request.redirect )}">Go back to ${isOnComputer( request.redirect ) ? 'your assistant' : escapeText( new URL( request.redirect ).hostname )}</a>` )
 
     return renderPlainPage( event, getSiteName( event ), `<h1>This assistant can't connect</h1>
       <p>The site couldn't find out who is asking. Start again in your assistant.</p>` )
 
   }
 
-  const { client, redirectUri } = request
+  const { client, canChange, redirectUri } = request
 
-  const host = new URL( client.id ).hostname
-  const name = getSiteName( event )
+  const host   = new URL( client.id ).hostname
+  const target = new URL( redirectUri ).hostname
+  const name   = getSiteName( event )
 
   // Any program on a computer can say that it is a known one
 
   const asking = isOnComputer( redirectUri )
     ? `A program on your computer asks for this. It says it is from ${host}. Only go on if you just started it.`
-    : `${host} asks for this.`
+    : target === host ? `${host} asks for this.` : `${host} asks for this, and ${target} gets the access. Only go on if you know both.`
 
   const fields = ALLOW_FIELDS
     .filter( field => typeof query[field] === 'string' )
@@ -56,7 +61,8 @@ export default defineEventHandler( async event => {
       </div>
       <ul>
         <li class="can">Read the content, with everyone's drafts</li>
-        <li>It can't change or publish anything</li>
+        ${canChange ? `<li class="can">Change texts and translate them, as drafts</li>
+        <li>It can't publish anything, or delete pages</li>` : '<li>It can\'t change or publish anything</li>'}
       </ul>
       <form method="post">
         ${fields}

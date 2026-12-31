@@ -39,6 +39,13 @@ describe.each([ [ 'the database', getStore() ], [ 'GitHub', getGitHubStore() ] ]
     expect( drafts.list({ containing: 'photo.webp' })).toMatchObject([ lead ])
     drafts.save({ ...title, ...editor, base: 12, value: '12', updatedAt: 4 })
     expect( drafts.find( title )).toMatchObject({ base: 12, value: '12' })
+    const assistant = 'Claude'
+    const kept      = { ...editor, value: 'kept.webp', updatedAt: 1, kept: { ...editor, value: 'older', updatedAt: 0 } }
+    drafts.save({ ...title, ...editor, base: 12, value: 13, updatedAt: 5, kept, assistant })
+    expect( drafts.find( title )).toEqual({ ...title, ...editor, base: 12, value: 13, updatedAt: 5, kept, assistant })
+    expect( drafts.list({ containing: 'kept.webp' })).toHaveLength( 1 )
+    drafts.save({ ...title, ...editor, base: 12, value: '12', updatedAt: 4 })
+    expect( drafts.find( title )).not.toHaveProperty( 'assistant' )
   })
   it( 'removes a draft only as it was seen, and moves the rest', () => {
     const { drafts } = store

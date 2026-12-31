@@ -779,7 +779,7 @@ describe( 'a preview link', () => {
     const items = ( await readFile( new URL( '../../src/module.ts', import.meta.url ), 'utf8' )).matchAll( /route: '\/api\/_alchemy\/([^']+)', method: '(\w+)'/g )
     // What everyone may ask for, how someone signs in or leaves, and what production doesn't have
     // Assistants are tried in their own test, as this site has none
-    const open  = [ 'connections', 'assistant-token', 'document', 'documents', 'session', 'preview', 'logout', 'local-login', 'google/login', 'google/callback', 'github/login', 'github/callback' ]
+    const open  = [ 'connections', 'assistant-token', 'assistant-end', 'document', 'documents', 'session', 'preview', 'logout', 'local-login', 'google/login', 'google/callback', 'github/login', 'github/callback' ]
     const tried = []
     for ( const [ , path, method ] of items ) {
       if ( open.includes( path! ))

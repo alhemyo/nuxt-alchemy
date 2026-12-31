@@ -2,13 +2,17 @@
 
 import { ref, watch, computed } from 'vue'
 
+import EditorIcon from './EditorIcon.vue'
+
 /** Shows who an editor is: their picture at Google or GitHub, or their initials. */
 
 const props = defineProps<{
-  name:     string
+  name:         string
   /** Width and height in pixels. */
-  size:     number
-  picture?: string
+  size:         number
+  picture?:     string
+  /** Shows that it is about their assistant, and not themselves. */
+  isAssistant?: boolean
 }>()
 
 const isBroken = ref( false )
@@ -39,6 +43,10 @@ watch(() => props.picture, () => isBroken.value = false )
 
     <template v-else>{{ initials }}</template>
 
+    <span v-if="isAssistant" class="plug">
+      <EditorIcon name="plug" :size="Math.round( size * 0.45 )" />
+    </span>
+
   </span>
 
 </template>
@@ -46,6 +54,7 @@ watch(() => props.picture, () => isBroken.value = false )
 <style scoped>
 
 .alchemy-face {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -54,6 +63,16 @@ watch(() => props.picture, () => isBroken.value = false )
   color: #fff;
   font-weight: 600;
   line-height: 1;
+}
+
+.plug {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  padding: 1px;
+  border-radius: 50%;
+  background: var(--al-paper);
+  color: var(--al-ink);
 }
 
 img {

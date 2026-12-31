@@ -9,6 +9,8 @@ export interface Connection {
   /** Where it comes from, which it can't make up. */
   host:   string
   usedAt: number
+  /** Whether it may make drafts, and not only read. */
+  canChange: boolean
 }
 
 interface Assistants {

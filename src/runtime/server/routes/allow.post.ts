@@ -25,12 +25,12 @@ export default defineEventHandler( async event => {
 
   }
 
-  const { state, client, challenge, redirectUri } = request
+  const { state, client, canChange, challenge, redirectUri } = request
 
   if ( values.answer !== 'allow' )
     return sendRedirect( event, getReturnUrl( event, redirectUri, { state, error: 'access_denied' }), 303 )
 
-  const code = await startConnection( editor, client, { challenge, redirectUri, resource: address })
+  const code = await startConnection( editor, client, { canChange, challenge, redirectUri, resource: address })
 
   return sendRedirect( event, getReturnUrl( event, redirectUri, { code, state }), 303 )
 

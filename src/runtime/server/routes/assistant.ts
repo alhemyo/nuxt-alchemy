@@ -1,17 +1,21 @@
 import { actFor } from '../utils/session'
 import { getSiteName } from '../utils/plain-page'
-import { answerMessage } from '../utils/assistant-messages'
+import { answerMessage, getNeededScope } from '../utils/assistant-messages'
 import { findConnection } from '../utils/connections'
-import { getResourceUrl, SCOPE, getAssistantAddresses } from '../utils/assistants'
+import { readLimitedBody } from '../utils/limited-body'
+import { SCOPES, getScope, getResourceUrl, getAssistantAddresses } from '../utils/assistants'
 
 import {
   getHeader,
-  readRawBody,
   sendNoContent,
   setResponseHeader,
   setResponseStatus,
   defineEventHandler
 } from 'h3'
+
+/** Enough for many long texts at once. */
+
+const MAX_SIZE = 2_000_000
 
 /** The address of the site for assistants. Only the ones that an editor connected get an answer. */
 
@@ -26,15 +30,16 @@ export default defineEventHandler( async event => {
     return { error }
   }
 
+  const ask = ( problem?: string ) =>
+    setResponseHeader( event, 'www-authenticate', `Bearer ${problem ? `error="${problem}", ` : ''}resource_metadata="${getResourceUrl( address )}", scope="${SCOPES.join( ' ' )}"` )
+
   const connection = await findConnection( event )
 
   if ( !connection ) {
 
     // Tells the assistant where to ask for access. One that had a token has to ask again.
 
-    const problem = getHeader( event, 'authorization' ) ? 'error="invalid_token", ' : ''
-
-    setResponseHeader( event, 'www-authenticate', `Bearer ${problem}resource_metadata="${getResourceUrl( address )}", scope="${SCOPE}"` )
+    ask( getHeader( event, 'authorization' ) ? 'invalid_token' : undefined )
 
     return refuse( 401, 'unauthorized' )
 
@@ -53,11 +58,29 @@ export default defineEventHandler( async event => {
 
   }
 
-  actFor( event, { name: connection.editorName, email: connection.editorEmail })
+  const text = await readLimitedBody( event, MAX_SIZE )
+
+  if ( text === undefined )
+    return refuse( 413, 'too_large' )
+
+  const message = parse( text )
+  const scope   = getNeededScope( message )
+
+  // The editor only let it read. It can ask them for more.
+
+  if ( scope && !getScope( connection ).split( ' ' ).includes( scope )) {
+
+    ask( 'insufficient_scope' )
+
+    return refuse( 403, 'insufficient_scope' )
+
+  }
+
+  actFor( event, { name: connection.editorName, email: connection.editorEmail, assistant: connection.name })
 
   const headers = Object.fromEntries([ 'mcp-name', 'mcp-method', 'mcp-protocol-version' ].map( name => [ name, getHeader( event, name ) ]))
 
-  const { body, status } = await answerMessage( event, getSiteName( event ), parse( await readRawBody( event )), headers )
+  const { body, status } = await answerMessage( event, getSiteName( event ), message, headers )
 
   if ( !body )
     return sendNoContent( event, status )
@@ -68,11 +91,11 @@ export default defineEventHandler( async event => {
 
 })
 
-function parse( text: string | undefined ) {
+function parse( text: string ) {
 
   try {
 
-    return JSON.parse( text ?? '' ) as unknown
+    return JSON.parse( text ) as unknown
 
   }
   catch {

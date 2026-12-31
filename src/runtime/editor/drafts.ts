@@ -1,4 +1,5 @@
 import { ref, computed } from 'vue'
+import { hasAssistants } from './assistants'
 import { refreshContent } from './content'
 import { hasUnsent, onConflict, sendUnsent } from './unsent'
 import { getPageChange } from './changes'
@@ -188,6 +189,48 @@ export async function publishDrafts() {
     return false
 
   }
+
+}
+
+/** Takes back everything that an assistant did, as the list shows it. What a person wrote before shows again. */
+
+export async function undoAll( chosen: Draft[] ) {
+
+  try {
+
+    await runPending( async () => {
+      await $fetch( '/api/_alchemy/drafts', { method: 'DELETE', body: { drafts: chosen.map(({ id, field, updatedAt, collection }) => ({ id, field, updatedAt, collection })) } })
+      await Promise.all([ loadDrafts(), refreshContent() ])
+    })
+
+    chosen.map( getDraftKey ).forEach( forgetIssue )
+    reportSave( 'idle' )
+
+  }
+  catch {
+
+    reportSave( 'error', 'Couldn\'t undo this.', { run: () => undoAll( chosen ), label: 'Try again' })
+
+  }
+
+}
+
+/** An assistant works in another window. Whoever comes back from there sees what it did. */
+
+export async function followAssistants() {
+
+  if ( !hasAssistants.value || document.hidden )
+    return
+
+  const getState = () => JSON.stringify( drafts.value.map( draft => [ getDraftKey( draft ), draft.updatedAt ]))
+  const before   = getState()
+
+  await loadDrafts()
+
+  // A page in the middle of being edited stays as it is
+
+  if ( before !== getState() && !hasUnsaved())
+    await refreshContent()
 
 }
 

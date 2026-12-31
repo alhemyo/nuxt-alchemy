@@ -14,6 +14,8 @@ export interface DraftSection {
   isOwn:    boolean
   drafts:   Draft[]
   picture?: string
+  /** Whether these are of the editor's assistant. */
+  isAssistant: boolean
 }
 
 const KEY = 'alchemy-picks'
@@ -26,7 +28,7 @@ export function getDraftKey({ id, field, collection }: DocumentRef & { field: st
 
 }
 
-/** Puts an editor's own drafts first, then those of each other editor. */
+/** Puts an editor's own drafts first, then those of their assistant, then those of each other editor. */
 
 export function groupByEditor( drafts: Draft[] ) {
 
@@ -36,17 +38,32 @@ export function groupByEditor( drafts: Draft[] ) {
 
     const { editorName: name, editorPicture: picture } = draft
 
-    const isOwn   = Boolean( draft.isOwn )
-    const section = sections.find( item => item.isOwn === isOwn && ( isOwn || ( item.name === name && item.picture === picture )))
+    const isOwn       = Boolean( draft.isOwn )
+    const isAssistant = Boolean( draft.assistantName )
+
+    const section = sections.find( item => item.isOwn === isOwn && item.isAssistant === isAssistant && ( isOwn || ( item.name === name && item.picture === picture )))
 
     if ( section )
       section.drafts.push( draft )
     else
-      sections.push({ name, isOwn, picture, drafts: [ draft ] })
+      sections.push({ name, isOwn, picture, isAssistant, drafts: [ draft ] })
 
   }
 
-  return sections.sort(( a, b ) => Number( b.isOwn ) - Number( a.isOwn ))
+  const getPlace = ({ isOwn, isAssistant }: DraftSection ) => isOwn ? Number( isAssistant ) : 2
+
+  return sections.sort(( a, b ) => getPlace( a ) - getPlace( b ))
+
+}
+
+/** Says whose drafts these are. */
+
+export function describeOwner({ name, isOwn, isAssistant }: Omit<DraftSection, 'drafts'> ) {
+
+  if ( isAssistant )
+    return isOwn ? 'Your assistant' : `${name}'s assistant`
+
+  return isOwn ? 'Yours' : name
 
 }
 

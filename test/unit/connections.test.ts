@@ -25,7 +25,7 @@ const VERIFIER = 'a-long-secret-that-only-the-assistant-knows'
 const challenge = createHash( 'sha256' ).update( VERIFIER ).digest( 'base64url' )
 
 const getEvent = ( token = '' ) => ({ node: { req: { headers: { authorization: `Bearer ${token}` } } }, headers: new Headers({ authorization: `Bearer ${token}` }) }) as unknown as H3Event
-const start    = () => startConnection( ANA, CLIENT, { challenge, resource: RESOURCE, redirectUri: RETURN })
+const start    = () => startConnection( ANA, CLIENT, { canChange: true, challenge, resource: RESOURCE, redirectUri: RETURN })
 const exchange = ( code: string, values = {}) => exchangeCode( getEvent(), { code, clientId: CLIENT.id, verifier: VERIFIER, redirectUri: RETURN, ...values })
 const renew    = ( token: string, values = {}) => renewTokens( getEvent(), { token, clientId: CLIENT.id, ...values })
 const connect  = async () => ( await exchange( await start()))!
@@ -43,15 +43,26 @@ afterAll(() => {
   rmSync( folder, { recursive: true })
 })
 
+describe( 'someone who may no longer edit', () => {
+  it( 'loses the connection for good', async () => {
+    const { access_token } = await connect()
+    settings.editors = 'boris@example.com'
+    expect( await findConnection( getEvent( access_token ))).toBeUndefined()
+    settings.editors = 'ana@example.com, boris@example.com'
+    expect( await findConnection( getEvent( access_token ))).toBeUndefined()
+    expect( listConnections( ANA )).toEqual([])
+  })
+})
+
 describe( 'connecting an assistant', () => {
   it( 'gives tokens for a code, once', async () => {
     const code = await start()
     expect( listConnections( ANA )).toEqual([])
     const tokens = await exchange( code )
-    expect( tokens ).toMatchObject({ token_type: 'Bearer', expires_in: 3600, scope: 'content:read' })
+    expect( tokens ).toMatchObject({ token_type: 'Bearer', expires_in: 3600, scope: 'content:read content:draft' })
     expect( await exchange( code )).toBeUndefined()
     expect( await findConnection( getEvent( tokens!.access_token ))).toMatchObject({ editorEmail: ANA.email })
-    expect( listConnections( ANA )).toEqual([{ id: expect.any( String ), host: 'assistant.example', name: 'Helper', usedAt: Date.now() }])
+    expect( listConnections( ANA )).toEqual([{ id: expect.any( String ), host: 'assistant.example', name: 'Helper', usedAt: Date.now(), canChange: true }])
   })
   it( 'refuses a code that belongs to someone else, or that is old', async () => {
     const code = await start()
@@ -98,9 +109,39 @@ describe( 'a connection', () => {
     expect( await findConnection( getEvent( second.access_token ))).toBeUndefined()
     expect( await renew( second.refresh_token )).toBeUndefined()
   })
+  it( 'ends when a copied token comes back, however often the thief went on', async () => {
+    const first = await connect()
+    let stolen  = ( await renew( first.refresh_token ))!
+    for ( let count = 0; count < 3; count++ )
+      stolen = ( await renew( stolen.refresh_token ))!
+    expect( await findConnection( getEvent( stolen.access_token ))).toBeDefined()
+    expect( await renew( first.refresh_token )).toBeUndefined()
+    expect( await findConnection( getEvent( stolen.access_token ))).toBeUndefined()
+    expect( listConnections( ANA )).toEqual([])
+  })
+  it( 'ends when a copied token was used right after the assistant', async () => {
+    const first = await connect()
+    const mine  = ( await renew( first.refresh_token ))!
+    const thief = ( await renew( first.refresh_token ))!
+    expect( await renew( mine.refresh_token )).toBeUndefined()
+    expect( await renew( thief.refresh_token )).toBeUndefined()
+  })
+  it( 'does not ask the store about what is no token, and rarely about a guess', async () => {
+    const refresh = vi.spyOn( getStore(), 'refresh' )
+    for ( const token of [ '', 'x', 'a.b', `${'a'.repeat( 16 )}.${'b'.repeat( 42 )}`, '../../x' ])
+      expect( await renew( token )).toBeUndefined()
+    expect( refresh ).not.toHaveBeenCalled()
+    expect( await renew( `${'a'.repeat( 16 )}.${'b'.repeat( 86 )}` )).toBeUndefined()
+    // Never without an age, which would always ask GitHub
+    expect( refresh.mock.calls.length ).toBeGreaterThan( 0 )
+    expect( refresh.mock.calls.every(([ age ]) => age! > 0 )).toBe( true )
+    refresh.mockRestore()
+  })
   it( 'does not end because of a wrong guess', async () => {
     const tokens = await connect()
-    const id     = tokens.refresh_token.split( '.' )[0]
+    const [ id, secret ] = tokens.refresh_token.split( '.' )
+    expect( await renew( `${id}.${'x'.repeat( 86 )}` )).toBeUndefined()
+    expect( await renew( `${id}.${'x'.repeat( 43 )}${secret!.slice( 43 )}` )).toBeUndefined()
     expect( await renew( `${id}.guess` )).toBeUndefined()
     expect( await renew( tokens.refresh_token, { clientId: 'https://evil.example/a' })).toBeUndefined()
     expect( await renew( tokens.access_token )).toBeUndefined()
