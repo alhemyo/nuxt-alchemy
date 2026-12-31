@@ -144,6 +144,14 @@ function findTexts( node: Nodes ): string[] {
 
 // ---- [ WRITING ]
 
+/** Finds what links and footnotes in other blocks refer to. */
+
+export function findDefinitions( text: string ) {
+
+  return findBlocks( text ).filter( block => DEFINITIONS.includes( block.type ))
+
+}
+
 /**
  * Turns what an editor wrote into Markdown, in the style of the block it replaces.
  *
@@ -151,13 +159,13 @@ function findTexts( node: Nodes ): string[] {
  *
  * @param before Source of the block as it was. Empty for a new one.
  * @param text The whole text, which shows the style to use for a new block
+ * @param definitions What `findDefinitions` finds in it. Only once for many blocks, as reading a long text takes time.
  * @returns undefined when it can't be written safely
  */
 
-export function writeBlock( content: BlockContent, before: string, text: string ) {
+export function writeBlock( content: BlockContent, before: string, text: string, definitions = findDefinitions( text )) {
 
-  const root        = writeContent( content )
-  const definitions = findBlocks( text ).filter( block => DEFINITIONS.includes( block.type ))
+  const root = writeContent( content )
 
   // Some characters mean something only in Nuxt Content, such as a colon before a word
 

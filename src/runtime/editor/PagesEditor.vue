@@ -267,7 +267,7 @@ async function add( event: MouseEvent ) {
 
   <Teleport v-if="canAdd && pages?.canCreate" to="body" :disabled="!place">
 
-    <div class="alchemy-add-page" :class="{ 'is-beside': place }" :style="place">
+    <div class="alchemy-add-page" :class="{ 'al-is-beside': place }" :style="place">
 
       <PageButton icon="plus" :label="`Add to ${pages.group}`" :disabled="isBusy" @click.prevent.stop="add" />
 
@@ -329,13 +329,13 @@ async function add( event: MouseEvent ) {
 
     <ConfirmRow
       v-if="isConfirming && active.page"
-      class="confirm"
+      class="al-confirm"
       question="Delete for good?"
       @cancel="active = undefined"
       @confirm="remove( active.page )"
     />
 
-    <div v-else class="actions">
+    <div v-else class="al-actions">
 
       <EditorButton v-if="hasPage( active.item )" icon="right" @click="visit( active.item )">Open</EditorButton>
 
@@ -357,11 +357,11 @@ async function add( event: MouseEvent ) {
 
 <style scoped>
 
-.actions {
+.al-actions {
   display: flex;
 }
 
-.confirm {
+.al-confirm {
   padding-left: 10px;
 }
 
@@ -369,7 +369,7 @@ async function add( event: MouseEvent ) {
   margin: 0 0 20px;
 }
 
-.alchemy-add-page.is-beside {
+.alchemy-add-page.al-is-beside {
   position: absolute;
   z-index: 10;
   margin: 0;

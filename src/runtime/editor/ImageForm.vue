@@ -164,13 +164,13 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
 
 <template>
 
-  <div class="alchemy-image-form" :class="{ 'is-empty': !hasImage && !problem }" @keydown.esc.prevent.stop="cancel">
+  <div class="alchemy-image-form" :class="{ 'al-is-empty': !hasImage && !problem }" @keydown.esc.prevent.stop="cancel">
 
-    <div v-if="hasImage" class="row">
+    <div v-if="hasImage" class="al-row">
 
       <EditorButton
         icon="image"
-        class="action"
+        class="al-action"
         aria-haspopup="dialog"
         :disabled="isBusy"
         @click="opened = 'grid'"
@@ -179,7 +179,7 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
       <EditorButton
         v-if="canCrop( String( image.value ?? '' ))"
         icon="crop"
-        class="action"
+        class="al-action"
         aria-haspopup="dialog"
         :disabled="isBusy"
         @click="opened = 'crop'"
@@ -229,7 +229,7 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
 
 /* The dialog is all there is then, with nothing on the page behind it */
 
-:global(.alchemy-popover:has(> .alchemy-image-form.is-empty)) {
+:global(.alchemy-popover:has(> .alchemy-image-form.al-is-empty)) {
   visibility: hidden;
 }
 
@@ -237,17 +237,17 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
   max-width: 460px;
 }
 
-.row {
+.al-row {
   display: flex;
   align-items: center;
 }
 
-.action {
+.al-action {
   padding: 0 10px;
   font-weight: 500;
 }
 
-.row .alchemy-field {
+.al-row .alchemy-field {
   flex: 1 1 210px;
   width: 210px;
   min-width: 0;
@@ -259,7 +259,7 @@ onBeforeUnmount(() => unsavedFields.delete( key ))
   background: none;
 }
 
-.row .alchemy-field:focus-visible {
+.al-row .alchemy-field:focus-visible {
   outline-offset: -2px;
 }
 
@@ -272,7 +272,7 @@ p {
 
 @media (max-width: 640px) {
 
-  .row .alchemy-field {
+  .al-row .alchemy-field {
     height: var(--al-tap);
   }
 

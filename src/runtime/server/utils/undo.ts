@@ -1,3 +1,4 @@
+import { getStore } from './store'
 import { updateDraft } from './drafts'
 import { createConflict } from './lists'
 import { findCurrentText } from './texts'
@@ -11,6 +12,7 @@ import { createMemory, getMemoryFile } from './memory'
 
 import type { Editor } from './session'
 import type { H3Event } from 'h3'
+import type { DraftMark } from './store'
 import type { DocumentRef } from '../../types'
 
 type FieldRef = DocumentRef & { field: string }
@@ -18,6 +20,8 @@ type FieldRef = DocumentRef & { field: string }
 /** One saved change of a draft. */
 
 interface DraftChange {
+  /** Whose draft it was, when an assistant made it. */
+  mark?:     DraftMark
   after:     unknown
   before:    unknown
   /** Who made it. Nobody else can undo it like this. */
@@ -51,24 +55,41 @@ const fileChanges  = createMemory<FileChange>( MAX_FILE_CHANGES, import.meta.dev
 
 /** Like `updateDraft`, for a change that its editor can undo right after. */
 
-export function updateDraftWithUndo({ id, field, collection }: FieldRef, published: unknown, editor: Editor, change: ( current: unknown ) => unknown ) {
+export function updateDraftWithUndo({ id, field, collection }: FieldRef, published: unknown, editor: Editor, change: ( current: unknown ) => unknown, getMark?: () => DraftMark | undefined ) {
 
   const reference = { id, field, collection }
 
+  let mark: DraftMark | undefined
   let before: unknown
 
   const value = updateDraft( reference, published, editor, current => {
+    mark   = findMark( reference )
     before = structuredClone( current )
     return change( current )
-  })
+  }, getMark )
+
+  // Someone who asked an assistant looks for its changes under Publish
+
+  if ( editor.assistant )
+    return { value }
 
   const after = toStored( value )
 
   // Taken back exactly, also where there was nothing before
 
-  const revert = isDeepStrictEqual( before, after ) ? undefined : draftChanges.add({ after, before, reference, published, email: editor.email })
+  const revert = isDeepStrictEqual( before, after ) ? undefined : draftChanges.add({ mark, after, before, reference, published, email: editor.email })
 
   return { value, revert }
+
+}
+
+/** Remembers that a draft is an assistant's, or it would look like the work of the editor who undoes something. */
+
+function findMark( reference: FieldRef ): DraftMark | undefined {
+
+  const { kept, assistant, editorName, editorEmail } = getStore().drafts.find( reference ) ?? {}
+
+  return assistant ? { kept, assistant, editorName: editorName!, editorEmail: editorEmail! } : undefined
 
 }
 
@@ -85,7 +106,7 @@ export async function undoDraftChange( event: H3Event, key: string, editor: Edit
   if ( !change || change.email !== editor.email )
     throw createConflict()
 
-  const { after, before, reference } = change
+  const { mark, after, before, reference } = change
 
   const published = await getPublishedValue( event, reference )
 
@@ -103,7 +124,7 @@ export async function undoDraftChange( event: H3Event, key: string, editor: Edit
 
     return before
 
-  }).revert
+  }, () => mark ).revert
 
 }
 

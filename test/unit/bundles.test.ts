@@ -45,6 +45,23 @@ describe( 'what editors changed, each in a place of their own', () => {
     expect( read( ana, combined.bundle )).toBe( 'Ana and Boris' )
   })
 
+  it( 'keeps what a person wrote while an assistant changed the same', () => {
+    const { store, records } = open( empty())
+    store.drafts.save({ ...draft( 'Machine', 'boris' ), assistant: 'Claude' })
+    const { bundle } = addChanges( empty(), [ ana ], records.changes, mine => mine.value )
+    expect( open( ana, bundle ).store.drafts.find( title )).toMatchObject({ value: 'Machine', assistant: 'Claude', kept: { value: 'Ana', editorName: 'ana' } })
+  })
+
+  it( 'does not hide what an assistant wrote in the draft of a person', () => {
+    const { store, records } = open( empty())
+    store.drafts.save({ ...draft( 'Machine', 'ana' ), assistant: 'Claude' })
+    const bot = addChanges( empty(), [], records.changes, never ).bundle
+    const { bundle } = addChanges( empty(), [ bot ], write( 'Ana', empty()), ( mine, theirs ) => `${mine.value} and ${theirs.value}` )
+    expect( open( bot, bundle ).store.drafts.find( title )).toMatchObject({ value: 'Ana and Machine', assistant: 'Claude', kept: { value: 'Ana', editorName: 'ana' } })
+    const chosen = addChanges( empty(), [ bot ], write( 'Ana', empty()), mine => mine.value ).bundle
+    expect( open( bot, chosen ).store.drafts.find( title )).not.toHaveProperty( 'assistant' )
+  })
+
   it( 'takes a change once when its answer got lost, also when it went on', () => {
     const { store, records } = open()
     store.drafts.save( draft( 'One', 'ana' ))

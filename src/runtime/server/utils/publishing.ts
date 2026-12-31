@@ -696,7 +696,11 @@ function storeResults({ links, moves, results, uploads }: Plan, documents: Await
       const isText = isMarkdown( change ) && [ value, change.value, newer.value ].every( item => typeof item === 'string' )
       const next   = isText ? mergeDraft({ base: change.value, value: newer.value }, value as string ).text ?? newer.value : newer.value
 
-      drafts.save({ ...newer, base: value, value: next })
+      // What was kept under it may be on the site now
+
+      const { kept } = newer
+
+      drafts.save({ ...newer, base: value, value: next, kept: kept && isDeepStrictEqual( kept.value, change.value ) ? kept.kept : kept })
 
     }
 

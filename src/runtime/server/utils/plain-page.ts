@@ -17,15 +17,20 @@ export function getSiteName( event: H3Event ) {
  *
  * @param title Text for the tab of the browser
  * @param content HTML, in which everything that isn't written here has gone through `escapeText`
+ * @param returnUrl Where a form on the page leads in the end, when that is another website
  */
 
-export function renderPlainPage( event: H3Event, title: string, content: string ) {
+export function renderPlainPage( event: H3Event, title: string, content: string, returnUrl?: string ) {
+
+  // Browsers also check where the answer to a form leads
+
+  const target = returnUrl ? ` ${new URL( returnUrl ).origin}` : ''
 
   setResponseHeaders( event, {
     'content-type':            'text/html; charset=utf-8',
     'x-robots-tag':            'noindex',
     'cache-control':           'private, no-store',
-    'content-security-policy': 'default-src \'none\'; style-src \'unsafe-inline\'; form-action \'self\'; frame-ancestors \'none\'; base-uri \'none\''
+    'content-security-policy': `default-src 'none'; style-src 'unsafe-inline'; form-action 'self'${target}; frame-ancestors 'none'; base-uri 'none'`
   })
 
   return `<!doctype html>
@@ -47,10 +52,16 @@ export function renderPlainPage( event: H3Event, title: string, content: string 
     h1 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
     p { margin: 0; }
     [role=alert] { color: var( --red ); }
-    form { margin: 0; }
+    .intro { display: grid; gap: 8px; }
+    .small { color: var( --mute ); font-size: 14px; overflow-wrap: anywhere; }
+    ul { display: grid; justify-self: center; gap: 8px; margin: 0; padding: 0; list-style: none; text-align: left; }
+    li { position: relative; padding-left: 26px; }
+    li::before { position: absolute; left: 0; color: var( --mute ); content: '\\2715' / ''; }
+    .can::before { color: #6d5ae6; content: '\\2713' / ''; }
+    form { display: grid; gap: 12px; margin: 0; }
     .button { display: grid; width: 100%; min-height: 48px; padding: 8px 16px; place-items: center; border: 0; border-radius: 10px; background: #6d5ae6; color: #fff; font: 600 16px/1.4 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
     .button:hover { background: #5b48d6; }
-    .back { justify-self: center; color: var( --mute ); font-size: 14px; text-decoration: none; }
+    .back { justify-self: center; padding: 0; border: 0; background: none; color: var( --mute ); font: 14px/1.5 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
     .back:hover { text-decoration: underline; }
     a:focus-visible, button:focus-visible { outline: 2px solid #6d5ae6; outline-offset: 3px; }
   </style>

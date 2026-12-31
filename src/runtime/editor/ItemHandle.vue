@@ -70,7 +70,7 @@ onBeforeUnmount(() => observer?.disconnect())
     icon="dots"
     class="alchemy-handle"
     aria-haspopup="dialog"
-    :class="{ 'is-small': isSmall }"
+    :class="{ 'al-is-small': isSmall }"
     :label="`Options for ${title}`"
     :draggable="canDrag"
     :aria-expanded="isOpen"
@@ -96,7 +96,7 @@ onBeforeUnmount(() => observer?.disconnect())
   opacity: 0;
 }
 
-.alchemy-item > .alchemy-handle.is-small {
+.alchemy-item > .alchemy-handle.al-is-small {
   top: -14px;
   right: -14px;
 }
@@ -117,12 +117,12 @@ onBeforeUnmount(() => observer?.disconnect())
 
   /* There, the dots are always visible, so they go between the items instead of covering them */
 
-  .alchemy-item > .alchemy-handle:not(.is-small) {
+  .alchemy-item > .alchemy-handle:not(.al-is-small) {
     top: -22px;
     right: -8px;
   }
 
-  .alchemy-item > .alchemy-handle.is-small {
+  .alchemy-item > .alchemy-handle.al-is-small {
     position: static;
     display: inline-grid;
     margin: -12px -8px;

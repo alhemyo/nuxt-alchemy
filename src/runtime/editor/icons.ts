@@ -16,6 +16,7 @@ export const ICONS = {
   dots:    '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
   down:    '<path d="M12 5v14M6 13l6 6 6-6"/>',
   left:    '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  plug:    '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
   link:    '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
   list:    '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   moon:    '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',

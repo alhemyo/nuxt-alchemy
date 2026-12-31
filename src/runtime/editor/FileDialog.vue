@@ -84,11 +84,11 @@ onMounted( async () => items.value = await loadFiles().catch(() => []))
 
       <ul aria-label="Choose a file">
 
-        <li v-for="file in shown" :key="file.path" :class="{ 'is-picked': file.path === picked }">
+        <li v-for="file in shown" :key="file.path" :class="{ 'al-is-picked': file.path === picked }">
 
           <button
             type="button"
-            class="file"
+            class="al-file"
             :aria-pressed="file.path === picked"
             @click="picked = file.path"
             @dblclick="finish( file.path )"
@@ -96,7 +96,7 @@ onMounted( async () => items.value = await loadFiles().catch(() => []))
 
             <EditorIcon name="file" />
 
-            <span class="name">{{ getFileName( file.path ) }}</span>
+            <span class="al-name">{{ getFileName( file.path ) }}</span>
 
             <small>{{ describeUses( file ) }}</small>
 
@@ -105,7 +105,7 @@ onMounted( async () => items.value = await loadFiles().catch(() => []))
           <!-- Another tab, so nothing on this page is lost -->
 
           <a
-            class="alchemy-button is-icon"
+            class="alchemy-button al-is-icon"
             target="_blank"
             title="Open"
             :href="getAddress( file.path )"
@@ -150,12 +150,12 @@ li:hover {
   background: var(--al-hover);
 }
 
-li.is-picked {
+li.al-is-picked {
   outline: 2.5px solid #6d5ae6;
   outline-offset: -1px;
 }
 
-.file {
+.al-file {
   display: grid;
   flex: 1;
   grid-template-columns: auto minmax(0, 1fr);
@@ -172,19 +172,19 @@ li.is-picked {
   cursor: pointer;
 }
 
-.file .alchemy-icon {
+.al-file .alchemy-icon {
   grid-row: span 2;
   color: var(--al-mute);
 }
 
-.name,
+.al-name,
 small {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.name {
+.al-name {
   font-weight: 500;
 }
 

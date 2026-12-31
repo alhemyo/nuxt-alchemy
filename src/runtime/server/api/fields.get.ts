@@ -14,10 +14,11 @@ export default defineEventHandler( event => {
   if ( !getEditor( event ) && !import.meta.dev )
     throw createError({ statusCode: 401, message: 'You are signed out. Sign in again to continue.' })
 
-  const { settings } = getSettings( event )
+  const { settings, assistants } = getSettings( event )
 
   return {
     settings,
+    hasAssistants: Boolean( assistants ),
     canPublish: Boolean( getGitHubApp( event )),
     pages: collections.filter( item => item.hasPages && !item.main ).map( collection => {
       const { fields, unfillable } = describeNewPage( collection.schema )

@@ -16,6 +16,8 @@ export interface Editor {
   email:    string
   /** Address of their picture at Google or GitHub. */
   picture?: string
+  /** The name of the assistant that acts for them, when it isn't them. */
+  assistant?: string
 }
 
 /** Starts a session. The cookie holds its token. */
@@ -32,6 +34,23 @@ export function startSession( event: H3Event, editor: Editor ) {
 
 }
 
+/** Requests of assistants, and the editors they act for. */
+
+const assisted = new WeakMap<H3Event, Editor>()
+
+/**
+ * Lets a request see what an editor sees. Only call this after checking the token of an assistant. What it changes is
+ * marked as its own.
+ *
+ * It belongs to this one event. A page that is rendered for the cache gets another, so no draft ends up there.
+ */
+
+export function actFor( event: H3Event, editor: Editor & { assistant: string }) {
+
+  assisted.set( event, editor )
+
+}
+
 /**
  * Finds who is signed in, from this request's own cookie.
  *
@@ -40,6 +59,11 @@ export function startSession( event: H3Event, editor: Editor ) {
  */
 
 export function getEditor( event: H3Event ): Editor | undefined {
+
+  const helped = assisted.get( event )
+
+  if ( helped )
+    return helped
 
   const token = getCookie( event, getSessionCookie( event ))
 

@@ -2,7 +2,7 @@
 
 import { checkPicked } from './check'
 import { ref, watch, computed, onMounted } from 'vue'
-import { getDraftKey, groupByEditor } from './picks'
+import { getDraftKey, groupByEditor, describeOwner } from './picks'
 import { leavePage, isCurrentPage } from './pages'
 import { previewLink, loadPreviewLink } from './previews'
 import { editor, settle, saveState, canPublish, hasUnsaved } from './state'
@@ -22,6 +22,7 @@ import {
   issues,
   picked,
   choices,
+  undoAll,
   setPicked,
   sendDrafts,
   undoDraft,
@@ -58,6 +59,10 @@ const side       = ref<Side>( drafts.value.length || !canPublish.value ? 'change
 const undoing    = ref<Draft>()
 const confirming = ref( '' )
 
+/** The section that is about to be taken back. */
+
+const clearing   = ref( '' )
+
 /** Whether the editor is done choosing, and looks at everything once more. */
 
 const isReviewing = ref( false )
@@ -76,7 +81,7 @@ const sections = computed(() => groupByEditor( drafts.value ))
 
 /** A single change says enough on its own, as long as it is the editor's. */
 
-const hasHeadings = computed(() => drafts.value.length > 1 || sections.value.some( section => !section.isOwn ))
+const hasHeadings = computed(() => drafts.value.length > 1 || sections.value.some( section => !section.isOwn || section.isAssistant ))
 
 const publishLabel = computed(() => {
 
@@ -93,6 +98,30 @@ const isBlocked = computed(() => !picked.value.length || picked.value.some( draf
   const key = getDraftKey( draft )
   return issues.value[key] && !choices.value[key]
 }))
+
+const getSectionKey = ({ name, isOwn, picture, isAssistant }: DraftSection ) => `${isAssistant} ${isOwn ? '' : `${name} ${picture}`}`
+
+function describeCount({ drafts: { length } }: DraftSection ) {
+
+  return length === 1 ? 'Undo this change?' : `Undo all ${length} changes?`
+
+}
+
+async function clear( section: DraftSection ) {
+
+  clearing.value = ''
+
+  await undoAll( section.drafts )
+
+}
+
+/** Says who made a draft, for a question about it. */
+
+function describeAuthor({ isOwn, editorName, assistantName }: Draft ) {
+
+  return describeOwner({ name: editorName, isOwn: Boolean( isOwn ), isAssistant: Boolean( assistantName ) })
+
+}
 
 function countPicked( section: DraftSection ) {
 
@@ -194,25 +223,40 @@ onMounted(() => {
 
       <h2 v-if="!canPublish">Changes</h2>
 
-      <p v-if="!drafts.length" class="empty">Nothing to publish</p>
+      <p v-if="!drafts.length" class="al-empty">Nothing to publish</p>
 
-      <div v-for="section in sections" :key="section.isOwn ? '' : `${section.name} ${section.picture}`" class="section">
+      <div v-for="section in sections" :key="getSectionKey( section )" class="al-section">
 
-        <component :is="canPublish ? 'label' : 'div'" v-if="hasHeadings" class="who">
+        <div v-if="hasHeadings" class="al-heading">
 
-          <TickBox
-            v-if="canPublish"
-            :disabled="isBusy"
-            :is-mixed="countPicked( section ) > 0 && countPicked( section ) < section.drafts.length"
-            :model-value="countPicked( section ) === section.drafts.length"
-            @update:model-value="isOn => setPicked( section.drafts, isOn )"
-          />
+          <component :is="canPublish ? 'label' : 'div'" class="al-who">
 
-          <EditorFace :name="section.name" :size="24" :picture="section.picture" />
+            <TickBox
+              v-if="canPublish"
+              :disabled="isBusy"
+              :is-mixed="countPicked( section ) > 0 && countPicked( section ) < section.drafts.length"
+              :model-value="countPicked( section ) === section.drafts.length"
+              @update:model-value="isOn => setPicked( section.drafts, isOn )"
+            />
 
-          <h3>{{ section.isOwn ? 'Yours' : section.name }}</h3>
+            <EditorFace :name="section.name" :size="24" :picture="section.picture" :is-assistant="section.isAssistant" />
 
-        </component>
+            <h3>{{ describeOwner( section ) }}</h3>
+
+          </component>
+
+          <EditorButton v-if="section.isAssistant && clearing !== getSectionKey( section )" :disabled="isBusy" @click="clearing = getSectionKey( section )">Undo all</EditorButton>
+
+        </div>
+
+        <ConfirmRow
+          v-if="clearing === getSectionKey( section )"
+          class="al-clear"
+          action="Undo"
+          :question="describeCount( section )"
+          @cancel="clearing = ''"
+          @confirm="() => clear( section )"
+        />
 
         <ul>
 
@@ -220,7 +264,7 @@ onMounted(() => {
 
             <!-- Someone else changed the same -->
 
-            <div v-if="isConflict( issues[getDraftKey( draft )] )" class="change">
+            <div v-if="isConflict( issues[getDraftKey( draft )] )" class="al-change">
 
               <TickBox
                 label="Publish this change"
@@ -233,7 +277,7 @@ onMounted(() => {
 
                 <legend>Someone else changed this too. Which one stays?</legend>
 
-                <label v-for="choice in ( [ 'mine', 'theirs' ] as const )" :key="choice" class="version">
+                <label v-for="choice in ( [ 'mine', 'theirs' ] as const )" :key="choice" class="al-version">
 
                   <input
                     v-model="choices[getDraftKey( draft )]"
@@ -243,9 +287,9 @@ onMounted(() => {
                     :name="getDraftKey( draft )"
                   >
 
-                  <span class="whose">
+                  <span class="al-whose">
 
-                    {{ choice === 'theirs' ? 'Theirs' : draft.isOwn ? 'Yours' : draft.editorName }}
+                    {{ choice === 'theirs' ? 'Theirs' : describeAuthor( draft ) }}
 
                     <EditorIcon v-if="choices[getDraftKey( draft )] === choice" name="check" :size="16" />
 
@@ -269,9 +313,9 @@ onMounted(() => {
 
             <template v-else>
 
-              <div class="change">
+              <div class="al-change">
 
-                <component :is="canPublish ? 'label' : 'div'" class="pick">
+                <component :is="canPublish ? 'label' : 'div'" class="al-pick">
 
                   <TickBox
                     v-if="canPublish"
@@ -280,7 +324,7 @@ onMounted(() => {
                     @update:model-value="isOn => setPicked( [ draft ], isOn )"
                   />
 
-                  <span class="words">
+                  <span class="al-words">
 
                     <small v-if="getHeading( draft )">{{ getHeading( draft ) }}</small>
 
@@ -295,13 +339,15 @@ onMounted(() => {
 
                     <small v-if="describeLinks( draft )">{{ describeLinks( draft ) }}</small>
 
+                    <small v-if="draft.replaced">Replaces what {{ draft.replaced.isOwn ? 'you' : draft.replaced.name }} wrote</small>
+
                   </span>
 
                 </component>
 
                 <EditorButton
                   v-if="confirming !== getDraftKey( draft )"
-                  class="undo"
+                  class="al-undo"
                   icon="undo"
                   label="Undo this change"
                   :disabled="isBusy || undoing === draft"
@@ -313,7 +359,7 @@ onMounted(() => {
               <ConfirmRow
                 v-if="confirming === getDraftKey( draft )"
                 :action="getPageChange( draft )?.action === 'create' ? 'Delete' : 'Undo'"
-                :question="getPageChange( draft )?.action === 'create' ? 'Delete for good?' : `Undo what ${draft.editorName} did?`"
+                :question="getPageChange( draft )?.action === 'create' ? 'Delete for good?' : `Undo what ${describeAuthor( draft )} did?`"
                 @cancel="confirming = ''"
                 @confirm="() => undo( draft )"
               />
@@ -332,11 +378,11 @@ onMounted(() => {
 
     <footer v-if="editor && side === 'changes' && drafts.length">
 
-      <EditorButton is-outlined class="share" :title="previewLink ? 'Shared now' : 'Show the changes to someone who can\'t sign in'" @click="isSharing = true">
+      <EditorButton is-outlined class="al-share" :title="previewLink ? 'Shared now' : 'Show the changes to someone who can\'t sign in'" @click="isSharing = true">
 
         Preview link
 
-        <span v-if="previewLink" class="dot" />
+        <span v-if="previewLink" class="al-dot" />
 
       </EditorButton>
 
@@ -364,15 +410,33 @@ h2 {
 
 /* Who made the changes stands out, and a thin line is enough between two editors */
 
-.section + .section {
+.al-section + .al-section {
   padding-top: 16px;
   border-top: 1px solid var(--al-line);
 }
 
-.who {
+.al-heading {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 28px;
+  margin: 0 0 8px;
+}
+
+.al-heading > .alchemy-button {
+  padding: 0 7px;
+}
+
+.al-who {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.al-clear {
   margin: 0 0 12px;
 }
 
@@ -387,8 +451,8 @@ h3 {
   letter-spacing: normal;
 }
 
-label.who,
-label.pick {
+label.al-who,
+label.al-pick {
   cursor: pointer;
 }
 
@@ -409,13 +473,13 @@ li {
   line-height: 18px;
 }
 
-.change {
+.al-change {
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
 
-.pick {
+.al-pick {
   display: flex;
   flex: 1;
   align-items: flex-start;
@@ -424,7 +488,7 @@ li {
   margin: 0;
 }
 
-.words {
+.al-words {
   display: grid;
   flex: 1;
   gap: 2px;
@@ -437,11 +501,11 @@ small {
   line-height: 16px;
 }
 
-.undo {
+.al-undo {
   height: 28px;
 }
 
-.undo.is-icon {
+.al-undo.al-is-icon {
   width: 28px;
 }
 
@@ -450,7 +514,7 @@ p {
   color: var(--al-red);
 }
 
-.empty {
+.al-empty {
   color: var(--al-help);
   font-size: 13px;
 }
@@ -478,7 +542,7 @@ fieldset:disabled {
   opacity: 0.5;
 }
 
-.version {
+.al-version {
   position: relative;
   display: grid;
   gap: 2px;
@@ -490,23 +554,23 @@ fieldset:disabled {
   cursor: pointer;
 }
 
-.version:has(input:checked) {
+.al-version:has(input:checked) {
   border-color: #6d5ae6;
 }
 
-.version:has(input:focus-visible) {
+.al-version:has(input:focus-visible) {
   outline: 2px solid #6d5ae6;
   outline-offset: 2px;
 }
 
-.whose {
+.al-whose {
   display: flex;
   justify-content: space-between;
   color: var(--al-help);
   font-size: 12px;
 }
 
-.whose .alchemy-icon {
+.al-whose .alchemy-icon {
   color: var(--al-accent);
 }
 
@@ -524,11 +588,11 @@ footer button {
   height: 34px;
 }
 
-footer .main {
+footer .al-main {
   flex: 1;
 }
 
-.dot {
+.al-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -537,12 +601,12 @@ footer .main {
 
 @media (max-width: 640px) {
 
-  .undo,
+  .al-undo,
   footer button {
     height: var(--al-tap);
   }
 
-  .undo.is-icon {
+  .al-undo.al-is-icon {
     width: var(--al-tap);
   }
 

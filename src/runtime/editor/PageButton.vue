@@ -13,7 +13,7 @@ defineProps<{
 
 <template>
 
-  <button type="button" class="alchemy-page-button" :class="`is-${icon}`" :title="label" :aria-label="label">
+  <button type="button" class="alchemy-page-button" :class="`al-is-${icon}`" :title="label" :aria-label="label">
 
     <EditorIcon :name="icon" :size="18" />
 
@@ -57,7 +57,7 @@ defineProps<{
   cursor: default;
 }
 
-.is-dots {
+.al-is-dots {
   width: 28px;
   height: 28px;
   border: 0;
@@ -75,7 +75,7 @@ defineProps<{
 
   /* Looks as small as before, but is as easy to hit as the others */
 
-  .is-dots {
+  .al-is-dots {
     border: 8px solid transparent;
     border-radius: 16px;
     background-clip: padding-box;

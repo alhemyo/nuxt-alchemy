@@ -243,9 +243,9 @@ function reset() {
 
   <!-- Picture -->
 
-  <div ref="stage" class="stage">
+  <div ref="stage" class="al-stage">
 
-    <div class="picture" :style="{ width: `${shown.width}px`, height: `${shown.height}px` }">
+    <div class="al-picture" :style="{ width: `${shown.width}px`, height: `${shown.height}px` }">
 
       <img
         :src="getAddress( path )"
@@ -258,13 +258,13 @@ function reset() {
 
       <template v-if="size">
 
-        <div class="shade"><div :style="frameStyle" /></div>
+        <div class="al-shade"><div :style="frameStyle" /></div>
 
-        <div class="frame" :style="frameStyle">
+        <div class="al-frame" :style="frameStyle">
 
           <button
             type="button"
-            class="inside"
+            class="al-inside"
             aria-label="Move the frame"
             @pointerdown="event => drag( event )"
             @keydown="event => handleKey( event )"
@@ -274,8 +274,8 @@ function reset() {
             v-for="corner in CORNERS"
             :key="corner.value"
             type="button"
-            class="corner"
-            :class="corner.value"
+            class="al-corner"
+            :class="`al-${corner.value}`"
             :aria-label="corner.name"
             @pointerdown="event => drag( event, corner.value )"
             @keydown="event => handleKey( event, corner.value )"
@@ -291,18 +291,18 @@ function reset() {
 
   <!-- Tools -->
 
-  <div class="tools">
+  <div class="al-tools">
 
     <PanelSwitch
       v-if="!isForSharing"
-      class="shapes"
+      class="al-shapes"
       label="Shape"
       :items="SHAPES"
       :value="shape"
       @choose="chooseShape"
     />
 
-    <div class="group">
+    <div class="al-group">
 
       <EditorButton icon="turn" label="Turn" @click="turn" />
 
@@ -331,9 +331,9 @@ function reset() {
 
     <p v-if="problem || isBroken" role="alert">{{ problem || 'Could not open this picture. Try another one.' }}</p>
 
-    <div class="actions">
+    <div class="al-actions">
 
-      <EditorButton v-if="edit !== start" class="reset" :disabled="isSaving" @click="reset">Start over</EditorButton>
+      <EditorButton v-if="edit !== start" class="al-reset" :disabled="isSaving" @click="reset">Start over</EditorButton>
 
       <EditorButton look="main" :disabled="!size || isSaving" @click="emit( 'use', hasChanged ? edit : undefined )">{{ isSaving ? 'Saving…' : 'Use picture' }}</EditorButton>
 
@@ -367,7 +367,7 @@ h2:first-child {
 
 /* ---- [ PICTURE ] */
 
-.stage {
+.al-stage {
   display: grid;
   flex: 1 1 0;
   place-items: center;
@@ -376,18 +376,18 @@ h2:first-child {
   background: var(--al-shade);
 }
 
-.picture {
+.al-picture {
   position: relative;
 }
 
-.shade {
+.al-shade {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
-.shade div {
+.al-shade div {
   position: absolute;
   box-shadow: 0 0 0 3000px rgb(20 18 28 / 58%);
 }
@@ -403,12 +403,12 @@ img {
   user-select: none;
 }
 
-.frame {
+.al-frame {
   position: absolute;
 }
 
-.inside,
-.corner {
+.al-inside,
+.al-corner {
   position: absolute;
   min-width: 0;
   min-height: 0;
@@ -419,7 +419,7 @@ img {
   touch-action: none;
 }
 
-.inside {
+.al-inside {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -430,21 +430,21 @@ img {
 
 /* Two boxes make the lines at every third */
 
-.inside i {
+.al-inside i {
   position: absolute;
   inset: 0 33.33%;
   border: solid rgb(255 255 255 / 55%);
   border-width: 0 1px;
 }
 
-.inside i + i {
+.al-inside i + i {
   inset: 33.33% 0;
   border-width: 1px 0;
 }
 
 /* Larger than it looks, so it is easy to grab */
 
-.corner {
+.al-corner {
   display: grid;
   place-items: center;
   width: 32px;
@@ -454,7 +454,7 @@ img {
   transform: translate(-50%, -50%);
 }
 
-.corner::before {
+.al-corner::before {
   width: 14px;
   height: 14px;
   border: 2px solid #5b48d6;
@@ -463,45 +463,45 @@ img {
   content: '';
 }
 
-.nw,
-.sw {
+.al-nw,
+.al-sw {
   left: 0;
 }
 
-.ne,
-.se {
+.al-ne,
+.al-se {
   left: 100%;
 }
 
-.nw,
-.ne {
+.al-nw,
+.al-ne {
   top: 0;
 }
 
-.sw,
-.se {
+.al-sw,
+.al-se {
   top: 100%;
 }
 
-.nw,
-.se {
+.al-nw,
+.al-se {
   cursor: nwse-resize;
 }
 
-.ne,
-.sw {
+.al-ne,
+.al-sw {
   cursor: nesw-resize;
 }
 
-.inside:focus-visible,
-.corner:focus-visible {
+.al-inside:focus-visible,
+.al-corner:focus-visible {
   outline: 2px solid #6d5ae6;
   outline-offset: 1px;
 }
 
 /* ---- [ TOOLS ] */
 
-.tools {
+.al-tools {
   display: flex;
   flex: none;
   align-items: center;
@@ -510,12 +510,12 @@ img {
   padding: 12px 24px;
 }
 
-.shapes {
+.al-shapes {
   flex: 0 1 370px;
   margin: 0;
 }
 
-.group,
+.al-group,
 label {
   display: flex;
   align-items: center;
@@ -550,13 +550,13 @@ p {
   color: var(--al-red);
 }
 
-.actions {
+.al-actions {
   display: flex;
   gap: 8px;
   margin-left: auto;
 }
 
-.reset {
+.al-reset {
   color: var(--al-mute);
 }
 
@@ -566,23 +566,23 @@ p {
     padding: 10px 6px;
   }
 
-  .corner {
+  .al-corner {
     width: 44px;
     height: 44px;
   }
 
-  .tools {
+  .al-tools {
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: 4px 12px;
     padding: 12px 16px 4px;
   }
 
-  .shapes {
+  .al-shapes {
     flex: 1 0 100%;
   }
 
-  .group {
+  .al-group {
     margin-left: -10px;
   }
 
@@ -602,15 +602,15 @@ p {
     padding: 12px 16px 16px;
   }
 
-  .actions {
+  .al-actions {
     margin: 0;
   }
 
-  .actions .alchemy-button {
+  .al-actions .alchemy-button {
     flex: 1;
   }
 
-  .reset {
+  .al-reset {
     border: 1px solid var(--al-field);
     color: var(--al-ink);
   }

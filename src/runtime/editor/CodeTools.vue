@@ -47,7 +47,7 @@ function close() {
   <input
     v-model="language"
     type="text"
-    class="alchemy-field is-language"
+    class="alchemy-field al-is-language"
     aria-label="Language"
     placeholder="Language"
     autocapitalize="off"

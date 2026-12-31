@@ -1,7 +1,15 @@
 import { CODE_BLOCK } from '../../shared/code'
 import { createError } from 'h3'
-import { findBlocks, writeBlock, applyChanges, isSameContent, describeSource } from './markdown'
 import { assertKnownUpload } from './uploads'
+
+import {
+  findBlocks,
+  writeBlock,
+  applyChanges,
+  isSameContent,
+  describeSource,
+  findDefinitions
+} from './markdown'
 
 import {
   getImages,
@@ -96,6 +104,8 @@ export function writeDocument( input: unknown, before: string, isSimple = false 
 
   images.forEach( path => assertKnownUpload( 'image', path ))
 
+  const definitions = findDefinitions( before )
+
   const changes = pairs.flatMap<BlockChange>(( to, from ) => {
 
     const { key, source } = blocks[from]!
@@ -119,7 +129,7 @@ export function writeDocument( input: unknown, before: string, isSimple = false 
 
   function write( node: BlockContent, source: string ) {
 
-    const written = node.type === LOCKED_BLOCK ? undefined : writeBlock( node, source, before )
+    const written = node.type === LOCKED_BLOCK ? undefined : writeBlock( node, source, before, definitions )
 
     if ( written === undefined )
       throw createUnsafe()

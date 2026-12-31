@@ -18,6 +18,13 @@ const TABLES = `
     expires_at   INTEGER NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS connections (
+    id           TEXT PRIMARY KEY,
+    editor_email TEXT NOT NULL,
+    expires_at   INTEGER NOT NULL,
+    value        TEXT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS accounts (
     email     TEXT PRIMARY KEY,
     google_id TEXT NOT NULL,
@@ -34,6 +41,7 @@ const TABLES = `
     editor_name  TEXT NOT NULL,
     editor_email TEXT NOT NULL,
     updated_at   INTEGER NOT NULL,
+    assistant    TEXT NOT NULL DEFAULT '',
     PRIMARY KEY ( collection, document, field )
   );
 
@@ -68,7 +76,7 @@ const TABLES = `
 
 /** Raise this, and extend `updateTables`, whenever stored data changes its form. */
 
-const VERSION = 5
+const VERSION = 6
 
 let database: DatabaseSync | undefined
 
@@ -136,6 +144,11 @@ function updateTables( database: DatabaseSync ) {
 
     if ( version < 5 && !hasColumn( current, 'accounts', 'github_id' ))
       current.exec( 'ALTER TABLE accounts ADD COLUMN github_id TEXT NOT NULL DEFAULT \'\'' )
+
+    // Only people made drafts
+
+    if ( version < 6 && !hasColumn( current, 'drafts', 'assistant' ))
+      current.exec( 'ALTER TABLE drafts ADD COLUMN assistant TEXT NOT NULL DEFAULT \'\'' )
 
     current.exec( `PRAGMA user_version = ${VERSION}` )
 

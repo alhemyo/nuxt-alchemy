@@ -40,13 +40,13 @@ const shown = computed(() => searchImages( items.value ?? [], search.value ))
     @close="emit( 'close' )"
   >
 
-    <div class="grid" role="group" aria-label="Choose a picture">
+    <div class="al-grid" role="group" aria-label="Choose a picture">
 
       <button
         v-for="image in shown"
         :key="image.path"
         type="button"
-        class="tile"
+        class="al-tile"
         :aria-label="`${nameImage( image )}. ${describeUses( image )}`"
         :aria-pressed="image.path === picked"
         @click="picked = image.path"
@@ -61,7 +61,7 @@ const shown = computed(() => searchImages( items.value ?? [], search.value ))
 
 <style scoped>
 
-.grid {
+.al-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
@@ -69,7 +69,7 @@ const shown = computed(() => searchImages( items.value ?? [], search.value ))
 
 /* A pattern behind it shows where a picture is transparent */
 
-.tile {
+.al-tile {
   display: block;
   width: 100%;
   min-width: 0;
@@ -87,7 +87,7 @@ const shown = computed(() => searchImages( items.value ?? [], search.value ))
   scroll-margin: 24px;
 }
 
-.tile img {
+.al-tile img {
   display: block;
   width: 100%;
   max-width: none;
@@ -95,19 +95,19 @@ const shown = computed(() => searchImages( items.value ?? [], search.value ))
   object-fit: cover;
 }
 
-.tile:hover img {
+.al-tile:hover img {
   filter: brightness(1.06);
 }
 
-.tile[aria-pressed='true'],
-.tile:focus-visible {
+.al-tile[aria-pressed='true'],
+.al-tile:focus-visible {
   outline: 2.5px solid #6d5ae6;
   outline-offset: 2px;
 }
 
 @media (max-width: 640px) {
 
-  .grid {
+  .al-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }

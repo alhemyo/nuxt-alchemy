@@ -202,7 +202,7 @@ async function addItem( event: MouseEvent ) {
       :is="itemAs"
       v-for="( item, index ) in shownItems"
       :key="isUntranslated ? `original-${index}` : getKey( index )"
-      :class="[ itemClass, { 'alchemy-item': known && !isUntranslated, 'is-dragged': dragged === index } ]"
+      :class="[ itemClass, { 'alchemy-item': known && !isUntranslated, 'al-is-dragged': dragged === index } ]"
       @drop.prevent="drop( index )"
       @dragend="dragged = undefined"
       @dragover="( event: DragEvent ) => dragged !== undefined && event.preventDefault()"
@@ -233,7 +233,7 @@ async function addItem( event: MouseEvent ) {
 
   </component>
 
-  <div v-if="canAdd && !isGrid" class="alchemy-add is-below">
+  <div v-if="canAdd && !isGrid" class="alchemy-add al-is-below">
 
     <PageButton icon="plus" :label="`Add to ${definition.label}`" :disabled="isBusy" @click.prevent.stop="addItem" />
 
@@ -310,7 +310,7 @@ async function addItem( event: MouseEvent ) {
 
 /* Not scoped, as the items belong to the project */
 
-.alchemy-item.is-dragged {
+.alchemy-item.al-is-dragged {
   opacity: 0.4;
 }
 
@@ -329,7 +329,7 @@ async function addItem( event: MouseEvent ) {
   content: none;
 }
 
-.alchemy-add.is-below {
+.alchemy-add.al-is-below {
   margin-top: 20px;
 }
 

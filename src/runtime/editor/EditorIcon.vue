@@ -15,15 +15,12 @@ withDefaults( defineProps<{
 
   <svg
     class="alchemy-icon"
-    fill="none"
-    stroke="currentColor"
     viewBox="0 0 24 24"
     aria-hidden="true"
     stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
-    :width="size"
-    :height="size"
+    :style="{ width: `${size}px`, height: `${size}px` }"
     v-html="ICONS[name]"
   />
 
@@ -31,13 +28,15 @@ withDefaults( defineProps<{
 
 <style scoped>
 
-/* A site may give every drawing a size of its own */
+/* A site may give every drawing a size and a colour of its own */
 
 .alchemy-icon {
   display: block;
   flex: none;
   max-width: none;
   margin: 0;
+  fill: none;
+  stroke: currentcolor;
 }
 
 </style>

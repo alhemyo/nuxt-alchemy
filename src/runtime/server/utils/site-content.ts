@@ -24,13 +24,17 @@ export interface LoadedCollection {
   collection: EditableCollection
 }
 
-/** Loads everything that can be edited on the site, in all languages, as the editor sees it. */
+/**
+ * Loads everything that can be edited on the site, in all languages, as the editor sees it.
+ *
+ * @param name Loads only this collection
+ */
 
-export async function loadSite( event: H3Event ) {
+export async function loadSite( event: H3Event, name?: string ) {
 
   const { settings } = getSettings( event )
 
-  const editable = collections.filter( item => item.isPage || settings.includes( item.name ))
+  const editable = collections.filter( item => ( item.isPage || settings.includes( item.name )) && ( name === undefined || item.name === name ))
 
   return Promise.all( editable.map( collection => load( event, collection )))
 

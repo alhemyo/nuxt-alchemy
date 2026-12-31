@@ -14,7 +14,17 @@ export interface StoredDraft extends DraftRef {
   editorName:  string
   /** Must not leave the server. */
   editorEmail: string
+  /** The name of the assistant, when one of this editor made it. */
+  assistant?:  string
+  /** What someone wrote before an assistant changed it. It comes back when this is undone. */
+  kept?:       KeptDraft
 }
+
+export type KeptDraft = Pick<StoredDraft, 'kept' | 'value' | 'updatedAt' | 'editorName' | 'editorEmail'>
+
+/** Says whose draft it is, and what is under it. */
+
+export type DraftMark = Pick<StoredDraft, 'kept' | 'assistant' | 'editorName' | 'editorEmail'>
 
 /** A value that is published, but not yet part of the running build. */
 
@@ -57,6 +67,35 @@ export interface StoredPreview {
   editorEmail: string
 }
 
+/** An assistant that an editor connected. Of codes and tokens, there are only fingerprints. */
+
+export interface StoredConnection {
+  id:          string
+  /** What the assistant calls itself. */
+  name:        string
+  /** When it got its last tokens. That is once an hour while it is used. */
+  usedAt:      number
+  clientId:    string
+  /** The address that its tokens are for. */
+  resource:    string
+  expiresAt:   number
+  editorName:  string
+  /** Must not leave the server. */
+  editorEmail: string
+  /** While the assistant didn't get its first tokens yet. */
+  code?:       { hash: string, challenge: string, redirectUri: string }
+  /** The newest first. */
+  tokens:      { hash: string, until: number }[]
+  /** What it gets the next tokens with. */
+  renewal?:    string
+  /** Whether it may make drafts, and not only read. */
+  canChange?:  boolean
+  /** What it got the last ones with. */
+  earlier?:    { hash: string, until: number }
+  /** The part that all its renewals have in common, which tells an old one from a guess. */
+  family?:     string
+}
+
 export interface StoredPublication {
   changes:     DraftRef[]
   version:     string
@@ -77,7 +116,7 @@ export interface SaveOptions {
 /** Narrows a list. What is left out doesn't matter. */
 
 export type Filter = Partial<DraftRef> & {
-  /** A text that is somewhere in the value. */
+  /** A text that is somewhere in the value, or in what is kept under it. */
   containing?: string
 }
 
@@ -186,6 +225,17 @@ export interface Store {
     findOf:        ( email: string ) => StoredPreview | undefined
     add:           ( preview: StoredPreview ) => void
     removeOf:      ( email: string ) => void
+    removeExpired: () => void
+  }
+
+  /** The assistants that editors connected. */
+
+  connections: {
+    find:          ( id: string ) => StoredConnection | undefined
+    list:          ( email: string ) => StoredConnection[]
+    /** Adds a connection, or replaces the one that is there. */
+    save:          ( connection: StoredConnection ) => void
+    remove:        ( connection: Pick<StoredConnection, 'id' | 'editorEmail'> ) => void
     removeExpired: () => void
   }
 

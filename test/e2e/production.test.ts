@@ -889,3 +889,13 @@ it( 'leaves out what is only for developing', async () => {
   expect( files.some( text => text.includes( 'Sign out' ))).toBe( true )
   expect( files.filter( text => /Copy command|_alchemy\/site-check/.test( text ))).toEqual([])
 })
+
+describe( 'assistants', () => {
+  it( 'have nothing to connect to, unless the project wants them', async () => {
+    for ( const path of [ '/alchemy/assistant', '/alchemy/allow', '/.well-known/oauth-authorization-server/alchemy', '/api/_alchemy/connections' ])
+      expect( await getText( path )).not.toMatch( /issuer|resource_metadata|unauthorized|"address"/ )
+    expect(( await send( 'POST', 'assistant-token', {})).ok ).toBe( false )
+    const { hasAssistants } = await ( await fetch( `${server.url}/api/_alchemy/fields`, { headers: { cookie: ana } })).json() as { hasAssistants: boolean }
+    expect( hasAssistants ).toBe( false )
+  })
+})

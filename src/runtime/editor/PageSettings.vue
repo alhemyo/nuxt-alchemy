@@ -124,7 +124,7 @@ async function restore() {
 
       <p>This is removed. Visitors see it until you publish.</p>
 
-      <EditorButton icon="undo" class="action" is-outlined :disabled="isBusy" @click="restore">Bring it back</EditorButton>
+      <EditorButton icon="undo" class="al-action" is-outlined :disabled="isBusy" @click="restore">Bring it back</EditorButton>
 
     </div>
 
@@ -134,7 +134,7 @@ async function restore() {
 
       <div v-if="shown || currentPage" class="alchemy-group">
 
-        <div v-if="shown" class="switch">
+        <div v-if="shown" class="al-switch">
 
           <span>Show on the site</span>
 
@@ -189,12 +189,12 @@ async function restore() {
           @confirm="remove"
         />
 
-        <div v-else class="actions">
+        <div v-else class="al-actions">
 
           <EditorButton
             v-if="nearbyCollection"
             icon="plus"
-            class="action"
+            class="al-action"
             is-outlined
             :disabled="isBusy"
             @click="add"
@@ -204,12 +204,12 @@ async function restore() {
 
           <template v-if="currentPage">
 
-            <EditorButton icon="copy" class="action" is-outlined :disabled="isBusy" @click="copyPage( currentPage ).catch(() => undefined )">Make a copy</EditorButton>
+            <EditorButton icon="copy" class="al-action" is-outlined :disabled="isBusy" @click="copyPage( currentPage ).catch(() => undefined )">Make a copy</EditorButton>
 
             <EditorButton
               icon="bin"
               look="danger"
-              class="action"
+              class="al-action"
               is-outlined
               :disabled="isBusy"
               @click="remove"
@@ -235,19 +235,19 @@ p {
   margin: 0;
 }
 
-.switch {
+.al-switch {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.actions {
+.al-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.action {
+.al-action {
   align-self: flex-start;
 }
 

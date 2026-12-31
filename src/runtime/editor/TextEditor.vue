@@ -2,6 +2,7 @@
 
 import { followTitle } from './pages'
 import { nameSpot } from './spots'
+import { usePencil } from './pencils'
 import { getAddLabel } from './values'
 import { saveField, offerRetry } from './content'
 import { reportSave, unsavedFields } from './state'
@@ -46,6 +47,8 @@ const text      = computed(() => String( props.value ?? '' ))
 const isLong    = computed(() => props.definition.kind === 'textarea' )
 const isInvalid = ref( false )
 const isLinking = ref( false )
+
+usePencil( element )
 
 /** What the page shows while nobody types: a missing translation is the original. */
 
@@ -196,7 +199,7 @@ watch( shown, content => {
     class="alchemy-text alchemy-spot"
     role="textbox"
     contenteditable="plaintext-only"
-    :class="{ 'is-long': isLong, 'alchemy-untranslated': original !== undefined }"
+    :class="{ 'al-is-long': isLong, 'alchemy-untranslated': original !== undefined }"
     :data-hint="original ?? getAddLabel( definition )"
     :aria-label="definition.label"
     :aria-description="original === undefined ? undefined : `Not translated yet. Original: ${original}`"
@@ -240,7 +243,7 @@ watch( shown, content => {
   cursor: text;
 }
 
-.is-long {
+.al-is-long {
   white-space: pre-wrap;
 }
 

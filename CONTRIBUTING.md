@@ -13,12 +13,19 @@ Found a security problem? Please don't open an issue. [Security](SECURITY.md) sa
 
 For anything larger than a small fix, open an issue first, so you don't do work that turns out not to fit.
 
-1. Fork the repository and make a branch.
+1. Fork the repository and make a branch from `develop`.
 2. Run `npm install` and `npm run dev:prepare`.
 3. Try your change in the playground with `npm run dev`.
 4. Add or change a test, and the page in `docs` that describes it.
 5. Run `npm run typecheck` and `npm test`.
-6. Open a pull request that says what changes for the people who use Alchemy.
+6. Open a pull request into `develop` that says what changes for the people who use Alchemy.
+
+## Branches
+
+- **`main`** is what is released. The documentation site is built from it.
+- **`develop`** collects what goes into the next release.
+- **`feature/…`** is one for each change, made from `develop`. It goes back there when it is ready, so whatever isn't ready never holds up
+  a release.
 
 ## What is where
 
